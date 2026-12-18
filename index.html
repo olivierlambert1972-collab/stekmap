@@ -143,7 +143,11 @@ function draw(){layer.clearLayers();
  $('nCoins').textContent=S.coins.length+' coins';
  if(S.cur&&S.cur.track.length>1){L.polyline(S.cur.track.map(p=>[p[0],p[1]]),{color:'#FF6B35',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(layer)}
 }
-map.on('click',e=>{if(svMode){setSV(false);window.open(svUrl(e.latlng.lat.toFixed(6),e.latlng.lng.toFixed(6)),'_blank');return}});
+map.on('click',e=>{if(svMode){setSV(false);svSheet(e.latlng.lat,e.latlng.lng)}});
+function svButtons(la,lo){la=(+la).toFixed(6);lo=(+lo).toFixed(6);return `<div class="row"><a class="primary" href="comgooglemaps://?center=${la},${lo}&zoom=18&mapmode=streetview">Vue de la rue (app Google Maps)</a></div><div class="row"><a href="${svUrl(la,lo)}" target="_blank" rel="noopener">Vue de la rue (web)</a></div>`}
+function svSheet(la,lo){L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#2563EB"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
+ open(`<h2 style="font-size:28px">Vue de la rue</h2><p class="muted">${(+la).toFixed(5)}, ${(+lo).toFixed(5)}</p>${svButtons(la,lo)}<p class="muted">Le premier bouton ouvre l'app Google Maps si elle est installée sur ton iPhone.</p><div class="row"><button data-a="add">Enregistrer ce coin</button><button data-a="close">Fermer</button></div>`);
+ sc.onclick=e=>{const a=e.target.dataset.a;if(a=='close'){close();draw()}if(a=='add')addCoinForm(+la,+lo)}}
 map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 
 // fenêtre du bas
@@ -158,7 +162,7 @@ function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${
  const st=c.home?['Camp de base','#C2410C']:old(c)?['À revérifier sur VISplanner','#B45309']:['Vérifié','#15803D'];
  open(`<h2 style="font-size:32px">${esc(c.name)}</h2><span class="pill" style="background:${st[1]}">${st[0]}</span>
  ${c.note?`<p class="muted">${esc(c.note)}</p>`:''}
- <div class="row"><a class="primary" href="${svUrl(c.lat,c.lon)}" target="_blank" rel="noopener">Vue de la rue</a><a href="https://maps.apple.com/?daddr=${q}" target="_blank" rel="noopener">Y aller</a></div>
+ ${svButtons(c.lat,c.lon)}<div class="row"><a href="https://maps.apple.com/?daddr=${q}" target="_blank" rel="noopener">Y aller</a></div>
  ${c.home?'':`<div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><button data-a="chk">Vérifié aujourd'hui</button></div>
  <p class="muted">Dernière vérif. VISplanner : ${fmtD(c.checked)}</p>
  <h3 style="font-size:22px;margin-top:14px">Prises ici</h3>
