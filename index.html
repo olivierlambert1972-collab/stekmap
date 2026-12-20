@@ -63,6 +63,12 @@ input[type=text],input[type=number],textarea{width:100%;min-height:48px;border:1
 #legend{position:fixed;left:10px;bottom:calc(var(--sb) + 84px);z-index:500;background:#fffffff0;border-radius:14px;padding:8px 12px;box-shadow:0 4px 12px #0003;font-size:14px;line-height:1.5;border:0;min-height:0;font-weight:500;text-align:left}
 #legend span{display:flex;align-items:center;gap:8px}#legend i{width:22px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:11px;color:#fff}
 #legend.off{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.chips button{min-height:44px;border-radius:999px;padding:0 14px;font-weight:600;background:var(--soft);border:2px solid transparent}
+.chips button.on{background:#fff;border-color:var(--acc);color:var(--acc)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;padding:0;border:3px solid transparent}.sw button.on{border-color:var(--ink)}
+.av{width:84px;height:84px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font:700 32px "Barlow Condensed";overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.login button{width:100%;margin:6px 0;justify-content:center;display:flex;align-items:center;gap:10px}
+select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 10px;font-size:16px}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:1000;background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;display:none;max-width:90vw;text-align:center}
 #hint{position:fixed;left:12px;right:80px;top:calc(var(--st) + 72px);z-index:500;background:var(--acc);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -77,15 +83,16 @@ input[type=text],input[type=number],textarea{width:100%;min-height:48px;border:1
 <div id="side">
  <button id="bLoc" aria-label="Ma position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
  <button id="bSV" aria-label="Petit pêcheur : vue de la rue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="2.2"/><path d="M9 8v6l-2 6M9 14l3 6M9 10l4-1M13 9l7-6M20 3v9"/></svg></button>
+ <button id="bProf" aria-label="Mon profil" style="overflow:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
  <button id="bLayer" aria-label="Plan ou satellite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
 </div>
 <div id="bar">
- <button class="primary" id="bAdd">+ Coin ici<small>à ma position</small></button>
- <button id="bCatch" style="background:#fff">Prise<small>à la voix</small></button>
- <button id="bSession" class="dark">Session<small>démarrer</small></button>
- <button id="bList" style="background:#fff">Mes coins<small id="nCoins"></small></button>
+ <button class="primary" id="bAdd"><span data-i="add">+ Coin ici</span><small data-i="addS">à ma position</small></button>
+ <button id="bCatch" style="background:#fff"><span data-i="catch">Prise</span><small data-i="catchS">à la voix</small></button>
+ <button id="bSession" class="dark">Session<small data-i="start">démarrer</small></button>
+ <button id="bList" style="background:#fff"><span data-i="coins">Mes coins</span><small id="nCoins"></small></button>
 </div>
-<button id="legend" aria-label="Légende, toucher pour masquer ou afficher les zones"><span><i style="background:#1D4ED8">✓</i>Tes permis</span><span><i style="background:#EA580C">✕</i>Autre organisation</span><span><i style="background:#7DD3FC;color:#0E3B43">–</i>Non attribuée</span></button>
+<button id="legend" aria-label="Légende, toucher pour masquer ou afficher les zones"><span><i id="lgM" style="background:#1D4ED8">✓</i><b data-i="lgMine" style="font-weight:500">Tes permis</b></span><span><i id="lgO" style="background:#EA580C">✕</i><b data-i="lgOther" style="font-weight:500">Autre organisation</b></span><span><i style="background:#7DD3FC;color:#0E3B43">–</i><b data-i="lgNone" style="font-weight:500">Non attribuée</b></span></button>
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sc"></div></div>
 <div id="toast"></div>
@@ -133,7 +140,7 @@ startWatch();
 $('bLayer').onclick=()=>{if(S.layer=='sat'){map.removeLayer(sat);plan.addTo(map);S.layer='plan'}else{map.removeLayer(plan);sat.addTo(map);S.layer='sat'}save();toast(S.layer=='sat'?'Vue satellite':'Vue plan',1200)};
 
 // eaux de pêche : tracés officiels (TOP10NL et BGT, PDOK) triés d'après tes captures VISplanner et Groot Rotterdam
-const ZC={mine:'#1D4ED8',other:'#EA580C'};
+const ZC={mine:'#1D4ED8',other:'#EA580C'};const WL=[];
 const ORG={vis:'VISpas (Sportvisunie)',gr:'Viskaart HSV Groot Rotterdam',other:'Autre organisation'};
 const ACCESS='Pêcher une eau ne donne pas le droit de marcher sur les terres autour : demande l\'accord du propriétaire et respecte les panneaux.';
 const rend=L.canvas({padding:0.3,tolerance:8});
@@ -147,9 +154,9 @@ function zoneSheet(cat){const mine=cat!='other';open(`<h2 style="font-size:28px"
  sc.onclick=e=>{if(e.target.dataset.a=='close')close()}}
 fetch('waters.json').then(r=>r.json()).then(W=>{WATERS=W;
  for(const cat of ['other','vis','gr']){const c=cat=='other'?ZC.other:ZC.mine;
-  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
-  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
- draw();if(sc.innerHTML&&sheet.classList.contains('open')){} }).catch(()=>toast('Tracés des eaux indisponibles hors connexion'));
+  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
+  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
+ applyProfile();draw();}).catch(()=>toast('Tracés des eaux indisponibles hors connexion'));
 let zonesOn=true;
 $('legend').onclick=()=>{zonesOn=!zonesOn;zonesOn?zoneLayer.addTo(map):map.removeLayer(zoneLayer);$('legend').classList.toggle('off',!zonesOn);toast(zonesOn?'Eaux affichées':'Eaux masquées',1200)};
 function segDist(la,lo,a,b){const k=Math.cos(la*Math.PI/180),ax=a[1]*k,ay=a[0],bx=b[1]*k,by=b[0],x=lo*k,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(la-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-ax-t*dx,la-ay-t*dy)*111000}
@@ -176,7 +183,7 @@ function draw(){layer.clearLayers();
  S.coins.forEach(c=>{const m=L.marker([c.lat,c.lon],{draggable:false,icon:L.divIcon({className:'',html:`<div class="pin ${c.home?'home':''}" style="background:${color(c)}"></div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
   m.bindTooltip(esc(c.name),{permanent:true,direction:'right',offset:[14,0],className:'lbl'});
   m.on('click',()=>openCoin(c.id))});
- $('nCoins').textContent=S.coins.length+' coins';
+ $('nCoins').textContent=S.coins.length+' '+({fr:'coins',nl:'stekken',de:'Spots',en:'spots'}[(S.profile||{}).lang]||'coins');
  if(S.cur&&S.cur.track.length>1){L.polyline(S.cur.track.map(p=>[p[0],p[1]]),{color:'#FF6B35',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(layer)}
 }
 map.on('click',e=>{if(svMode){setSV(false);svSheet(e.latlng.lat,e.latlng.lng)}});
@@ -288,7 +295,7 @@ $('bCatch').onclick=()=>catchForm(null);
 // session
 function trackPoint(p){const t=S.cur.track,l=t[t.length-1];if(l&&map.distance([l[0],l[1]],[p.lat,p.lon])<8)return;if(p.acc>50)return;
  if(l)S.cur.dist+=map.distance([l[0],l[1]],[p.lat,p.lon]);t.push([+p.lat.toFixed(6),+p.lon.toFixed(6),Date.now()]);save();if(t.length%3==0)draw()}
-function badge(){const b=$('sessionBadge');if(!S.cur){b.style.display='none';$('bSession').innerHTML='Session<small>démarrer</small>';return}
+function badge(){const b=$('sessionBadge');if(!S.cur){b.style.display='none';$('bSession').innerHTML='Session<small>'+(typeof T=='function'?T('start'):'démarrer')+'</small>';return}
  const m=Math.floor((Date.now()-S.cur.start)/60000);b.style.display='block';b.textContent=`Session ${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} · ${(S.cur.dist/1000).toFixed(1)} km · ${S.cur.catches.length} prise(s)`;
  $('bSession').innerHTML='Session<small>terminer</small>'}
 setInterval(badge,20000);
@@ -311,7 +318,84 @@ $('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim
   $('results').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const x=j[b.dataset.i];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-i]');b&&b.click()}});
 
+// ===== profil, langue, thème =====
+const I18N={
+fr:{add:'+ Coin ici',addS:'à ma position',catch:'Prise',catchS:'à la voix',start:'démarrer',coins:'Mes coins',lgMine:'Tes permis',lgOther:'Autre organisation',lgNone:'Non attribuée',search:'Adresse, ville, Airbnb…',
+ prof:'Mon profil',welcome:'Bienvenue sur StekMap',welcomeS:'Quelques réglages pour commencer. Tout est modifiable plus tard.',lang:'Langue',name:'Prénom ou pseudo',bio:'Quelques mots sur toi',photo:'Photo de profil',chPhoto:'Choisir une photo',
+ kind:'Tu pêches…',tech:'Techniques',species:'Poissons recherchés',region:'Région où tu pêches le plus',country:'Pays',optional:'Facultatif',theme:'Thème de l\'app',waters:'Couleur des eaux',wMine:'Je peux pêcher',wOther:'Autre organisation',
+ share:'Partager de façon anonyme mon pays et mon type de pêche pour améliorer l\'app',privacy:'Ces infos restent dans ton téléphone. Elles ne seraient envoyées qu\'avec ton accord, une fois l\'app en ligne.',save:'Enregistrer',account:'Compte',
+ accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré'},
+nl:{add:'+ Stek hier',addS:'op mijn positie',catch:'Vangst',catchS:'met je stem',start:'starten',coins:'Mijn stekken',lgMine:'Jouw vergunningen',lgOther:'Andere organisatie',lgNone:'Niet toegewezen',search:'Adres, plaats, Airbnb…',
+ prof:'Mijn profiel',welcome:'Welkom bij StekMap',welcomeS:'Een paar instellingen om te beginnen. Alles is later aan te passen.',lang:'Taal',name:'Voornaam of bijnaam',bio:'Een paar woorden over jezelf',photo:'Profielfoto',chPhoto:'Foto kiezen',
+ kind:'Je vist…',tech:'Technieken',species:'Doelvissen',region:'Regio waar je het meest vist',country:'Land',optional:'Optioneel',theme:'Thema van de app',waters:'Kleur van het water',wMine:'Ik mag vissen',wOther:'Andere organisatie',
+ share:'Mijn land en visstijl anoniem delen om de app te verbeteren',privacy:'Deze gegevens blijven op je telefoon. Ze worden alleen met jouw toestemming verstuurd, zodra de app online is.',save:'Opslaan',account:'Account',
+ accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen'},
+de:{add:'+ Spot hier',addS:'an meiner Position',catch:'Fang',catchS:'per Stimme',start:'starten',coins:'Meine Spots',lgMine:'Deine Erlaubnisse',lgOther:'Andere Organisation',lgNone:'Nicht vergeben',search:'Adresse, Ort, Airbnb…',
+ prof:'Mein Profil',welcome:'Willkommen bei StekMap',welcomeS:'Ein paar Einstellungen zum Start. Alles lässt sich später ändern.',lang:'Sprache',name:'Vorname oder Spitzname',bio:'Ein paar Worte über dich',photo:'Profilbild',chPhoto:'Foto wählen',
+ kind:'Du angelst…',tech:'Techniken',species:'Zielfische',region:'Region, in der du am meisten angelst',country:'Land',optional:'Optional',theme:'App-Design',waters:'Farbe der Gewässer',wMine:'Ich darf angeln',wOther:'Andere Organisation',
+ share:'Mein Land und meine Angelart anonym teilen, um die App zu verbessern',privacy:'Diese Angaben bleiben auf deinem Handy. Sie werden nur mit deiner Zustimmung gesendet, sobald die App online ist.',save:'Speichern',account:'Konto',
+ accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert'},
+en:{add:'+ Spot here',addS:'at my position',catch:'Catch',catchS:'by voice',start:'start',coins:'My spots',lgMine:'Your permits',lgOther:'Other organisation',lgNone:'Not assigned',search:'Address, town, Airbnb…',
+ prof:'My profile',welcome:'Welcome to StekMap',welcomeS:'A few settings to get started. You can change everything later.',lang:'Language',name:'First name or nickname',bio:'A few words about you',photo:'Profile photo',chPhoto:'Choose a photo',
+ kind:'You fish…',tech:'Techniques',species:'Target fish',region:'Region where you fish most',country:'Country',optional:'Optional',theme:'App theme',waters:'Water colours',wMine:'I can fish',wOther:'Other organisation',
+ share:'Share my country and fishing style anonymously to improve the app',privacy:'This stays on your phone. It would only be sent with your consent, once the app is online.',save:'Save',account:'Account',
+ accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved'}};
+const OPT={
+ kind:{fr:['Du bord','En bateau','En float tube','En kayak'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak'],en:['From the bank','From a boat','Float tube','Kayak']},
+ tech:{fr:['Leurres','Mouche','Vif ou mort manié','Coup','Carpe','Feeder'],nl:['Kunstaas','Vliegvissen','Dood/levend aas','Witvissen','Karper','Feeder'],de:['Kunstköder','Fliegenfischen','Köderfisch','Stippen','Karpfen','Feeder'],en:['Lures','Fly','Dead or live bait','Match','Carp','Feeder']},
+ species:{fr:['Brochet','Sandre','Perche','Silure','Aspe','Black-bass','Carpe','Brème','Truite'],nl:['Snoek','Snoekbaars','Baars','Meerval','Roofblei','Zwartbaars','Karper','Brasem','Forel'],de:['Hecht','Zander','Barsch','Wels','Rapfen','Schwarzbarsch','Karpfen','Brasse','Forelle'],en:['Pike','Zander','Perch','Catfish','Asp','Black bass','Carp','Bream','Trout']}};
+const COUNTRIES=[['','—'],['BE','België / Belgique'],['NL','Nederland'],['DE','Deutschland'],['FR','France'],['LU','Luxembourg'],['GB','United Kingdom'],['XX','…']];
+const REGIONS=[['','—'],['krimpenerwaard','Krimpenerwaard',51.95,4.75],['lopikerwaard','Lopikerwaard',51.99,4.88],['rotterdam','Rotterdam',51.92,4.48],['groenehart','Groene Hart',52.05,4.75],['utrecht','Utrecht',52.09,5.12],['limburg','Limburg / Maastricht',50.85,5.69],['betuwe','Betuwe / Linge',51.90,5.25]];
+const THEMES={polder:{n:'Polder',deep:'#0E3B43',acc:'#C2410C'},nuit:{n:'Nuit',deep:'#111827',acc:'#2563EB'},roseau:{n:'Roseau',deep:'#33461F',acc:'#5E7A2E'},brochet:{n:'Brochet',deep:'#3B3424',acc:'#B0761A'}};
+const MINEC=['#1D4ED8','#15803D','#DB2777','#7C3AED'],OTHC=['#EA580C','#DC2626','#CA8A04','#475569'];
+S.profile=Object.assign({lang:(navigator.language||'fr').slice(0,2),name:'',bio:'',photo:'',country:'',kind:[],tech:[],species:[],region:'',theme:'polder',cMine:'#1D4ED8',cOther:'#EA580C',share:false,done:false},S.profile||{});
+if(!I18N[S.profile.lang])S.profile.lang='fr';
+const T=k=>(I18N[S.profile.lang]||I18N.fr)[k]||I18N.fr[k]||k;
+function applyProfile(){const p=S.profile,th=THEMES[p.theme]||THEMES.polder;
+ document.documentElement.style.setProperty('--deep',th.deep);document.documentElement.style.setProperty('--acc',th.acc);
+ document.querySelector('meta[name=theme-color]').setAttribute('content',th.deep);document.documentElement.lang=p.lang;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));$('q').placeholder=T('search');
+ ZC.mine=p.cMine;ZC.other=p.cOther;$('lgM').style.background=p.cMine;$('lgO').style.background=p.cOther;
+ WL.forEach(([l,cat])=>{const c=cat=='other'?p.cOther:p.cMine;l.setStyle({color:c,fillColor:c})});
+ $('bProf').innerHTML=p.photo?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+ badge();}
+function chips(key,sel){const L_=OPT[key][S.profile.lang]||OPT[key].fr;return `<div class="chips" data-k="${key}">${L_.map((t,i)=>`<button type="button" data-v="${i}" class="${sel.includes(i)?'on':''}" aria-pressed="${sel.includes(i)}">${esc(t)}</button>`).join('')}</div>`}
+function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0,2).toUpperCase();
+ open(`${p.done?`<h2 style="font-size:30px">${T('prof')}</h2>`:`<h2 style="font-size:30px">${T('welcome')}</h2><p class="muted">${T('welcomeS')}</p>`}
+ <label>${T('lang')}</label><div class="chips" data-k="lang">${[['fr','Français'],['nl','Nederlands'],['de','Deutsch'],['en','English']].map(([c,n])=>`<button type="button" data-v="${c}" class="${p.lang==c?'on':''}">${n}</button>`).join('')}</div>
+ <div style="display:flex;gap:14px;align-items:center;margin-top:12px"><div class="av" id="pAv">${p.photo?`<img src="${p.photo}" alt="">`:esc(ini)}</div>
+ <div style="flex:1"><button type="button" id="pPick">${T('chPhoto')}</button><input id="pFile" type="file" accept="image/*" hidden></div></div>
+ <label for="pName">${T('name')}</label><input id="pName" type="text" value="${esc(p.name)}" autocomplete="nickname">
+ <label for="pBio">${T('bio')} · ${T('optional')}</label><textarea id="pBio" rows="2">${esc(p.bio)}</textarea>
+ <label>${T('kind')}</label>${chips('kind',p.kind)}
+ <label>${T('tech')}</label>${chips('tech',p.tech)}
+ <label>${T('species')}</label>${chips('species',p.species)}
+ <label for="pReg">${T('region')}</label><select id="pReg">${REGIONS.map(r=>`<option value="${r[0]}" ${p.region==r[0]?'selected':''}>${esc(r[1])}</option>`).join('')}</select>
+ <label for="pCty">${T('country')} · ${T('optional')}</label><select id="pCty">${COUNTRIES.map(c=>`<option value="${c[0]}" ${p.country==c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select>
+ <label>${T('theme')}</label><div class="chips" data-k="theme">${Object.entries(THEMES).map(([k,t])=>`<button type="button" data-v="${k}" class="${p.theme==k?'on':''}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${t.deep};margin-right:6px;vertical-align:-2px;box-shadow:6px 0 0 ${t.acc}"></span>&nbsp;&nbsp;${t.n}</button>`).join('')}</div>
+ <label>${T('waters')}</label><p class="muted" style="margin:4px 0">${T('wMine')}</p><div class="sw" data-k="cMine">${MINEC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cMine==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
+ <p class="muted" style="margin:8px 0 4px">${T('wOther')}</p><div class="sw" data-k="cOther">${OTHC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cOther==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
+ <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin-top:14px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label>
+ <p class="muted">${T('privacy')}</p>
+ <div class="row"><button class="primary" data-a="save">${T('save')}</button></div>
+ <h3 style="font-size:22px;margin-top:16px">${T('account')}</h3><p class="muted">${T('accountS')}</p>
+ <div class="login"><button disabled>${T('apple')} · ${T('soon')}</button><button disabled>${T('google')} · ${T('soon')}</button><button disabled>${T('mail')} · ${T('soon')}</button></div>`);
+ $('pPick').onclick=()=>$('pFile').click();
+ $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),z=256,m=Math.min(img.width,img.height);c.width=c.height=z;
+  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);p.photo=c.toDataURL('image/jpeg',.8);$('pAv').innerHTML=`<img src="${p.photo}" alt="">`;URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
+ sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.parentElement.dataset.k;
+  if(box=='lang'){p.name=$('pName').value;p.bio=$('pBio').value;p.lang=b.dataset.v;applyProfile();profileSheet();return}
+  if(box=='theme'){p.theme=b.dataset.v;applyProfile();box_on(b);return}
+  if(box=='cMine'||box=='cOther'){p[box]=b.dataset.v;applyProfile();draw();box_on(b);return}
+  if(box&&OPT[box]){const v=+b.dataset.v,a=p[box];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);return}
+  if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.share=$('pShare').checked;const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
+   if(first&&!me&&p.region){const r=REGIONS.find(x=>x[0]==p.region);if(r)map.setView([r[2],r[3]],12)}}}}
+function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+$('bProf').onclick=profileSheet;
+applyProfile();
+
 draw();badge();setFollow(true);
+if(!S.profile.done)setTimeout(profileSheet,600);
 if(S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
 }
 </script>
