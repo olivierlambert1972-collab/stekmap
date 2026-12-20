@@ -67,8 +67,20 @@ input[type=text],input[type=number],textarea{width:100%;min-height:48px;border:1
 .chips button.on{background:#fff;border-color:var(--acc);color:var(--acc)}
 .sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;padding:0;border:3px solid transparent}.sw button.on{border-color:var(--ink)}
 .av{width:84px;height:84px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font:700 32px "Barlow Condensed";overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.langs{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px}.langs button{min-height:40px;min-width:44px;padding:0 8px;border-radius:9px;background:transparent;font-size:14px}.langs button.on{background:var(--acc);color:#fff}
+.psec{border-top:1px solid var(--line)}.psec summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer}.psec summary::-webkit-details-marker{display:none}
+.psec summary b{font:700 20px 'Barlow Condensed',sans-serif}.psec summary small{flex:1;text-align:right;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psec summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}.psec[open] summary::after{transform:rotate(90deg)}.pbody{padding-bottom:12px}
+.pbody label{margin-top:8px}.pbody .chips{gap:6px;margin:4px 0}.pbody .chips button{min-height:38px;padding:0 11px;font-size:14px;border-width:1.5px}.pbody .sw button{width:40px;height:40px}
+.psave{position:sticky;bottom:calc(-1 * (var(--sb) + 18px));margin:0 -16px;padding:12px 16px calc(var(--sb) + 18px);background:linear-gradient(transparent,#fff 30%)}
 .login button{width:100%;margin:6px 0;justify-content:center;display:flex;align-items:center;gap:10px}
 select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 10px;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.tiles div{background:var(--soft);border-radius:14px;padding:8px 10px}.tiles b{display:block;font:700 26px/1 'Barlow Condensed'}.tiles small{color:var(--mute);font-size:12px}
+.bars{margin:4px 0 12px}.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:8px;align-items:center;font-size:14px;margin:3px 0}.bars i{display:block;height:14px;border-radius:7px;background:var(--acc);min-width:2px}.bars span:last-child{text-align:right;color:var(--mute)}
+.crow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:6px 0;min-height:64px;font-weight:500}
+.crow img,.crow .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.day{font:700 18px 'Barlow Condensed';margin:12px 0 2px;color:var(--mute)}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:1000;background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;display:none;max-width:90vw;text-align:center}
 #hint{position:fixed;left:12px;right:80px;top:calc(var(--st) + 72px);z-index:500;background:var(--acc);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -84,6 +96,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
  <button id="bLoc" aria-label="Ma position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
  <button id="bSV" aria-label="Petit pêcheur : vue de la rue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="2.2"/><path d="M9 8v6l-2 6M9 14l3 6M9 10l4-1M13 9l7-6M20 3v9"/></svg></button>
  <button id="bProf" aria-label="Mon profil" style="overflow:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+ <button id="bLog" aria-label="Carnet de prises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
  <button id="bLayer" aria-label="Plan ou satellite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
 </div>
 <div id="bar">
@@ -129,7 +142,7 @@ function onPos(p){me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.
  nearCheck();
 }
 function startWatch(){if(watching||!navigator.geolocation)return;watching=true;
- navigator.geolocation.watchPosition(onPos,e=>{watching=false;toast(e.code==1?'Autorise la localisation dans Réglages > Safari':'Position introuvable pour l\'instant')},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
+ navigator.geolocation.watchPosition(onPos,e=>{watching=false;toast(e.code==1?T('locDenied'):T('locNone'))},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
 function getPos(){return new Promise((ok,ko)=>{if(me&&Date.now()-(me.at||0)<30000)return ok(me);if(!navigator.geolocation)return ko();navigator.geolocation.getCurrentPosition(p=>{onPos(p);ok(me)},ko,{enableHighAccuracy:true,timeout:15000,maximumAge:10000})})}
 function setFollow(on){follow=on;$('bLoc').classList.toggle('on',on)}
 $('bLoc').onclick=()=>{startWatch();setFollow(true);getPos().then(p=>map.setView([p.lat,p.lon],Math.max(map.getZoom(),15))).catch(()=>toast('Position introuvable. Vérifie que la localisation est autorisée.'))};
@@ -196,7 +209,7 @@ map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 
 // fenêtre du bas
 const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
-function open(html){sc.innerHTML=html;sheet.classList.add('open');scrim.style.display='block'}
+function open(html){sc.innerHTML=html;sheet.scrollTop=0;sheet.classList.add('open');scrim.style.display='block'}
 function close(){sheet.classList.remove('open');scrim.style.display='none';stopRec()}
 scrim.onclick=close;
 const fmtD=d=>d?new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'short',year:'numeric'}):'jamais';
@@ -210,14 +223,15 @@ function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${
  ${c.home?'':`<div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><button data-a="chk">Vérifié aujourd'hui</button></div>
  <p class="muted">Dernière vérif. VISplanner : ${fmtD(c.checked)}${old(c)?' · à revérifier':''}</p><p class="muted">${ACCESS}</p>
  <h3 style="font-size:22px;margin-top:14px">Prises ici</h3>
- ${c.catches.map(k=>`<div class="catch"><b>${esc(k.n>1?k.n+' × ':'')}${esc(k.sp||'Poisson')}${k.cm?' '+k.cm+' cm':''}</b> · ${esc(k.who||'Moi')}${k.lure?' · '+esc(k.lure):''}<br><small>${fmtT(k.t)}${k.wx?' · '+esc(k.wx):''}${k.note?' · '+esc(k.note):''}</small></div>`).join('')||'<p class="muted">Pas encore de prise.</p>'}
+ ${(()=>{const L_=S.catches.filter(k=>k.coinId==c.id||(k.lat!=null&&map.distance([k.lat,k.lon],[c.lat,c.lon])<150)).sort((a,b)=>b.t.localeCompare(a.t));
+  return L_.length?L_.map(k=>`<button class="crow" data-cid="${esc(k.id)}">${k.thumb?`<img src="${k.thumb}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(k.sp||'Brochet')}${k.cm?' '+k.cm+' cm':''}</b> · ${esc(k.t.slice(0,10))}<br><small class="muted">${esc(wxLine(k.wx)||k.wxText||'')}</small></span>›</button>`).join(''):'<p class="muted">Pas encore de prise.</p>'})()}
  <div class="row"><button class="primary" data-a="catch">+ Prise ici</button></div>`}
  <label for="eN">Nom</label><input id="eN" type="text" value="${esc(c.name)}">
  <label for="eNote">Note</label><textarea id="eNote" rows="2">${esc(c.note)}</textarea>
  <div class="row"><button data-a="save">Enregistrer</button><button data-a="move">Déplacer ici (GPS)</button></div>
  <div class="row"><button data-a="del" style="color:#B91C1C">Supprimer</button><button data-a="close">Fermer</button></div>
  <p class="muted">${q}</p>`);
- sc.onclick=async e=>{const a=e.target.dataset.a;if(!a)return;
+ sc.onclick=async e=>{const cb=e.target.closest('[data-cid]');if(cb){catchSheet(cb.dataset.cid);return}const a=e.target.dataset.a;if(!a)return;
   if(a=='chk'){c.checked=new Date().toISOString();save();draw();openCoin(id)}
   if(a=='catch')catchForm(c.id);
   if(a=='save'){c.name=$('eN').value.trim()||c.name;c.note=$('eNote').value;save();draw();toast('Enregistré',1200)}
@@ -288,9 +302,10 @@ function catchForm(coinId){const near=coinId?S.coins.find(c=>c.id==coinId):neare
   const r=parse(txt);let p=null;try{p=await getPos()}catch(_){}
   if(r.newCoin){if(!p){toast('Position introuvable');return}const c={id:'c'+Date.now(),name:r.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c);save();draw();openCoin(c.id);return}
   let c=near;if(!c){if(!p){toast('Position introuvable : ouvre un coin puis « + Prise ici »',3500);return}c={id:'c'+Date.now(),name:'Coin du '+new Date().toLocaleDateString('fr-BE'),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c)}
-  const k={t:new Date().toISOString(),who:r.who,sp:r.sp,cm:r.cm||null,lure:r.lure||'',note:txt,n:1,wx:''};c.catches.unshift(k);
-  if(S.cur)S.cur.catches.push({coin:c.name,...k});save();draw();toast('Prise enregistrée : '+r.sp+(r.cm?' '+r.cm+' cm':''));close();
-  const w=await weather(c.lat,c.lon);if(w){k.wx=w;save()}}}
+  const iso=localISO(new Date()),la=p?p.lat:c.lat,lo=p?p.lon:c.lon;
+  const k={id:'v'+Date.now(),t:iso,lat:la,lon:lo,coinId:c.id,who:r.who=='Moi'?'':r.who,sp:r.sp,cm:r.cm||null,lure:r.lure||'',note:txt,n:1,wx:null,moon:+moonAge(iso).toFixed(1),thumb:''};S.catches.push(k);
+  if(S.cur)S.cur.catches.push({coin:c.name,sp:k.sp,cm:k.cm,who:r.who});save();draw();drawCatches();toast('Prise enregistrée : '+r.sp+(r.cm?' '+r.cm+' cm':''));close();
+  const w=await weatherAt(la,lo,iso);if(w){k.wx=w;save()}}}
 $('bCatch').onclick=()=>catchForm(null);
 
 // session
@@ -319,28 +334,105 @@ $('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim
   $('results').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const x=j[b.dataset.i];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-i]');b&&b.click()}});
 
+// ===== carnet de prises =====
+if(!S.catches){S.catches=[];S.coins.forEach(c=>(c.catches||[]).forEach((k,i)=>S.catches.push({id:'m'+c.id+'_'+i,t:k.t||k.d||'',lat:c.lat,lon:c.lon,coinId:c.id,sp:k.sp||'Brochet',who:k.who||'',cm:k.cm||null,lure:k.lure||'',note:k.note||k.t_||'',n:k.n||1,wx:null,wxText:typeof k.wx=='string'?k.wx:'',moon:null,thumb:''})));save()}
+const moonAge=t=>(((new Date(t)-Date.UTC(2000,0,6,18,14))/864e5)%29.530588+29.530588)%29.530588;
+const MOON=['nouvelle','croissant','1er quartier','gibbeuse +','pleine','gibbeuse −','dernier quartier','décroissant'];
+const moonName=a=>MOON[Math.floor(((a+1.85)%29.53)/3.69)];
+const pad=n=>String(n).padStart(2,'0');
+const localISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+async function weatherAt(lat,lon,iso){try{const day=iso.slice(0,10),old=(Date.now()-new Date(iso))/864e5>60;
+ const u=`https://${old?'archive-api':'api'}.open-meteo.com/v1/${old?'archive':'forecast'}?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,cloud_cover&start_date=${day}&end_date=${day}&timezone=Europe%2FAmsterdam`;
+ const j=await (await fetch(u)).json(),h=j.hourly,i=Math.max(0,h.time.indexOf(iso.slice(0,13)+':00'));
+ return {temp:h.temperature_2m[i],p:h.surface_pressure[i],d3:i>=3?+(h.surface_pressure[i]-h.surface_pressure[i-3]).toFixed(1):null,wind:h.wind_speed_10m[i],wdir:h.wind_direction_10m[i],cloud:h.cloud_cover[i]}}catch(_){return null}}
+const DIRS=['N','NE','E','SE','S','SO','O','NO'];
+const wxLine=w=>w?`${Math.round(w.temp)}°C · ${Math.round(w.p)} hPa${w.d3!=null?(w.d3<=-1?' ↘':w.d3>=1?' ↗':' →'):''} · ${Math.round(w.wind)} km/h ${DIRS[Math.round(w.wdir/45)%8]} · ${w.cloud<30?'clair':w.cloud<70?'nuageux':'couvert'}`:'';
+function thumbOf(img){const c=document.createElement('canvas'),z=160,w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,m=Math.min(w,h);c.width=c.height=z;c.getContext('2d').drawImage(img,(w-m)/2,(h-m)/2,m,m,0,0,z,z);return c.toDataURL('image/jpeg',.62)}
+let EXIFR=null;const loadExifr=()=>EXIFR||(EXIFR=new Promise((ok,ko)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js';x.onload=()=>ok(window.exifr);x.onerror=ko;document.head.appendChild(x)}));
+function coinNear(la,lo){let b=null,bd=150;S.coins.forEach(c=>{const d=map.distance([la,lo],[c.lat,c.lon]);if(d<bd){bd=d;b=c}});return b}
+async function addFromPhotos(files){const ex=await loadExifr().catch(()=>null);let n=0,noGps=0;
+ for(const f of files){toast(`Photo ${n+1} / ${files.length}…`,1500);let meta={};try{meta=ex?await ex.parse(f)||{}:{}}catch(_){}
+  let la=meta.latitude,lo=meta.longitude;if(la==null){noGps++;try{const p=await getPos();la=p.lat;lo=p.lon}catch(_){const c_=map.getCenter();la=c_.lat;lo=c_.lng}}
+  const d=meta.DateTimeOriginal instanceof Date?meta.DateTimeOriginal:new Date(f.lastModified||Date.now()),iso=localISO(d);
+  const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(_){}
+  const k={id:'p'+Date.now()+n,t:iso,lat:la,lon:lo,coinId:(coinNear(la,lo)||{}).id||null,sp:'Brochet',who:'',cm:null,lure:'',note:'',n:1,src:'photo',wx:await weatherAt(la,lo,iso),moon:+moonAge(iso).toFixed(1),thumb:thumbOf(img)};
+  URL.revokeObjectURL(img.src);S.catches.push(k);n++}
+ save();drawCatches();toast(`${n} prise(s) ajoutée(s)`+(noGps?` · ${noGps} sans position GPS : placée(s) à ta position`:''),4000);logSheet()}
+// prises sur la carte
+const catchLayer=L.layerGroup();let showCatches=false;
+function drawCatches(){catchLayer.clearLayers();if(!showCatches)return;S.catches.forEach(k=>{if(k.lat==null)return;
+ L.circleMarker([k.lat,k.lon],{radius:6,color:'#fff',weight:2,fillColor:'#B45309',fillOpacity:1}).on('click',()=>catchSheet(k.id)).addTo(catchLayer)})}
+function bars(title,entries,total){const mx=Math.max(1,...entries.map(e=>e[1]));return `<h3 style="font-size:20px;margin-top:12px">${title}</h3><div class="bars">${entries.map(([l,v])=>`<div><span>${esc(l)}</span><i style="width:${100*v/mx}%"></i><span>${Math.round(100*v/total)} %</span></div>`).join('')}</div>`}
+function logSheet(){const C=S.catches.filter(k=>k.t),N=C.length,days=new Set(C.map(k=>k.t.slice(0,10)));
+ const cnt=(f,keys)=>keys.map(k=>[k,C.filter(c=>f(c)===k).length]);const W=C.filter(k=>k.wx);
+ const MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+ const byM=MO.map((m,i)=>[m,C.filter(k=>+k.t.slice(5,7)==i+1).length]).filter(x=>x[1]);
+ const bestM=byM.slice().sort((a,b)=>b[1]-a[1])[0];
+ let html=`<h2 style="font-size:30px">${T('logTitle')}</h2>
+ <div class="tiles"><div><b>${N}</b><small>${T('logCatches')}</small></div><div><b>${days.size}</b><small>${T('logDays')}</small></div><div><b>${bestM?bestM[0]:'–'}</b><small>${T('logBestMonth')}</small></div></div>
+ <div class="row"><button class="primary" id="lgPhoto">${T('logFromPhoto')}</button><input id="lgPF" type="file" accept="image/*" multiple hidden></div>
+ <div class="row"><button id="lgImp">${T('logImport')}</button><input id="lgIF" type="file" accept=".json,application/json" hidden><button id="lgMap" aria-pressed="${showCatches}">${showCatches?T('logHideMap'):T('logShowMap')}</button></div>`;
+ if(N){html+=`<p class="muted" style="margin:6px 0">${T('logStatsNote')}</p>`+
+  bars(T('logHour'),cnt(k=>{const h=+k.t.slice(11,13);return h<7?'avant 7 h':h<10?'7 – 10 h':h<13?'10 – 13 h':h<16?'13 – 16 h':h<19?'16 – 19 h':'après 19 h'},['avant 7 h','7 – 10 h','10 – 13 h','13 – 16 h','16 – 19 h','après 19 h']).filter(x=>x[1]),N)+
+  bars(T('logMonth'),byM,N)+
+  (W.length?bars(T('logSky'),cnt(k=>k.wx?(k.wx.cloud<30?'clair':k.wx.cloud<70?'nuageux':'couvert'):null,['clair','nuageux','couvert']),W.length)+
+  bars(T('logWind'),cnt(k=>k.wx?(k.wx.wind<10?'< 10 km/h':k.wx.wind<20?'10 – 20 km/h':'≥ 20 km/h'):null,['< 10 km/h','10 – 20 km/h','≥ 20 km/h']),W.length)+
+  bars(T('logPress'),cnt(k=>k.wx?(k.wx.p<1005?'< 1005 hPa':k.wx.p<1015?'1005 – 1015':'≥ 1015 hPa'):null,['< 1005 hPa','1005 – 1015','≥ 1015 hPa']),W.length)+
+  bars(T('logTrend'),cnt(k=>k.wx&&k.wx.d3!=null?(k.wx.d3<=-1?'en baisse':k.wx.d3>=1?'en hausse':'stable'):null,['en baisse','stable','en hausse']),W.filter(k=>k.wx.d3!=null).length):'')+
+  bars(T('logMoon'),cnt(k=>k.moon!=null?moonName(k.moon):null,MOON).filter(x=>x[1]),C.filter(k=>k.moon!=null).length);
+  let last='';html+=`<h3 style="font-size:20px;margin-top:14px">${T('logAll')}</h3>`;
+  [...C].sort((a,b)=>b.t.localeCompare(a.t)).forEach(k=>{const d=k.t.slice(0,10);if(d!=last){last=d;html+=`<div class="day">${new Date(d+'T12:00').toLocaleDateString(S.profile.lang+'-BE',{weekday:'short',day:'numeric',month:'long',year:'numeric'})}</div>`}
+   const co=S.coins.find(c=>c.id==k.coinId);html+=`<button class="crow" data-cid="${esc(k.id)}">${k.thumb?`<img src="${k.thumb}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(k.sp||'Brochet')}${k.cm?' '+k.cm+' cm':''}</b> · ${k.t.slice(11,16)}${co?' · '+esc(co.name):''}<br><small class="muted">${esc(wxLine(k.wx)||k.wxText||'')}</small></span>›</button>`})}
+ else html+=`<p class="muted">${T('logEmpty')}</p>`;
+ open(html);
+ $('lgPhoto').onclick=()=>$('lgPF').click();$('lgPF').onchange=e=>{const fs=[...e.target.files];if(fs.length)addFromPhotos(fs)};
+ $('lgImp').onclick=()=>$('lgIF').click();
+ $('lgIF').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.stekmapCatches)throw 0;const ids=new Set(S.catches.map(k=>k.id));let n=0;
+  d.catches.forEach(k=>{if(ids.has(k.id))return;const c=coinNear(k.lat,k.lon);k.coinId=c?c.id:null;S.catches.push(k);n++});save();drawCatches();toast(`${n} prise(s) importée(s)`);logSheet()}catch(_){toast('Fichier de prises non reconnu')}};
+ $('lgMap').onclick=()=>{showCatches=!showCatches;showCatches?catchLayer.addTo(map):map.removeLayer(catchLayer);drawCatches();logSheet()};
+ sc.onclick=e=>{const b=e.target.closest('[data-cid]');if(b)catchSheet(b.dataset.cid)}}
+function catchSheet(id){const k=S.catches.find(x=>x.id==id);if(!k)return;const co=S.coins.find(c=>c.id==k.coinId);const z=k.lat!=null?zoneAt(k.lat,k.lon):null;
+ open(`${k.thumb?`<img src="${k.thumb}" alt="" style="width:160px;height:160px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 8px">`:''}
+ <h2 style="font-size:26px">${esc(k.sp||'Brochet')}${k.cm?' '+k.cm+' cm':''}</h2>
+ <p class="muted" style="margin:4px 0">${new Date(k.t).toLocaleString(S.profile.lang+'-BE',{dateStyle:'full',timeStyle:'short'})}${co?' · '+esc(co.name):''}</p>
+ ${z?`<span class="pill" style="background:${z.cat=='mine'?ZC.mine:ZC.other}">${esc(z.org)}</span>`:''}
+ <div class="grid2">${k.wx?`<div class="tile"><small>${T('logTemp')}</small><b>${Math.round(k.wx.temp)} °C</b></div><div class="tile"><small>${T('logPress')}</small><b>${Math.round(k.wx.p)} hPa ${k.wx.d3!=null?(k.wx.d3<=-1?'↘':k.wx.d3>=1?'↗':'→'):''}</b></div>
+ <div class="tile"><small>${T('logWind')}</small><b>${Math.round(k.wx.wind)} km/h ${DIRS[Math.round(k.wx.wdir/45)%8]}</b></div><div class="tile"><small>${T('logSky')}</small><b>${k.wx.cloud} %</b></div>`:''}
+ ${k.moon!=null?`<div class="tile"><small>${T('logMoon')}</small><b>${moonName(k.moon)}</b></div>`:''}</div>
+ <div class="grid2"><div><label for="kSp">${T('logSpecies')}</label><input id="kSp" type="text" value="${esc(k.sp||'')}"></div><div><label for="kCm">${T('logSize')}</label><input id="kCm" type="number" inputmode="numeric" value="${k.cm||''}"></div>
+ <div><label for="kWho">${T('logWho')}</label><input id="kWho" type="text" value="${esc(k.who||'')}" placeholder="${T('logMe')}"></div><div><label for="kLure">${T('logLure')}</label><input id="kLure" type="text" value="${esc(k.lure||'')}"></div></div>
+ <label for="kNote">Note</label><textarea id="kNote" rows="2">${esc(k.note||'')}</textarea>
+ <div class="row"><button data-k="map">${T('logOnMap')}</button><button class="primary" data-k="save">${T('save')}</button></div>
+ <div class="row"><button data-k="back">‹ ${T('logTitle')}</button><button data-k="del" style="color:#B91C1C">${T('delCatch')}</button></div>`);
+ sc.onclick=e=>{const a=e.target.dataset.k;if(!a)return;
+  if(a=='save'){k.sp=$('kSp').value.trim()||'Brochet';k.cm=+$('kCm').value||null;k.who=$('kWho').value.trim();k.lure=$('kLure').value.trim();k.note=$('kNote').value;save();toast(T('saved'),1200);logSheet()}
+  if(a=='map'&&k.lat!=null){close();showCatches=true;catchLayer.addTo(map);drawCatches();map.setView([k.lat,k.lon],17)}
+  if(a=='back')logSheet();
+  if(a=='del'){if(e.target.dataset.sure){S.catches=S.catches.filter(x=>x!==k);save();drawCatches();logSheet()}else{e.target.dataset.sure=1;e.target.textContent=T('sure')}}}}
+$('bLog').onclick=logSheet;
+
 // ===== profil, langue, thème =====
 const I18N={
 fr:{add:'+ Coin ici',addS:'à ma position',catch:'Prise',catchS:'à la voix',start:'démarrer',coins:'Mes coins',lgMine:'Tes permis',lgOther:'Autre organisation',lgNone:'Non attribuée',search:'Adresse, ville, Airbnb…',
  prof:'Mon profil',welcome:'Bienvenue sur StekMap',welcomeS:'Quelques réglages pour commencer. Tout est modifiable plus tard.',lang:'Langue',name:'Prénom ou pseudo',bio:'Quelques mots sur toi',photo:'Photo de profil',chPhoto:'Choisir une photo',
  kind:'Tu pêches…',tech:'Techniques',species:'Poissons recherchés',region:'Région où tu pêches le plus',country:'Pays',optional:'Facultatif',theme:'Thème de l\'app',waters:'Couleur des eaux',wMine:'Je peux pêcher',wOther:'Autre organisation',
  share:'Partager de façon anonyme mon pays et mon type de pêche pour améliorer l\'app',privacy:'Ces infos restent dans ton téléphone. Elles ne seraient envoyées qu\'avec ton accord, une fois l\'app en ligne.',save:'Enregistrer',account:'Compte',
- accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré',adjust:'Ajuste ta photo',adjustS:'Glisse pour la déplacer, pince ou utilise le curseur pour zoomer.',cancel:'Annuler',ok:'Valider',permits:'Mes permis',permitsS:'Les eaux bleues de la carte suivent tes permis actifs. Désactive un permis pour voir ce qu\'il te couvre.',addPermit:'+ Ajouter un permis',permit:'Permis',on:'Actif',off:'Inactif',edit:'Modifier',scan:'Scanner la carte',scanS:'Photographie ta carte de permis : l\'app lit l\'association, le numéro et l\'année. Vérifie ensuite les champs.',org:'Organisation',assoc:'Association ou type de carte',number:'Numéro',valid:'Valable pour l\'année',permitNote:'Ces infos et la photo restent dans ton téléphone.',del:'Supprimer ce permis',sure:'Toucher encore pour confirmer',reading:'Lecture de la carte…',scanOk:'Carte lue : vérifie les champs ci-dessous.',yearMissing:'Année non lue : tape-la',scanNo:'Je n\'ai pas su lire la carte. Essaie avec plus de lumière, ou remplis les champs à la main.',scanErr:'La lecture a échoué (connexion ?). Remplis les champs à la main.'},
+ accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré',adjust:'Ajuste ta photo',adjustS:'Glisse pour la déplacer, pince ou utilise le curseur pour zoomer.',cancel:'Annuler',ok:'Valider',permits:'Mes permis',permitsS:'Les eaux bleues de la carte suivent tes permis actifs. Désactive un permis pour voir ce qu\'il te couvre.',addPermit:'+ Ajouter un permis',permit:'Permis',on:'Actif',off:'Inactif',edit:'Modifier',scan:'Scanner la carte',scanS:'Photographie ta carte de permis : l\'app lit l\'association, le numéro et l\'année. Vérifie ensuite les champs.',org:'Organisation',assoc:'Association ou type de carte',number:'Numéro',valid:'Valable pour l\'année',permitNote:'Ces infos et la photo restent dans ton téléphone.',del:'Supprimer ce permis',sure:'Toucher encore pour confirmer',reading:'Lecture de la carte…',scanOk:'Carte lue : vérifie les champs ci-dessous.',yearMissing:'Année non lue : tape-la',locDenied:'Autorise la localisation dans Réglages > Safari',locNone:'Position introuvable pour l\'instant',delCatch:'Supprimer cette prise',logTitle:'Carnet de prises',logCatches:'prises',logDays:'sorties',logBestMonth:'meilleur mois',logFromPhoto:'+ Ajouter depuis une photo',logImport:'Importer un fichier',logShowMap:'Voir sur la carte',logHideMap:'Masquer de la carte',logStatsNote:'Ce sont tes prises, pas les heures sans touche : vois-y des pistes, pas des lois.',logHour:'Heure',logMonth:'Mois',logSky:'Ciel',logWind:'Vent',logPress:'Pression',logTrend:'Pression sur 3 h',logMoon:'Lune',logAll:'Toutes les prises',logEmpty:'Pas encore de prise. Ajoute-en depuis une photo : la date, le coin et la météo se remplissent tout seuls.',logTemp:'Température',logSpecies:'Espèce',logSize:'Taille (cm)',logWho:'Pêcheur',logMe:'Moi',logLure:'Leurre',logOnMap:'Voir sur la carte',secMe:'Moi',secFish:'Ma pêche',secLook:'Apparence',age:'Tranche d\'âge',u18:'Moins de 18 ans',minorNote:'Pour les moins de 18 ans, aucune statistique n\'est partagée, et le partage de coins devra être autorisé par un parent.',scanNo:'Je n\'ai pas su lire la carte. Essaie avec plus de lumière, ou remplis les champs à la main.',scanErr:'La lecture a échoué (connexion ?). Remplis les champs à la main.'},
 nl:{add:'+ Stek hier',addS:'op mijn positie',catch:'Vangst',catchS:'met je stem',start:'starten',coins:'Mijn stekken',lgMine:'Jouw vergunningen',lgOther:'Andere organisatie',lgNone:'Niet toegewezen',search:'Adres, plaats, Airbnb…',
  prof:'Mijn profiel',welcome:'Welkom bij StekMap',welcomeS:'Een paar instellingen om te beginnen. Alles is later aan te passen.',lang:'Taal',name:'Voornaam of bijnaam',bio:'Een paar woorden over jezelf',photo:'Profielfoto',chPhoto:'Foto kiezen',
  kind:'Je vist…',tech:'Technieken',species:'Doelvissen',region:'Regio waar je het meest vist',country:'Land',optional:'Optioneel',theme:'Thema van de app',waters:'Kleur van het water',wMine:'Ik mag vissen',wOther:'Andere organisatie',
  share:'Mijn land en visstijl anoniem delen om de app te verbeteren',privacy:'Deze gegevens blijven op je telefoon. Ze worden alleen met jouw toestemming verstuurd, zodra de app online is.',save:'Opslaan',account:'Account',
- accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen',adjust:'Pas je foto aan',adjustS:'Sleep om te verplaatsen, knijp of gebruik de schuifregelaar om te zoomen.',cancel:'Annuleren',ok:'Klaar',permits:'Mijn vergunningen',permitsS:'Het blauwe water op de kaart volgt je actieve vergunningen. Zet er een uit om te zien wat die dekt.',addPermit:'+ Vergunning toevoegen',permit:'Vergunning',on:'Actief',off:'Uit',edit:'Wijzigen',scan:'Pas scannen',scanS:'Maak een foto van je vispas: de app leest vereniging, nummer en jaar. Controleer daarna de velden.',org:'Organisatie',assoc:'Vereniging of type pas',number:'Nummer',valid:'Geldig voor het jaar',permitNote:'Deze gegevens en de foto blijven op je telefoon.',del:'Deze vergunning verwijderen',sure:'Nogmaals tikken om te bevestigen',reading:'Pas wordt gelezen…',scanOk:'Pas gelezen: controleer de velden hieronder.',yearMissing:'Jaar niet gelezen: typ het',scanNo:'De pas kon niet gelezen worden. Probeer met meer licht of vul de velden zelf in.',scanErr:'Lezen mislukt (verbinding?). Vul de velden zelf in.'},
+ accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen',adjust:'Pas je foto aan',adjustS:'Sleep om te verplaatsen, knijp of gebruik de schuifregelaar om te zoomen.',cancel:'Annuleren',ok:'Klaar',permits:'Mijn vergunningen',permitsS:'Het blauwe water op de kaart volgt je actieve vergunningen. Zet er een uit om te zien wat die dekt.',addPermit:'+ Vergunning toevoegen',permit:'Vergunning',on:'Actief',off:'Uit',edit:'Wijzigen',scan:'Pas scannen',scanS:'Maak een foto van je vispas: de app leest vereniging, nummer en jaar. Controleer daarna de velden.',org:'Organisatie',assoc:'Vereniging of type pas',number:'Nummer',valid:'Geldig voor het jaar',permitNote:'Deze gegevens en de foto blijven op je telefoon.',del:'Deze vergunning verwijderen',sure:'Nogmaals tikken om te bevestigen',reading:'Pas wordt gelezen…',scanOk:'Pas gelezen: controleer de velden hieronder.',yearMissing:'Jaar niet gelezen: typ het',locDenied:'Sta locatie toe in Instellingen > Safari',locNone:'Positie nog niet gevonden',delCatch:'Deze vangst verwijderen',logTitle:'Vangstlogboek',logCatches:'vangsten',logDays:'visdagen',logBestMonth:'beste maand',logFromPhoto:'+ Toevoegen vanaf foto',logImport:'Bestand importeren',logShowMap:'Toon op kaart',logHideMap:'Verberg op kaart',logStatsNote:'Dit zijn je vangsten, niet de uren zonder aanbeet: zie het als aanwijzingen, niet als wetten.',logHour:'Uur',logMonth:'Maand',logSky:'Bewolking',logWind:'Wind',logPress:'Luchtdruk',logTrend:'Luchtdruk over 3 u',logMoon:'Maan',logAll:'Alle vangsten',logEmpty:'Nog geen vangsten. Voeg er een toe vanaf een foto: datum, stek en weer vullen zich vanzelf in.',logTemp:'Temperatuur',logSpecies:'Soort',logSize:'Lengte (cm)',logWho:'Visser',logMe:'Ik',logLure:'Kunstaas',logOnMap:'Toon op kaart',secMe:'Ik',secFish:'Mijn visserij',secLook:'Weergave',age:'Leeftijdsgroep',u18:'Jonger dan 18',minorNote:'Voor wie jonger is dan 18 worden geen statistieken gedeeld, en het delen van stekken vraagt toestemming van een ouder.',scanNo:'De pas kon niet gelezen worden. Probeer met meer licht of vul de velden zelf in.',scanErr:'Lezen mislukt (verbinding?). Vul de velden zelf in.'},
 de:{add:'+ Spot hier',addS:'an meiner Position',catch:'Fang',catchS:'per Stimme',start:'starten',coins:'Meine Spots',lgMine:'Deine Erlaubnisse',lgOther:'Andere Organisation',lgNone:'Nicht vergeben',search:'Adresse, Ort, Airbnb…',
  prof:'Mein Profil',welcome:'Willkommen bei StekMap',welcomeS:'Ein paar Einstellungen zum Start. Alles lässt sich später ändern.',lang:'Sprache',name:'Vorname oder Spitzname',bio:'Ein paar Worte über dich',photo:'Profilbild',chPhoto:'Foto wählen',
  kind:'Du angelst…',tech:'Techniken',species:'Zielfische',region:'Region, in der du am meisten angelst',country:'Land',optional:'Optional',theme:'App-Design',waters:'Farbe der Gewässer',wMine:'Ich darf angeln',wOther:'Andere Organisation',
  share:'Mein Land und meine Angelart anonym teilen, um die App zu verbessern',privacy:'Diese Angaben bleiben auf deinem Handy. Sie werden nur mit deiner Zustimmung gesendet, sobald die App online ist.',save:'Speichern',account:'Konto',
- accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert',adjust:'Foto anpassen',adjustS:'Ziehen zum Verschieben, zum Zoomen zusammendrücken oder den Regler nutzen.',cancel:'Abbrechen',ok:'Fertig',permits:'Meine Erlaubnisse',permitsS:'Die blauen Gewässer folgen deinen aktiven Erlaubnissen. Schalte eine aus, um zu sehen, was sie abdeckt.',addPermit:'+ Erlaubnis hinzufügen',permit:'Erlaubnis',on:'Aktiv',off:'Aus',edit:'Bearbeiten',scan:'Karte scannen',scanS:'Fotografiere deine Karte: Die App liest Verein, Nummer und Jahr. Prüfe danach die Felder.',org:'Organisation',assoc:'Verein oder Kartentyp',number:'Nummer',valid:'Gültig für das Jahr',permitNote:'Diese Angaben und das Foto bleiben auf deinem Handy.',del:'Diese Erlaubnis löschen',sure:'Zum Bestätigen erneut tippen',reading:'Karte wird gelesen…',scanOk:'Karte gelesen: prüfe die Felder unten.',yearMissing:'Jahr nicht gelesen: bitte eingeben',scanNo:'Die Karte konnte nicht gelesen werden. Versuche es mit mehr Licht oder fülle die Felder selbst aus.',scanErr:'Lesen fehlgeschlagen (Verbindung?). Fülle die Felder selbst aus.'},
+ accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert',adjust:'Foto anpassen',adjustS:'Ziehen zum Verschieben, zum Zoomen zusammendrücken oder den Regler nutzen.',cancel:'Abbrechen',ok:'Fertig',permits:'Meine Erlaubnisse',permitsS:'Die blauen Gewässer folgen deinen aktiven Erlaubnissen. Schalte eine aus, um zu sehen, was sie abdeckt.',addPermit:'+ Erlaubnis hinzufügen',permit:'Erlaubnis',on:'Aktiv',off:'Aus',edit:'Bearbeiten',scan:'Karte scannen',scanS:'Fotografiere deine Karte: Die App liest Verein, Nummer und Jahr. Prüfe danach die Felder.',org:'Organisation',assoc:'Verein oder Kartentyp',number:'Nummer',valid:'Gültig für das Jahr',permitNote:'Diese Angaben und das Foto bleiben auf deinem Handy.',del:'Diese Erlaubnis löschen',sure:'Zum Bestätigen erneut tippen',reading:'Karte wird gelesen…',scanOk:'Karte gelesen: prüfe die Felder unten.',yearMissing:'Jahr nicht gelesen: bitte eingeben',locDenied:'Erlaube den Standort in Einstellungen > Safari',locNone:'Position noch nicht gefunden',delCatch:'Diesen Fang löschen',logTitle:'Fangbuch',logCatches:'Fänge',logDays:'Angeltage',logBestMonth:'bester Monat',logFromPhoto:'+ Aus Foto hinzufügen',logImport:'Datei importieren',logShowMap:'Auf Karte zeigen',logHideMap:'Von Karte ausblenden',logStatsNote:'Das sind deine Fänge, nicht die Stunden ohne Biss: Hinweise, keine Gesetze.',logHour:'Uhrzeit',logMonth:'Monat',logSky:'Himmel',logWind:'Wind',logPress:'Luftdruck',logTrend:'Luftdruck über 3 Std.',logMoon:'Mond',logAll:'Alle Fänge',logEmpty:'Noch keine Fänge. Füge einen aus einem Foto hinzu: Datum, Spot und Wetter werden automatisch ausgefüllt.',logTemp:'Temperatur',logSpecies:'Art',logSize:'Länge (cm)',logWho:'Angler',logMe:'Ich',logLure:'Köder',logOnMap:'Auf Karte zeigen',secMe:'Ich',secFish:'Mein Angeln',secLook:'Aussehen',age:'Altersgruppe',u18:'Unter 18',minorNote:'Unter 18 werden keine Statistiken geteilt, und das Teilen von Spots braucht die Erlaubnis eines Elternteils.',scanNo:'Die Karte konnte nicht gelesen werden. Versuche es mit mehr Licht oder fülle die Felder selbst aus.',scanErr:'Lesen fehlgeschlagen (Verbindung?). Fülle die Felder selbst aus.'},
 en:{add:'+ Spot here',addS:'at my position',catch:'Catch',catchS:'by voice',start:'start',coins:'My spots',lgMine:'Your permits',lgOther:'Other organisation',lgNone:'Not assigned',search:'Address, town, Airbnb…',
  prof:'My profile',welcome:'Welcome to StekMap',welcomeS:'A few settings to get started. You can change everything later.',lang:'Language',name:'First name or nickname',bio:'A few words about you',photo:'Profile photo',chPhoto:'Choose a photo',
  kind:'You fish…',tech:'Techniques',species:'Target fish',region:'Region where you fish most',country:'Country',optional:'Optional',theme:'App theme',waters:'Water colours',wMine:'I can fish',wOther:'Other organisation',
  share:'Share my country and fishing style anonymously to improve the app',privacy:'This stays on your phone. It would only be sent with your consent, once the app is online.',save:'Save',account:'Account',
- accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',yearMissing:'Year not read: type it',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
+ accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',yearMissing:'Year not read: type it',locDenied:'Allow location in Settings > Safari',locNone:'Position not found yet',delCatch:'Delete this catch',logTitle:'Catch log',logCatches:'catches',logDays:'trips',logBestMonth:'best month',logFromPhoto:'+ Add from a photo',logImport:'Import a file',logShowMap:'Show on map',logHideMap:'Hide from map',logStatsNote:'These are your catches, not the hours without a bite: take them as hints, not rules.',logHour:'Hour',logMonth:'Month',logSky:'Sky',logWind:'Wind',logPress:'Pressure',logTrend:'Pressure over 3 h',logMoon:'Moon',logAll:'All catches',logEmpty:'No catches yet. Add one from a photo: date, spot and weather fill in by themselves.',logTemp:'Temperature',logSpecies:'Species',logSize:'Length (cm)',logWho:'Angler',logMe:'Me',logLure:'Lure',logOnMap:'Show on map',secMe:'Me',secFish:'My fishing',secLook:'Appearance',age:'Age group',u18:'Under 18',minorNote:'Under 18, no statistics are shared, and sharing spots will need a parent\'s permission.',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
 const OPT={
  kind:{fr:['Du bord','En bateau','En float tube','En kayak'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak'],en:['From the bank','From a boat','Float tube','Kayak']},
  tech:{fr:['Leurres','Mouche','Vif ou mort manié','Coup','Carpe','Feeder'],nl:['Kunstaas','Vliegvissen','Dood/levend aas','Witvissen','Karper','Feeder'],de:['Kunstköder','Fliegenfischen','Köderfisch','Stippen','Karpfen','Feeder'],en:['Lures','Fly','Dead or live bait','Match','Carp','Feeder']},
@@ -353,8 +445,8 @@ if(!S.permits)S.permits=[
  {id:'p1',org:'vis',name:'AHSV GHV Groene Hart (Den Haag)',number:'',valid:'2026',active:true,photo:''},
  {id:'p2',org:'vis',name:'VBV Maas (Maastricht)',number:'',valid:'2026',active:true,photo:''},
  {id:'p3',org:'gr',name:'HSV Groot Rotterdam · Viskaart XL',number:'',valid:'2027',active:true,photo:''}];
-S.profile=Object.assign({lang:(navigator.language||'fr').slice(0,2),name:'',bio:'',photo:'',country:'',kind:[],tech:[],species:[],region:'',theme:'polder',cMine:'#1D4ED8',cOther:'#EA580C',share:false,done:false},S.profile||{});
-if(!I18N[S.profile.lang])S.profile.lang='fr';
+S.profile=Object.assign({lang:(navigator.language||'nl').slice(0,2),name:'',bio:'',photo:'',country:'',kind:[],tech:[],species:[],region:'',theme:'polder',cMine:'#1D4ED8',cOther:'#EA580C',share:false,done:false,age:''},S.profile||{});
+if(!I18N[S.profile.lang])S.profile.lang='nl';
 const T=k=>(I18N[S.profile.lang]||I18N.fr)[k]||I18N.fr[k]||k;
 function applyProfile(){const p=S.profile,th=THEMES[p.theme]||THEMES.polder;
  document.documentElement.style.setProperty('--deep',th.deep);document.documentElement.style.setProperty('--acc',th.acc);
@@ -366,31 +458,31 @@ function applyProfile(){const p=S.profile,th=THEMES[p.theme]||THEMES.polder;
  badge();}
 function chips(key,sel){const L_=OPT[key][S.profile.lang]||OPT[key].fr;return `<div class="chips" data-k="${key}">${L_.map((t,i)=>`<button type="button" data-v="${i}" class="${sel.includes(i)?'on':''}" aria-pressed="${sel.includes(i)}">${esc(t)}</button>`).join('')}</div>`}
 function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0,2).toUpperCase();
- open(`${p.done?`<h2 style="font-size:30px">${T('prof')}</h2>`:`<h2 style="font-size:30px">${T('welcome')}</h2><p class="muted">${T('welcomeS')}</p>`}
- <label>${T('lang')}</label><div class="chips" data-k="lang">${[['fr','Français'],['nl','Nederlands'],['de','Deutsch'],['en','English']].map(([c,n])=>`<button type="button" data-v="${c}" class="${p.lang==c?'on':''}">${n}</button>`).join('')}</div>
- <div style="display:flex;gap:14px;align-items:center;margin-top:12px"><div class="av" id="pAv">${p.photo?`<img src="${p.photo}" alt="">`:esc(ini)}</div>
- <div style="flex:1"><button type="button" id="pPick">${T('chPhoto')}</button><input id="pFile" type="file" accept="image/*" hidden></div></div>
- <label for="pName">${T('name')}</label><input id="pName" type="text" value="${esc(p.name)}" autocomplete="nickname">
- <label for="pBio">${T('bio')} · ${T('optional')}</label><textarea id="pBio" rows="2">${esc(p.bio)}</textarea>
- <h3 style="font-size:22px;margin-top:16px">${T('permits')}</h3>
- ${S.permits.map(q=>`<div class="item" style="cursor:default"><span class="dot" style="background:${q.active?p.cMine:'#94A3B8'}"></span><span style="flex:1"><b>${esc(q.name)}</b><br><small class="muted">${q.org=='gr'?'HSV Groot Rotterdam':'VISpas'}${q.valid?' · '+esc(q.valid):''}${q.number?' · n° '+esc(q.number):''}</small></span>
-  <button type="button" data-pa="toggle" data-id="${q.id}" aria-pressed="${q.active}" style="min-width:64px">${q.active?T('on'):T('off')}</button><button type="button" data-pa="edit" data-id="${q.id}" aria-label="${T('edit')}">✎</button></div>`).join('')}
- <p class="muted" style="margin:6px 0">${T('permitsS')}</p>
- <div class="row"><button type="button" data-pa="add">${T('addPermit')}</button></div>
- <label>${T('kind')}</label>${chips('kind',p.kind)}
- <label>${T('tech')}</label>${chips('tech',p.tech)}
- <label>${T('species')}</label>${chips('species',p.species)}
- <label for="pReg">${T('region')}</label><select id="pReg">${REGIONS.map(r=>`<option value="${r[0]}" ${p.region==r[0]?'selected':''}>${esc(r[1])}</option>`).join('')}</select>
- <label for="pCty">${T('country')} · ${T('optional')}</label><select id="pCty">${COUNTRIES.map(c=>`<option value="${c[0]}" ${p.country==c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select>
- <label>${T('theme')}</label><div class="chips" data-k="theme">${Object.entries(THEMES).map(([k,t])=>`<button type="button" data-v="${k}" class="${p.theme==k?'on':''}"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${t.deep};margin-right:6px;vertical-align:-2px;box-shadow:6px 0 0 ${t.acc}"></span>&nbsp;&nbsp;${t.n}</button>`).join('')}</div>
- <label>${T('waters')}</label><p class="muted" style="margin:4px 0">${T('wMine')}</p><div class="sw" data-k="cMine">${MINEC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cMine==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
- <p class="muted" style="margin:8px 0 4px">${T('wOther')}</p><div class="sw" data-k="cOther">${OTHC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cOther==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
- <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin-top:14px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label>
- <p class="muted">${T('privacy')}</p>
- <div class="row"><button class="primary" data-a="save">${T('save')}</button></div>
- <h3 style="font-size:22px;margin-top:16px">${T('account')}</h3><p class="muted">${T('accountS')}</p>
- <div class="login"><button disabled>${T('apple')} · ${T('soon')}</button><button disabled>${T('google')} · ${T('soon')}</button><button disabled>${T('mail')} · ${T('soon')}</button></div>`);
+ const act=S.permits.filter(x=>x.active).length,L_=k=>OPT[k][p.lang]||OPT[k].fr,sum=k=>p[k].map(i=>L_(k)[i]).filter(Boolean).join(', ');
+ const sec=(id,title,info,body,openIt)=>`<details class="psec" ${openIt?'open':''}><summary><b>${title}</b><small>${esc(info||'')}</small></summary><div class="pbody">${body}</div></details>`;
+ open(`<div class="phead"><h2 style="font-size:26px">${p.done?T('prof'):T('welcome')}</h2>
+ <div class="langs" data-k="lang">${[['nl','NL'],['fr','FR'],['de','DE'],['en','EN']].map(([c,n])=>`<button type="button" data-v="${c}" class="${p.lang==c?'on':''}" aria-label="${{nl:'Nederlands',fr:'Français',de:'Deutsch',en:'English'}[c]}">${n}</button>`).join('')}</div></div>
+ ${p.done?'':`<p class="muted" style="margin:2px 0 8px">${T('welcomeS')}</p>`}
+ ${sec('me',T('secMe'),p.name||'',`<div style="display:flex;gap:12px;align-items:center"><div class="av" id="pAv" style="width:64px;height:64px;font-size:24px">${p.photo?`<img src="${p.photo}" alt="">`:esc(ini)}</div>
+  <div style="flex:1"><button type="button" id="pPick" style="width:100%">${T('chPhoto')}</button><input id="pFile" type="file" accept="image/*" hidden></div></div>
+  <label for="pName">${T('name')}</label><input id="pName" type="text" value="${esc(p.name)}" autocomplete="nickname">
+  <label for="pBio">${T('bio')} · ${T('optional')}</label><textarea id="pBio" rows="2">${esc(p.bio)}</textarea>
+  <div class="grid2" style="margin:0"><div><label for="pAge">${T('age')}</label><select id="pAge">${[['','—'],['u18',T('u18')],['18-29','18–29'],['30-44','30–44'],['45-59','45–59'],['60+','60 +']].map(a=>`<option value="${a[0]}" ${p.age==a[0]?'selected':''}>${esc(a[1])}</option>`).join('')}</select></div>
+  <div><label for="pCty">${T('country')}</label><select id="pCty">${COUNTRIES.map(c=>`<option value="${c[0]}" ${p.country==c[0]?'selected':''}>${esc(c[1])}</option>`).join('')}</select></div></div>
+  <p class="muted" id="pAgeNote" style="margin:4px 0;${p.age=='u18'?'':'display:none'}">${T('minorNote')}</p>`,!p.done)}
+ ${sec('fish',T('secFish'),sum('kind')||sum('species'),`<label>${T('kind')}</label>${chips('kind',p.kind)}<label>${T('tech')}</label>${chips('tech',p.tech)}<label>${T('species')}</label>${chips('species',p.species)}
+  <label for="pReg">${T('region')}</label><select id="pReg">${REGIONS.map(r=>`<option value="${r[0]}" ${p.region==r[0]?'selected':''}>${esc(r[1])}</option>`).join('')}</select>`)}
+ ${sec('perm',T('permits'),act+' / '+S.permits.length+' '+T('on').toLowerCase(),S.permits.map(q=>`<div class="item" style="cursor:default;min-height:50px"><span class="dot" style="background:${q.active?p.cMine:'#94A3B8'}"></span><span style="flex:1"><b style="font-size:15px">${esc(q.name)}</b><br><small class="muted">${q.org=='gr'?'HSV Groot Rotterdam':'VISpas'}${q.valid?' · '+esc(q.valid):''}${q.number?' · n° '+esc(q.number):''}</small></span>
+  <button type="button" data-pa="toggle" data-id="${q.id}" aria-pressed="${q.active}" style="min-width:60px;min-height:40px;font-size:14px">${q.active?T('on'):T('off')}</button><button type="button" data-pa="edit" data-id="${q.id}" aria-label="${T('edit')}" style="min-height:40px">✎</button></div>`).join('')+
+  `<p class="muted" style="margin:6px 0">${T('permitsS')}</p><button type="button" data-pa="add" style="width:100%">${T('addPermit')}</button>`)}
+ ${sec('look',T('secLook'),(THEMES[p.theme]||THEMES.polder).n,`<div class="chips" data-k="theme">${Object.entries(THEMES).map(([k,t])=>`<button type="button" data-v="${k}" class="${p.theme==k?'on':''}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${t.deep};margin-right:5px;vertical-align:-1px;box-shadow:5px 0 0 ${t.acc}"></span>&nbsp;${t.n}</button>`).join('')}</div>
+  <label>${T('waters')}</label><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:13px">${T('wMine')}</span><div class="sw" data-k="cMine">${MINEC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cMine==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
+  <span class="muted" style="font-size:13px">${T('wOther')}</span><div class="sw" data-k="cOther">${OTHC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cOther==c?'on':''}" style="background:${c}"></button>`).join('')}</div></div>`)}
+ ${sec('acc',T('account'),T('soon'),`<p class="muted" style="margin-top:0">${T('accountS')}</p><div class="login"><button disabled>${T('apple')}</button><button disabled>${T('google')}</button><button disabled>${T('mail')}</button></div>
+  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:10px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label><p class="muted" style="font-size:13px">${T('privacy')}</p>`)}
+ <div class="psave"><button class="primary" data-a="save" style="width:100%">${T('save')}</button></div>`);
  $('pPick').onclick=()=>$('pFile').click();
+ const ageUpd=()=>{const u=$('pAge').value=='u18';$('pAgeNote').style.display=u?'':'none';$('pShare').disabled=u;if(u)$('pShare').checked=false};$('pAge').onchange=ageUpd;ageUpd();
  $('pAv').onclick=()=>{if(!p.photo)return $('pFile').click();const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc||p.photo};
  $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);p.photoSrc=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);
@@ -403,7 +495,7 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
   if(box=='theme'){p.theme=b.dataset.v;applyProfile();box_on(b);return}
   if(box=='cMine'||box=='cOther'){p[box]=b.dataset.v;applyProfile();draw();box_on(b);return}
   if(box&&OPT[box]){const v=+b.dataset.v,a=p[box];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);return}
-  if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.share=$('pShare').checked;const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
+  if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.age=$('pAge').value;p.share=$('pShare').checked&&p.age!='u18';const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
    if(first&&!me&&p.region){const r=REGIONS.find(x=>x[0]==p.region);if(r)map.setView([r[2],r[3]],12)}}}}
 // recadrage de la photo : glisser pour déplacer, pincer ou curseur pour zoomer
 function cropper(img,done){const D=280,ov=document.createElement('div');
