@@ -141,6 +141,7 @@ $('bLayer').onclick=()=>{if(S.layer=='sat'){map.removeLayer(sat);plan.addTo(map)
 
 // eaux de pêche : tracés officiels (TOP10NL et BGT, PDOK) triés d'après tes captures VISplanner et Groot Rotterdam
 const ZC={mine:'#1D4ED8',other:'#EA580C'};const WL=[];
+const isMine=cat=>cat!='other'&&(S.permits||[]).some(p=>p.active&&p.org==cat);
 const ORG={vis:'VISpas (Sportvisunie)',gr:'Viskaart HSV Groot Rotterdam',other:'Autre organisation'};
 const ACCESS='Pêcher une eau ne donne pas le droit de marcher sur les terres autour : demande l\'accord du propriétaire et respecte les panneaux.';
 const rend=L.canvas({padding:0.3,tolerance:8});
@@ -148,12 +149,12 @@ const zoneLayer=L.layerGroup().addTo(map);
 let WATERS=null;const GRID=new Map();
 const gk=(la,lo)=>Math.floor(la*200)+':'+Math.floor(lo*200);
 function index(cat,pts,ref){const seen=new Set();pts.forEach(p=>{const k=gk(p[0],p[1]);if(!seen.has(k)){seen.add(k);(GRID.get(k)||GRID.set(k,[]).get(k)).push(ref)}})}
-function zoneSheet(cat){const mine=cat!='other';open(`<h2 style="font-size:28px">${mine?'Tu peux pêcher ici':'Autre organisation'}</h2><span class="pill" style="background:${mine?ZC.mine:ZC.other}">${mine?'✓ ':'✕ '}${esc(ORG[cat])}</span>
+function zoneSheet(cat){const mine=isMine(cat);open(`<h2 style="font-size:28px">${mine?'Tu peux pêcher ici':'Autre organisation'}</h2><span class="pill" style="background:${mine?ZC.mine:ZC.other}">${mine?'✓ ':'✕ '}${esc(mine?ORG[cat]:(cat=='other'?ORG.other:ORG[cat]+' · permis non actif'))}</span>
  <p class="muted">Tracé officiel de l'eau, colorié d'après tes cartes VISplanner et Groot Rotterdam de décembre 2026. En cas de doute, vérifie sur l'app officielle.</p>
  <p class="muted">${ACCESS}</p><div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><a href="https://groot-rotterdam.nl/water-beheer/viswaterkaart/" target="_blank" rel="noopener">Carte Groot Rotterdam</a></div><div class="row"><button data-a="close">Fermer</button></div>`);
  sc.onclick=e=>{if(e.target.dataset.a=='close')close()}}
 fetch('waters.json').then(r=>r.json()).then(W=>{WATERS=W;
- for(const cat of ['other','vis','gr']){const c=cat=='other'?ZC.other:ZC.mine;
+ for(const cat of ['other','vis','gr']){const c=isMine(cat)?ZC.mine:ZC.other;
   W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
   W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
  applyProfile();draw();}).catch(()=>toast('Tracés des eaux indisponibles hors connexion'));
@@ -165,8 +166,8 @@ function inPoly(la,lo,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){
 function zoneAt(la,lo){if(!WATERS)return null;let best=null,bd=40;const a=Math.floor(la*200),b=Math.floor(lo*200);
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)(GRID.get((a+i)+':'+(b+j))||[]).forEach(z=>{
   if(z.t=='p'&&inPoly(la,lo,z.pts[0])){if(bd>0||z.cat!='other'){bd=0;best=z}return}
-  const P=z.t=='p'?z.pts[0]:z.pts;for(let n=1;n<P.length;n++){const d=segDist(la,lo,P[n-1],P[n]);if(d<bd||(d==bd&&z.cat!='other')){bd=d;best=z}}});
- return best?{cat:best.cat=='other'?'other':'mine',org:ORG[best.cat]}:null}
+  const P=z.t=='p'?z.pts[0]:z.pts;for(let n=1;n<P.length;n++){const d=segDist(la,lo,P[n-1],P[n]);if(d<bd||(d==bd&&isMine(z.cat))){bd=d;best=z}}});
+ return best?{cat:isMine(best.cat)?'mine':'other',org:ORG[best.cat]}:null}
 
 // vue de la rue : le petit pêcheur
 let svMode=false;
@@ -324,22 +325,22 @@ fr:{add:'+ Coin ici',addS:'à ma position',catch:'Prise',catchS:'à la voix',sta
  prof:'Mon profil',welcome:'Bienvenue sur StekMap',welcomeS:'Quelques réglages pour commencer. Tout est modifiable plus tard.',lang:'Langue',name:'Prénom ou pseudo',bio:'Quelques mots sur toi',photo:'Photo de profil',chPhoto:'Choisir une photo',
  kind:'Tu pêches…',tech:'Techniques',species:'Poissons recherchés',region:'Région où tu pêches le plus',country:'Pays',optional:'Facultatif',theme:'Thème de l\'app',waters:'Couleur des eaux',wMine:'Je peux pêcher',wOther:'Autre organisation',
  share:'Partager de façon anonyme mon pays et mon type de pêche pour améliorer l\'app',privacy:'Ces infos restent dans ton téléphone. Elles ne seraient envoyées qu\'avec ton accord, une fois l\'app en ligne.',save:'Enregistrer',account:'Compte',
- accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré'},
+ accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré',adjust:'Ajuste ta photo',adjustS:'Glisse pour la déplacer, pince ou utilise le curseur pour zoomer.',cancel:'Annuler',ok:'Valider',permits:'Mes permis',permitsS:'Les eaux bleues de la carte suivent tes permis actifs. Désactive un permis pour voir ce qu\'il te couvre.',addPermit:'+ Ajouter un permis',permit:'Permis',on:'Actif',off:'Inactif',edit:'Modifier',scan:'Scanner la carte',scanS:'Photographie ta carte de permis : l\'app lit l\'association, le numéro et l\'année. Vérifie ensuite les champs.',org:'Organisation',assoc:'Association ou type de carte',number:'Numéro',valid:'Valable pour l\'année',permitNote:'Ces infos et la photo restent dans ton téléphone.',del:'Supprimer ce permis',sure:'Toucher encore pour confirmer',reading:'Lecture de la carte…',scanOk:'Carte lue : vérifie les champs ci-dessous.',scanNo:'Je n\'ai pas su lire la carte. Essaie avec plus de lumière, ou remplis les champs à la main.',scanErr:'La lecture a échoué (connexion ?). Remplis les champs à la main.'},
 nl:{add:'+ Stek hier',addS:'op mijn positie',catch:'Vangst',catchS:'met je stem',start:'starten',coins:'Mijn stekken',lgMine:'Jouw vergunningen',lgOther:'Andere organisatie',lgNone:'Niet toegewezen',search:'Adres, plaats, Airbnb…',
  prof:'Mijn profiel',welcome:'Welkom bij StekMap',welcomeS:'Een paar instellingen om te beginnen. Alles is later aan te passen.',lang:'Taal',name:'Voornaam of bijnaam',bio:'Een paar woorden over jezelf',photo:'Profielfoto',chPhoto:'Foto kiezen',
  kind:'Je vist…',tech:'Technieken',species:'Doelvissen',region:'Regio waar je het meest vist',country:'Land',optional:'Optioneel',theme:'Thema van de app',waters:'Kleur van het water',wMine:'Ik mag vissen',wOther:'Andere organisatie',
  share:'Mijn land en visstijl anoniem delen om de app te verbeteren',privacy:'Deze gegevens blijven op je telefoon. Ze worden alleen met jouw toestemming verstuurd, zodra de app online is.',save:'Opslaan',account:'Account',
- accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen'},
+ accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen',adjust:'Pas je foto aan',adjustS:'Sleep om te verplaatsen, knijp of gebruik de schuifregelaar om te zoomen.',cancel:'Annuleren',ok:'Klaar',permits:'Mijn vergunningen',permitsS:'Het blauwe water op de kaart volgt je actieve vergunningen. Zet er een uit om te zien wat die dekt.',addPermit:'+ Vergunning toevoegen',permit:'Vergunning',on:'Actief',off:'Uit',edit:'Wijzigen',scan:'Pas scannen',scanS:'Maak een foto van je vispas: de app leest vereniging, nummer en jaar. Controleer daarna de velden.',org:'Organisatie',assoc:'Vereniging of type pas',number:'Nummer',valid:'Geldig voor het jaar',permitNote:'Deze gegevens en de foto blijven op je telefoon.',del:'Deze vergunning verwijderen',sure:'Nogmaals tikken om te bevestigen',reading:'Pas wordt gelezen…',scanOk:'Pas gelezen: controleer de velden hieronder.',scanNo:'De pas kon niet gelezen worden. Probeer met meer licht of vul de velden zelf in.',scanErr:'Lezen mislukt (verbinding?). Vul de velden zelf in.'},
 de:{add:'+ Spot hier',addS:'an meiner Position',catch:'Fang',catchS:'per Stimme',start:'starten',coins:'Meine Spots',lgMine:'Deine Erlaubnisse',lgOther:'Andere Organisation',lgNone:'Nicht vergeben',search:'Adresse, Ort, Airbnb…',
  prof:'Mein Profil',welcome:'Willkommen bei StekMap',welcomeS:'Ein paar Einstellungen zum Start. Alles lässt sich später ändern.',lang:'Sprache',name:'Vorname oder Spitzname',bio:'Ein paar Worte über dich',photo:'Profilbild',chPhoto:'Foto wählen',
  kind:'Du angelst…',tech:'Techniken',species:'Zielfische',region:'Region, in der du am meisten angelst',country:'Land',optional:'Optional',theme:'App-Design',waters:'Farbe der Gewässer',wMine:'Ich darf angeln',wOther:'Andere Organisation',
  share:'Mein Land und meine Angelart anonym teilen, um die App zu verbessern',privacy:'Diese Angaben bleiben auf deinem Handy. Sie werden nur mit deiner Zustimmung gesendet, sobald die App online ist.',save:'Speichern',account:'Konto',
- accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert'},
+ accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert',adjust:'Foto anpassen',adjustS:'Ziehen zum Verschieben, zum Zoomen zusammendrücken oder den Regler nutzen.',cancel:'Abbrechen',ok:'Fertig',permits:'Meine Erlaubnisse',permitsS:'Die blauen Gewässer folgen deinen aktiven Erlaubnissen. Schalte eine aus, um zu sehen, was sie abdeckt.',addPermit:'+ Erlaubnis hinzufügen',permit:'Erlaubnis',on:'Aktiv',off:'Aus',edit:'Bearbeiten',scan:'Karte scannen',scanS:'Fotografiere deine Karte: Die App liest Verein, Nummer und Jahr. Prüfe danach die Felder.',org:'Organisation',assoc:'Verein oder Kartentyp',number:'Nummer',valid:'Gültig für das Jahr',permitNote:'Diese Angaben und das Foto bleiben auf deinem Handy.',del:'Diese Erlaubnis löschen',sure:'Zum Bestätigen erneut tippen',reading:'Karte wird gelesen…',scanOk:'Karte gelesen: prüfe die Felder unten.',scanNo:'Die Karte konnte nicht gelesen werden. Versuche es mit mehr Licht oder fülle die Felder selbst aus.',scanErr:'Lesen fehlgeschlagen (Verbindung?). Fülle die Felder selbst aus.'},
 en:{add:'+ Spot here',addS:'at my position',catch:'Catch',catchS:'by voice',start:'start',coins:'My spots',lgMine:'Your permits',lgOther:'Other organisation',lgNone:'Not assigned',search:'Address, town, Airbnb…',
  prof:'My profile',welcome:'Welcome to StekMap',welcomeS:'A few settings to get started. You can change everything later.',lang:'Language',name:'First name or nickname',bio:'A few words about you',photo:'Profile photo',chPhoto:'Choose a photo',
  kind:'You fish…',tech:'Techniques',species:'Target fish',region:'Region where you fish most',country:'Country',optional:'Optional',theme:'App theme',waters:'Water colours',wMine:'I can fish',wOther:'Other organisation',
  share:'Share my country and fishing style anonymously to improve the app',privacy:'This stays on your phone. It would only be sent with your consent, once the app is online.',save:'Save',account:'Account',
- accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved'}};
+ accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
 const OPT={
  kind:{fr:['Du bord','En bateau','En float tube','En kayak'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak'],en:['From the bank','From a boat','Float tube','Kayak']},
  tech:{fr:['Leurres','Mouche','Vif ou mort manié','Coup','Carpe','Feeder'],nl:['Kunstaas','Vliegvissen','Dood/levend aas','Witvissen','Karper','Feeder'],de:['Kunstköder','Fliegenfischen','Köderfisch','Stippen','Karpfen','Feeder'],en:['Lures','Fly','Dead or live bait','Match','Carp','Feeder']},
@@ -348,6 +349,10 @@ const COUNTRIES=[['','—'],['BE','België / Belgique'],['NL','Nederland'],['DE'
 const REGIONS=[['','—'],['krimpenerwaard','Krimpenerwaard',51.95,4.75],['lopikerwaard','Lopikerwaard',51.99,4.88],['rotterdam','Rotterdam',51.92,4.48],['groenehart','Groene Hart',52.05,4.75],['utrecht','Utrecht',52.09,5.12],['limburg','Limburg / Maastricht',50.85,5.69],['betuwe','Betuwe / Linge',51.90,5.25]];
 const THEMES={polder:{n:'Polder',deep:'#0E3B43',acc:'#C2410C'},nuit:{n:'Nuit',deep:'#111827',acc:'#2563EB'},roseau:{n:'Roseau',deep:'#33461F',acc:'#5E7A2E'},brochet:{n:'Brochet',deep:'#3B3424',acc:'#B0761A'}};
 const MINEC=['#1D4ED8','#15803D','#DB2777','#7C3AED'],OTHC=['#EA580C','#DC2626','#CA8A04','#475569'];
+if(!S.permits)S.permits=[
+ {id:'p1',org:'vis',name:'AHSV GHV Groene Hart (Den Haag)',number:'',valid:'2026',active:true,photo:''},
+ {id:'p2',org:'vis',name:'VBV Maas (Maastricht)',number:'',valid:'2026',active:true,photo:''},
+ {id:'p3',org:'gr',name:'HSV Groot Rotterdam · Viskaart XL',number:'',valid:'2027',active:true,photo:''}];
 S.profile=Object.assign({lang:(navigator.language||'fr').slice(0,2),name:'',bio:'',photo:'',country:'',kind:[],tech:[],species:[],region:'',theme:'polder',cMine:'#1D4ED8',cOther:'#EA580C',share:false,done:false},S.profile||{});
 if(!I18N[S.profile.lang])S.profile.lang='fr';
 const T=k=>(I18N[S.profile.lang]||I18N.fr)[k]||I18N.fr[k]||k;
@@ -356,7 +361,7 @@ function applyProfile(){const p=S.profile,th=THEMES[p.theme]||THEMES.polder;
  document.querySelector('meta[name=theme-color]').setAttribute('content',th.deep);document.documentElement.lang=p.lang;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));$('q').placeholder=T('search');
  ZC.mine=p.cMine;ZC.other=p.cOther;$('lgM').style.background=p.cMine;$('lgO').style.background=p.cOther;
- WL.forEach(([l,cat])=>{const c=cat=='other'?p.cOther:p.cMine;l.setStyle({color:c,fillColor:c})});
+ WL.forEach(([l,cat])=>{const c=isMine(cat)?p.cMine:p.cOther;l.setStyle({color:c,fillColor:c})});
  $('bProf').innerHTML=p.photo?`<img src="${p.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
  badge();}
 function chips(key,sel){const L_=OPT[key][S.profile.lang]||OPT[key].fr;return `<div class="chips" data-k="${key}">${L_.map((t,i)=>`<button type="button" data-v="${i}" class="${sel.includes(i)?'on':''}" aria-pressed="${sel.includes(i)}">${esc(t)}</button>`).join('')}</div>`}
@@ -367,6 +372,11 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
  <div style="flex:1"><button type="button" id="pPick">${T('chPhoto')}</button><input id="pFile" type="file" accept="image/*" hidden></div></div>
  <label for="pName">${T('name')}</label><input id="pName" type="text" value="${esc(p.name)}" autocomplete="nickname">
  <label for="pBio">${T('bio')} · ${T('optional')}</label><textarea id="pBio" rows="2">${esc(p.bio)}</textarea>
+ <h3 style="font-size:22px;margin-top:16px">${T('permits')}</h3>
+ ${S.permits.map(q=>`<div class="item" style="cursor:default"><span class="dot" style="background:${q.active?p.cMine:'#94A3B8'}"></span><span style="flex:1"><b>${esc(q.name)}</b><br><small class="muted">${q.org=='gr'?'HSV Groot Rotterdam':'VISpas'}${q.valid?' · '+esc(q.valid):''}${q.number?' · n° '+esc(q.number):''}</small></span>
+  <button type="button" data-pa="toggle" data-id="${q.id}" aria-pressed="${q.active}" style="min-width:64px">${q.active?T('on'):T('off')}</button><button type="button" data-pa="edit" data-id="${q.id}" aria-label="${T('edit')}">✎</button></div>`).join('')}
+ <p class="muted" style="margin:6px 0">${T('permitsS')}</p>
+ <div class="row"><button type="button" data-pa="add">${T('addPermit')}</button></div>
  <label>${T('kind')}</label>${chips('kind',p.kind)}
  <label>${T('tech')}</label>${chips('tech',p.tech)}
  <label>${T('species')}</label>${chips('species',p.species)}
@@ -381,15 +391,78 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
  <h3 style="font-size:22px;margin-top:16px">${T('account')}</h3><p class="muted">${T('accountS')}</p>
  <div class="login"><button disabled>${T('apple')} · ${T('soon')}</button><button disabled>${T('google')} · ${T('soon')}</button><button disabled>${T('mail')} · ${T('soon')}</button></div>`);
  $('pPick').onclick=()=>$('pFile').click();
- $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),z=256,m=Math.min(img.width,img.height);c.width=c.height=z;
-  c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);p.photo=c.toDataURL('image/jpeg',.8);$('pAv').innerHTML=`<img src="${p.photo}" alt="">`;URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)};
+ $('pAv').onclick=()=>{if(!p.photo)return $('pFile').click();const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc||p.photo};
+ $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);p.photoSrc=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);
+  const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc};img.src=URL.createObjectURL(f);e.target.value=''};
  sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.parentElement.dataset.k;
+  if(b.dataset.pa){p.name=$('pName').value;p.bio=$('pBio').value;const q=S.permits.find(x=>x.id==b.dataset.id);
+   if(b.dataset.pa=='toggle'){q.active=!q.active;save();applyProfile();draw();profileSheet();return}
+   permitSheet(b.dataset.pa=='add'?null:q);return}
   if(box=='lang'){p.name=$('pName').value;p.bio=$('pBio').value;p.lang=b.dataset.v;applyProfile();profileSheet();return}
   if(box=='theme'){p.theme=b.dataset.v;applyProfile();box_on(b);return}
   if(box=='cMine'||box=='cOther'){p[box]=b.dataset.v;applyProfile();draw();box_on(b);return}
   if(box&&OPT[box]){const v=+b.dataset.v,a=p[box];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);return}
   if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.share=$('pShare').checked;const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
    if(first&&!me&&p.region){const r=REGIONS.find(x=>x[0]==p.region);if(r)map.setView([r[2],r[3]],12)}}}}
+// recadrage de la photo : glisser pour déplacer, pincer ou curseur pour zoomer
+function cropper(img,done){const D=280,ov=document.createElement('div');
+ ov.style.cssText='position:fixed;inset:0;z-index:2000;background:#071C20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;touch-action:none';
+ ov.innerHTML=`<h2 style="color:#fff;font-size:28px;margin:0">${T('adjust')}</h2><p style="color:#BFD3D0;margin:0;text-align:center">${T('adjustS')}</p>
+ <canvas width="${D*2}" height="${D*2}" style="width:${D}px;height:${D}px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 2000px #0006;touch-action:none;cursor:grab"></canvas>
+ <label style="color:#fff;width:${D}px;display:flex;align-items:center;gap:10px">−<input type="range" min="1" max="5" step="0.01" value="1" style="flex:1;height:44px" aria-label="Zoom">+</label>
+ <div style="display:flex;gap:10px;width:${D}px"><button type="button" data-c="no" style="flex:1">${T('cancel')}</button><button type="button" data-c="ok" class="primary" style="flex:1">${T('ok')}</button></div>`;
+ document.body.appendChild(ov);const cv=ov.querySelector('canvas'),cx=cv.getContext('2d'),rg=ov.querySelector('input');
+ const base=Math.max(D/img.width,D/img.height);let z=1,ox=0,oy=0;
+ const clamp=()=>{const w=img.width*base*z,h=img.height*base*z,mx=(w-D)/2,my=(h-D)/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy))};
+ const paint=(ctx,S)=>{const k=S/D,w=img.width*base*z*k,h=img.height*base*z*k;ctx.fillStyle='#000';ctx.fillRect(0,0,S,S);ctx.drawImage(img,S/2-w/2+ox*k,S/2-h/2+oy*k,w,h)};
+ const draw_=()=>{clamp();paint(cx,D*2)};draw_();
+ rg.oninput=()=>{z=+rg.value;draw_()};
+ const pts=new Map();let last=null,pinch=null;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size==2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z}}else last=[e.clientX,e.clientY]});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&pts.size==2){const[a,b]=[...pts.values()];z=Math.max(1,Math.min(5,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));rg.value=z;draw_();return}
+  if(last){ox+=e.clientX-last[0];oy+=e.clientY-last[1];last=[e.clientX,e.clientY];draw_()}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)last=null;else last=[...pts.values()][0]};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();z=Math.max(1,Math.min(5,z*(e.deltaY<0?1.08:0.93)));rg.value=z;draw_()},{passive:false});
+ ov.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;if(c=='ok'){const o=document.createElement('canvas');o.width=o.height=256;paint(o.getContext('2d'),256);done(o.toDataURL('image/jpeg',.85))}ov.remove()});}
+// ===== permis : ajout, modification, scan de la carte =====
+let TESS=null;
+function loadTess(){return TESS||(TESS=new Promise((ok,ko)=>{const sc_=document.createElement('script');sc_.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc_.onload=()=>ok(window.Tesseract);sc_.onerror=ko;document.head.appendChild(sc_)}))}
+function parsePermit(txt){const t=txt.replace(/[|]/g,' '),r={};
+ if(/groot.?rotterdam/i.test(t))r.org='gr';else if(/vis ?pas|sportvis|federatie|hengelsport/i.test(t))r.org='vis';
+ const nums=(t.match(/\b\d[\d .]{5,14}\d\b/g)||[]).map(x=>x.replace(/[ .]/g,'')).filter(x=>x.length>=6&&x.length<=12&&!/^20\d\d$/.test(x));
+ if(nums.length)r.number=nums.sort((a,b)=>b.length-a.length)[0];
+ const y=t.match(/\b20[2-4]\d\b/g);if(y)r.valid=y.sort().pop();
+ const line=t.split(/\n/).map(x=>x.trim()).find(x=>/\b(A?HSV|HV|VBV|HSV|Hengelsport|Visstand|Vereniging|Groot Rotterdam)\b/i.test(x));if(line)r.name=line.replace(/\s+/g,' ').slice(0,60);
+ return r}
+function permitSheet(q){const isNew=!q;q=q||{id:'p'+Date.now(),org:'vis',name:'',number:'',valid:String(new Date().getFullYear()),active:true,photo:''};
+ open(`<h2 style="font-size:28px">${isNew?T('addPermit'):T('permit')}</h2>
+ <div class="row"><button type="button" class="primary" id="scanB">${T('scan')}</button><input id="scanF" type="file" accept="image/*" capture="environment" hidden></div>
+ <p class="muted" id="scanS">${T('scanS')}</p>${q.photo?`<img src="${q.photo}" alt="" style="width:100%;border-radius:12px;margin:6px 0">`:''}
+ <label>${T('org')}</label><div class="chips" data-k="org"><button type="button" data-v="vis" class="${q.org=='vis'?'on':''}">VISpas</button><button type="button" data-v="gr" class="${q.org=='gr'?'on':''}">HSV Groot Rotterdam</button></div>
+ <label for="qName">${T('assoc')}</label><input id="qName" type="text" value="${esc(q.name)}" list="qList" placeholder="AHSV GHV Groene Hart">
+ <datalist id="qList"><option value="AHSV GHV Groene Hart (Den Haag)"><option value="VBV Maas (Maastricht)"><option value="HSV Groot Rotterdam · Viskaart"><option value="HSV Groot Rotterdam · Viskaart XL"></datalist>
+ <label for="qNum">${T('number')}</label><input id="qNum" type="text" inputmode="numeric" value="${esc(q.number)}">
+ <label for="qYear">${T('valid')}</label><input id="qYear" type="text" inputmode="numeric" value="${esc(q.valid)}">
+ <p class="muted">${T('permitNote')}</p>
+ <div class="row"><button type="button" data-q="back">${T('cancel')}</button><button type="button" class="primary" data-q="save">${T('save')}</button></div>
+ ${isNew?'':`<div class="row"><button type="button" data-q="del" style="color:#B91C1C">${T('del')}</button></div>`}`);
+ $('scanB').onclick=()=>$('scanF').click();
+ $('scanF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);await img.decode();
+  const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  q.photo=c.toDataURL('image/jpeg',.75);$('scanS').textContent=T('reading');
+  try{const Tz=await loadTess();const r=await Tz.recognize(c,'eng+nld',{logger:m=>{if(m.status=='recognizing text')$('scanS').textContent=T('reading')+' '+Math.round(m.progress*100)+' %'}});
+   const got=parsePermit(r.data.text);if(got.org){q.org=got.org;document.querySelectorAll('[data-k=org] button').forEach(x=>x.classList.toggle('on',x.dataset.v==got.org))}
+   if(got.name)$('qName').value=got.name;if(got.number)$('qNum').value=got.number;if(got.valid)$('qYear').value=got.valid;
+   $('scanS').textContent=(got.number||got.name)?T('scanOk'):T('scanNo')}catch(_){$('scanS').textContent=T('scanErr')}};
+ sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.parentElement.dataset.k=='org'){q.org=b.dataset.v;box_on(b);return}
+  const a=b.dataset.q;if(a=='back'){profileSheet();return}
+  if(a=='del'){if(b.dataset.sure){S.permits=S.permits.filter(x=>x.id!==q.id);save();applyProfile();draw();profileSheet()}else{b.dataset.sure=1;b.textContent=T('sure')}return}
+  if(a=='save'){q.name=$('qName').value.trim()||(q.org=='gr'?'HSV Groot Rotterdam':'VISpas');q.number=$('qNum').value.trim();q.valid=$('qYear').value.trim();
+   if(isNew)S.permits.push(q);save();applyProfile();draw();profileSheet()}}}
 function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 $('bProf').onclick=profileSheet;
 applyProfile();
