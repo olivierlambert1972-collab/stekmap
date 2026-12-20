@@ -430,12 +430,20 @@ function cropper(img,done){const D=280,ov=document.createElement('div');
 // ===== permis : ajout, modification, scan de la carte =====
 let TESS=null;
 function loadTess(){return TESS||(TESS=new Promise((ok,ko)=>{const sc_=document.createElement('script');sc_.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc_.onload=()=>ok(window.Tesseract);sc_.onerror=ko;document.head.appendChild(sc_)}))}
-function parsePermit(txt){const t=txt.replace(/[|]/g,' '),r={};
- if(/groot.?rotterdam/i.test(t))r.org='gr';else if(/vis ?pas|sportvis|federatie|hengelsport/i.test(t))r.org='vis';
- const nums=(t.match(/\b\d[\d .]{5,14}\d\b/g)||[]).map(x=>x.replace(/[ .]/g,'')).filter(x=>x.length>=6&&x.length<=12&&!/^20\d\d$/.test(x));
+function parsePermit(txt){const t=txt.replace(/[|“”"'’‘]/g,' '),r={},lines=t.split(/\n/).map(x=>x.replace(/^[^A-Za-zÀ-ÿ0-9]+/,'').trim()).filter(Boolean);
+ if(/groot.?rotterdam/i.test(t))r.org='gr';else if(/vis ?pas|sportvisunie|sportvisserij/i.test(t))r.org='vis';
+ // numéro de membre : la plus longue suite de chiffres (8 à 16), jamais une date
+ const nums=(t.match(/\d[\d ]{6,18}\d/g)||[]).map(x=>x.replace(/ /g,'')).filter(x=>x.length>=8&&x.length<=16);
  if(nums.length)r.number=nums.sort((a,b)=>b.length-a.length)[0];
- const y=t.match(/\b20[2-4]\d\b/g);if(y)r.valid=y.sort().pop();
- const line=t.split(/\n/).map(x=>x.trim()).find(x=>/\b(A?HSV|HV|VBV|HSV|Hengelsport|Visstand|Vereniging|Groot Rotterdam)\b/i.test(x));if(line)r.name=line.replace(/\s+/g,' ').slice(0,60);
+ // année : après VISPAS / Viskaart, corrigée si mal lue (2097 -> 2027)
+ const cy=new Date().getFullYear(),ym=t.match(/(?:vis ?pas|viskaart(?: xl)?)\s*(\d{4})/i)||t.match(/\b(20\d\d)\b(?![-\/.]\d)/);
+ if(ym){let y=+ym[1];if(y<cy-1||y>cy+2){const d=y%10;y=[2020+d,2030+d].sort((a,b)=>Math.abs(a-cy)-Math.abs(b-cy))[0]}r.valid=String(y)}
+ // association : la ligne après « lidmaatschap van », hors Sportvisunie
+ const i=lines.findIndex(x=>/lidmaatschap/i.test(x));
+ let assoc=(i>=0?lines.slice(i+1):lines).find(x=>/[a-z]{4}/i.test(x)&&!/sportvis|bewijs|lidmaatschap|www|vis ?pas/i.test(x)&&/(hengel|vis|hsv|hv|ahsv|vbv|groene|vereniging|te )/i.test(x));
+ if(assoc){assoc=assoc.replace(/\s+/g,' ');const m=assoc.match(/^(.*?)\s+te\s+(.+)$/i);
+  if(m)assoc=m[1]+' ('+m[2].toLowerCase().replace(/(^|[\s-])\S/g,c=>c.toUpperCase())+')';r.name=assoc.slice(0,60)}
+ if(r.org=='gr'&&!r.name)r.name=/xl/i.test(t)?'HSV Groot Rotterdam · Viskaart XL':'HSV Groot Rotterdam · Viskaart';
  return r}
 function permitSheet(q){const isNew=!q;q=q||{id:'p'+Date.now(),org:'vis',name:'',number:'',valid:String(new Date().getFullYear()),active:true,photo:''};
  open(`<h2 style="font-size:28px">${isNew?T('addPermit'):T('permit')}</h2>
@@ -453,6 +461,9 @@ function permitSheet(q){const isNew=!q;q=q||{id:'p'+Date.now(),org:'vis',name:''
  $('scanF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);await img.decode();
   const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   q.photo=c.toDataURL('image/jpeg',.75);$('scanS').textContent=T('reading');
+  {const g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height),px=d.data;let lo=255,hi=0;const L_=new Uint8Array(px.length/4);
+   for(let i=0;i<L_.length;i++){const v=(px[4*i]*.3+px[4*i+1]*.59+px[4*i+2]*.11)|0;L_[i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+   const k_=255/Math.max(1,hi-lo);for(let i=0;i<L_.length;i++){const v=(L_[i]-lo)*k_;px[4*i]=px[4*i+1]=px[4*i+2]=v}g.putImageData(d,0,0)}
   try{const Tz=await loadTess();const r=await Tz.recognize(c,'eng+nld',{logger:m=>{if(m.status=='recognizing text')$('scanS').textContent=T('reading')+' '+Math.round(m.progress*100)+' %'}});
    const got=parsePermit(r.data.text);if(got.org){q.org=got.org;document.querySelectorAll('[data-k=org] button').forEach(x=>x.classList.toggle('on',x.dataset.v==got.org))}
    if(got.name)$('qName').value=got.name;if(got.number)$('qNum').value=got.number;if(got.valid)$('qYear').value=got.valid;
@@ -462,7 +473,9 @@ function permitSheet(q){const isNew=!q;q=q||{id:'p'+Date.now(),org:'vis',name:''
   const a=b.dataset.q;if(a=='back'){profileSheet();return}
   if(a=='del'){if(b.dataset.sure){S.permits=S.permits.filter(x=>x.id!==q.id);save();applyProfile();draw();profileSheet()}else{b.dataset.sure=1;b.textContent=T('sure')}return}
   if(a=='save'){q.name=$('qName').value.trim()||(q.org=='gr'?'HSV Groot Rotterdam':'VISpas');q.number=$('qNum').value.trim();q.valid=$('qYear').value.trim();
-   if(isNew)S.permits.push(q);save();applyProfile();draw();profileSheet()}}}
+   if(isNew){const key=x=>(x.name.toLowerCase().match(/maas|groene hart|groot rotterdam|[a-z]{5,}/)||[''])[0];
+    const twin=S.permits.find(x=>x.org==q.org&&key(x)&&key(x)==key(q));
+    if(twin){Object.assign(twin,{name:q.name,number:q.number,valid:q.valid,photo:q.photo||twin.photo,active:true})}else S.permits.push(q)}save();applyProfile();draw();profileSheet()}}}
 function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 $('bProf').onclick=profileSheet;
 applyProfile();
