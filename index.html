@@ -60,6 +60,9 @@ input[type=text],input[type=number],textarea{width:100%;min-height:48px;border:1
 .lbl{background:#ffffffe6;border:0;border-radius:8px;box-shadow:none;font-weight:700;font-size:13px;padding:1px 6px}
 .lbl::before{display:none}
 .me{width:20px;height:20px;border-radius:50%;background:#2563EB;border:4px solid #fff;box-shadow:0 0 0 6px #2563eb40}
+#legend{position:fixed;left:10px;bottom:calc(var(--sb) + 84px);z-index:500;background:#fffffff0;border-radius:14px;padding:8px 12px;box-shadow:0 4px 12px #0003;font-size:14px;line-height:1.5;border:0;min-height:0;font-weight:500;text-align:left}
+#legend span{display:flex;align-items:center;gap:8px}#legend i{width:22px;height:14px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:11px;color:#fff}
+#legend.off{opacity:.6}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:1000;background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;display:none;max-width:90vw;text-align:center}
 #hint{position:fixed;left:12px;right:80px;top:calc(var(--st) + 72px);z-index:500;background:var(--acc);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -82,6 +85,7 @@ input[type=text],input[type=number],textarea{width:100%;min-height:48px;border:1
  <button id="bSession" class="dark">Session<small>démarrer</small></button>
  <button id="bList" style="background:#fff">Mes coins<small id="nCoins"></small></button>
 </div>
+<button id="legend" aria-label="Légende, toucher pour masquer ou afficher les zones"><span><i style="background:#1D4ED8">✓</i>Tes permis</span><span><i style="background:#EA580C">✕</i>Autre organisation</span><span><i style="background:#7DD3FC;color:#0E3B43">–</i>Non attribuée</span></button>
 <div id="scrim"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sc"></div></div>
 <div id="toast"></div>
@@ -109,21 +113,53 @@ const $=id=>document.getElementById(id);
 const toast=(m,ms=2500)=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',ms)};
 
 // position
-let me=null,meMk=null,acc=null,watching=false;
-function onPos(p){me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
+let me=null,meMk=null,acc=null,watching=false,follow=true,firstFix=true;
+function onPos(p){me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()};
  if(!meMk){meMk=L.marker([me.lat,me.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20]}),interactive:false}).addTo(map);acc=L.circle([me.lat,me.lon],{radius:me.acc,weight:0,fillOpacity:.12}).addTo(map)}
  else{meMk.setLatLng([me.lat,me.lon]);acc.setLatLng([me.lat,me.lon]).setRadius(me.acc)}
+ if(firstFix){firstFix=false;map.setView([me.lat,me.lon],15)}else if(follow){map.panTo([me.lat,me.lon],{animate:true})}
  if(S.cur)trackPoint(me);
  nearCheck();
 }
 function startWatch(){if(watching||!navigator.geolocation)return;watching=true;
  navigator.geolocation.watchPosition(onPos,e=>{watching=false;toast(e.code==1?'Autorise la localisation dans Réglages > Safari':'Position introuvable pour l\'instant')},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
-function getPos(){return new Promise((ok,ko)=>{if(me&&Date.now()-(me.at||0)<1)return ok(me);if(!navigator.geolocation)return ko();navigator.geolocation.getCurrentPosition(p=>{onPos(p);ok(me)},ko,{enableHighAccuracy:true,timeout:15000,maximumAge:10000})})}
-$('bLoc').onclick=()=>{startWatch();getPos().then(p=>map.setView([p.lat,p.lon],16)).catch(()=>toast('Position introuvable. Vérifie que la localisation est autorisée.'))};
+function getPos(){return new Promise((ok,ko)=>{if(me&&Date.now()-(me.at||0)<30000)return ok(me);if(!navigator.geolocation)return ko();navigator.geolocation.getCurrentPosition(p=>{onPos(p);ok(me)},ko,{enableHighAccuracy:true,timeout:15000,maximumAge:10000})})}
+function setFollow(on){follow=on;$('bLoc').classList.toggle('on',on)}
+$('bLoc').onclick=()=>{startWatch();setFollow(true);getPos().then(p=>map.setView([p.lat,p.lon],Math.max(map.getZoom(),15))).catch(()=>toast('Position introuvable. Vérifie que la localisation est autorisée.'))};
+map.on('dragstart',()=>{if(follow){setFollow(false);toast('Suivi en pause : touche la cible pour te suivre à nouveau',2500)}});
 startWatch();
 
 // calques
 $('bLayer').onclick=()=>{if(S.layer=='sat'){map.removeLayer(sat);plan.addTo(map);S.layer='plan'}else{map.removeLayer(plan);sat.addTo(map);S.layer='sat'}save();toast(S.layer=='sat'?'Vue satellite':'Vue plan',1200)};
+
+// eaux de pêche : tracés officiels (TOP10NL et BGT, PDOK) triés d'après tes captures VISplanner et Groot Rotterdam
+const ZC={mine:'#1D4ED8',other:'#EA580C'};
+const ORG={vis:'VISpas (Sportvisunie)',gr:'Viskaart HSV Groot Rotterdam',other:'Autre organisation'};
+const ACCESS='Pêcher une eau ne donne pas le droit de marcher sur les terres autour : demande l\'accord du propriétaire et respecte les panneaux.';
+const rend=L.canvas({padding:0.3,tolerance:8});
+const zoneLayer=L.layerGroup().addTo(map);
+let WATERS=null;const GRID=new Map();
+const gk=(la,lo)=>Math.floor(la*200)+':'+Math.floor(lo*200);
+function index(cat,pts,ref){const seen=new Set();pts.forEach(p=>{const k=gk(p[0],p[1]);if(!seen.has(k)){seen.add(k);(GRID.get(k)||GRID.set(k,[]).get(k)).push(ref)}})}
+function zoneSheet(cat){const mine=cat!='other';open(`<h2 style="font-size:28px">${mine?'Tu peux pêcher ici':'Autre organisation'}</h2><span class="pill" style="background:${mine?ZC.mine:ZC.other}">${mine?'✓ ':'✕ '}${esc(ORG[cat])}</span>
+ <p class="muted">Tracé officiel de l'eau, colorié d'après tes cartes VISplanner et Groot Rotterdam de décembre 2026. En cas de doute, vérifie sur l'app officielle.</p>
+ <p class="muted">${ACCESS}</p><div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><a href="https://groot-rotterdam.nl/water-beheer/viswaterkaart/" target="_blank" rel="noopener">Carte Groot Rotterdam</a></div><div class="row"><button data-a="close">Fermer</button></div>`);
+ sc.onclick=e=>{if(e.target.dataset.a=='close')close()}}
+fetch('waters.json').then(r=>r.json()).then(W=>{WATERS=W;
+ for(const cat of ['other','vis','gr']){const c=cat=='other'?ZC.other:ZC.mine;
+  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
+  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
+ draw();if(sc.innerHTML&&sheet.classList.contains('open')){} }).catch(()=>toast('Tracés des eaux indisponibles hors connexion'));
+let zonesOn=true;
+$('legend').onclick=()=>{zonesOn=!zonesOn;zonesOn?zoneLayer.addTo(map):map.removeLayer(zoneLayer);$('legend').classList.toggle('off',!zonesOn);toast(zonesOn?'Eaux affichées':'Eaux masquées',1200)};
+function segDist(la,lo,a,b){const k=Math.cos(la*Math.PI/180),ax=a[1]*k,ay=a[0],bx=b[1]*k,by=b[0],x=lo*k,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(la-ay)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-ax-t*dx,la-ay-t*dy)*111000}
+function inPoly(la,lo,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[yi,xi]=p[i],[yj,xj]=p[j];if((yi>la)!=(yj>la)&&lo<(xj-xi)*(la-yi)/(yj-yi)+xi)c=!c}return c}
+// zone d'un point : l'eau officielle la plus proche dans un rayon de 40 m
+function zoneAt(la,lo){if(!WATERS)return null;let best=null,bd=40;const a=Math.floor(la*200),b=Math.floor(lo*200);
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)(GRID.get((a+i)+':'+(b+j))||[]).forEach(z=>{
+  if(z.t=='p'&&inPoly(la,lo,z.pts[0])){if(bd>0||z.cat!='other'){bd=0;best=z}return}
+  const P=z.t=='p'?z.pts[0]:z.pts;for(let n=1;n<P.length;n++){const d=segDist(la,lo,P[n-1],P[n]);if(d<bd||(d==bd&&z.cat!='other')){bd=d;best=z}}});
+ return best?{cat:best.cat=='other'?'other':'mine',org:ORG[best.cat]}:null}
 
 // vue de la rue : le petit pêcheur
 let svMode=false;
@@ -135,7 +171,7 @@ $('bSV').onclick=()=>setSV(!svMode);
 // coins
 const layer=L.layerGroup().addTo(map);
 const old=c=>!c.checked||(Date.now()-new Date(c.checked))>365*864e5;
-const color=c=>c.home?'#C2410C':old(c)?'#D97706':'#15803D';
+const color=c=>{if(c.home)return '#0E3B43';const z=zoneAt(c.lat,c.lon);return z?ZC[z.cat]:'#64748B'};
 function draw(){layer.clearLayers();
  S.coins.forEach(c=>{const m=L.marker([c.lat,c.lon],{draggable:false,icon:L.divIcon({className:'',html:`<div class="pin ${c.home?'home':''}" style="background:${color(c)}"></div>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
   m.bindTooltip(esc(c.name),{permanent:true,direction:'right',offset:[14,0],className:'lbl'});
@@ -159,12 +195,12 @@ const fmtD=d=>d?new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'sho
 const fmtT=d=>d?new Date(d).toLocaleString('fr-BE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'date non notée';
 
 function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${c.lat.toFixed(6)},${c.lon.toFixed(6)}`;
- const st=c.home?['Camp de base','#C2410C']:old(c)?['À revérifier sur VISplanner','#B45309']:['Vérifié','#15803D'];
+ const zz=zoneAt(c.lat,c.lon);const st=c.home?['Camp de base','#0E3B43']:zz?(zz.cat=='mine'?['✓ Tes permis · '+zz.org,ZC.mine]:['✕ Autre organisation',ZC.other]):['Zone non attribuée ou inconnue','#64748B'];
  open(`<h2 style="font-size:32px">${esc(c.name)}</h2><span class="pill" style="background:${st[1]}">${st[0]}</span>
  ${c.note?`<p class="muted">${esc(c.note)}</p>`:''}
  ${svButtons(c.lat,c.lon)}<div class="row"><a href="https://maps.apple.com/?daddr=${q}" target="_blank" rel="noopener">Y aller</a></div>
  ${c.home?'':`<div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><button data-a="chk">Vérifié aujourd'hui</button></div>
- <p class="muted">Dernière vérif. VISplanner : ${fmtD(c.checked)}</p>
+ <p class="muted">Dernière vérif. VISplanner : ${fmtD(c.checked)}${old(c)?' · à revérifier':''}</p><p class="muted">${ACCESS}</p>
  <h3 style="font-size:22px;margin-top:14px">Prises ici</h3>
  ${c.catches.map(k=>`<div class="catch"><b>${esc(k.n>1?k.n+' × ':'')}${esc(k.sp||'Poisson')}${k.cm?' '+k.cm+' cm':''}</b> · ${esc(k.who||'Moi')}${k.lure?' · '+esc(k.lure):''}<br><small>${fmtT(k.t)}${k.wx?' · '+esc(k.wx):''}${k.note?' · '+esc(k.note):''}</small></div>`).join('')||'<p class="muted">Pas encore de prise.</p>'}
  <div class="row"><button class="primary" data-a="catch">+ Prise ici</button></div>`}
@@ -275,7 +311,7 @@ $('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim
   $('results').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const x=j[b.dataset.i];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-i]');b&&b.click()}});
 
-draw();badge();
+draw();badge();setFollow(true);
 if(S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
 }
 </script>
