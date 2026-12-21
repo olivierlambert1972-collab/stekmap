@@ -347,7 +347,9 @@ $('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').qu
 // ===== partage de coin par lien =====
 function b64e(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
-function receiveCoin(){const m=location.hash.match(/coin=([\w-]+)/);if(!m)return;history.replaceState(null,'',location.pathname);
+function receiveCoin(){if(/type=signup|access_token=|error_code=/.test(location.hash)){const bad=/error/.test(location.hash);history.replaceState(null,'',location.pathname);
+  open(bad?`<h2 style="font-size:26px">Lien expiré</h2><p>Ce lien de confirmation n'est plus valable. Reconnecte-toi dans l'app : si besoin, recrée ton compte pour recevoir un nouveau lien.</p><div class="row"><button class="primary" onclick="close()">OK</button></div>`:`<h2 style="font-size:26px">Adresse confirmée</h2><p>Ton compte StekMap est activé. Retourne dans l'app StekMap de ton écran d'accueil et touche « Me connecter » dans Profil › Compte.</p><div class="row"><button class="primary" onclick="close()">OK</button></div>`);return}
+ const m=location.hash.match(/coin=([\w-]+)/);if(!m)return;history.replaceState(null,'',location.pathname);
  let d;try{d=JSON.parse(b64d(m[1]));if(typeof d.la!='number'||typeof d.lo!='number'||Math.abs(d.la)>90||Math.abs(d.lo)>180)throw 0}catch(_){toast('Lien de coin non valide');return}
  const name=String(d.n||'Coin partagé').slice(0,80),note=String(d.no||'').slice(0,500),by=String(d.by||'').slice(0,60);
  setFollow(false);map.setView([d.la,d.lo],16);const dup=S.coins.find(c=>map.distance([c.lat,c.lon],[d.la,d.lo])<15);
@@ -367,6 +369,7 @@ function authMsg(j){const m=(j.msg||j.error_description||j.message||j.error||'')
  if(/invalid.*credentials|invalid_grant/i.test(m+c))return 'E-mail ou mot de passe incorrect';
  if(/not.*confirmed/i.test(m+c))return "Confirme d'abord ton e-mail (lien reçu par mail), puis reconnecte-toi";
  if(/already.*registered|user_already_exists/i.test(m+c))return 'Ce compte existe déjà : touche « Me connecter »';
+ if(/not_authorized|not authorized/i.test(m+c))return "Les inscriptions ne sont pas encore ouvertes à tout le monde : l'envoi des e-mails de confirmation est en cours de réglage";
  if(/rate|too many/i.test(m+c))return "Trop d'essais, attends une minute";
  if(/password/i.test(m))return 'Mot de passe trop faible (6 caractères minimum)';
  return m||'Erreur du serveur'}
@@ -382,7 +385,7 @@ async function api(method,path,body,prefer){const tk=await token();if(!tk)throw 
  if(!r.ok)throw new Error((j&&(j.message||j.hint))||('erreur '+r.status));return j}
 const isMinor=()=>(S.profile||{}).age=='u18';
 function uuid4(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`}
-async function signUp(email,pw,name){const j=await authCall('signup',{email,password:pw,data:{name}});
+async function signUp(email,pw,name){const j=await authCall('signup?redirect_to='+encodeURIComponent(location.origin+location.pathname),{email,password:pw,data:{name,lang:(S.profile||{}).lang||'fr'}});
  if(j.access_token){authSave(authFrom(j));await cloudLoad();return true}return false}
 async function signIn(email,pw){const j=await authCall('token?grant_type=password',{email,password:pw});authSave(authFrom(j));await cloudLoad()}
 async function signOut(){try{if(AUTH)await authCall('logout',{},AUTH.access)}catch(_){}authSave(null);CLOUD={me:null,friends:[],groups:[],shared:[]};drawShared()}
@@ -474,7 +477,7 @@ async function accountAct(b,p){const a=b.dataset.ac;
   try{if(a=='in'){await signIn(em,pw);save();toast('Connecté');profileSheet();return}
    const ok=await signUp(em,pw,p.name||'');save();
    if(ok){toast('Compte créé');profileSheet();return}
-   msg.textContent='Compte créé. Ouvre le mail de confirmation et touche le lien, puis reviens ici et touche « Me connecter ».'}
+   msg.innerHTML=`<span style="display:block;border:2px solid var(--acc);border-radius:14px;padding:12px;color:var(--ink);font-size:16px;line-height:1.4"><b style="font-size:18px">Dernière étape : confirme ton e-mail</b><br>Un e-mail « StekMap » vient d'être envoyé à <b>${esc(em)}</b>. Regarde aussi dans les courriers indésirables.<br>Touche le lien dans l'e-mail, puis reviens ici et touche « Me connecter ».</span>`;$('aPw').value=''}
   catch(e){msg.textContent=e.message}b.disabled=false;return}
  if(a=='out'){await signOut();toast('Déconnecté');profileSheet()}
  if(a=='friends')friendsSheet()}
