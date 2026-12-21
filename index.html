@@ -25,8 +25,8 @@ button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 14px
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
 .primary{background:var(--acc);color:#fff}.dark{background:var(--deep);color:#fff}
 #top{position:fixed;left:12px;right:12px;top:calc(var(--st) + 10px);z-index:500;display:flex;gap:8px}
-#q{flex:1;height:50px;border-radius:25px;border:0;padding:0 18px;box-shadow:0 4px 14px #0003;background:#fff}
-#results{position:fixed;left:12px;right:12px;top:calc(var(--st) + 66px);z-index:500;background:#fff;border-radius:16px;box-shadow:0 6px 20px #0003;overflow:hidden}
+#top{align-items:center}#qw{flex:1;position:relative;display:flex}#q{flex:1;height:50px;border-radius:25px;border:0;padding:0 52px 0 18px;-webkit-appearance:none;appearance:none;box-shadow:0 4px 14px #0003;background:#fff}
+#results{position:fixed;left:12px;right:12px;top:calc(var(--st) + 66px);z-index:700;max-height:60vh;overflow-y:auto;background:#fff;border-radius:16px;box-shadow:0 6px 20px #0003;overflow:hidden}
 #results button{display:block;width:100%;text-align:left;border-radius:0;background:#fff;font-weight:500;border-bottom:1px solid var(--line);padding:10px 16px;min-height:52px}
 #side{position:fixed;right:12px;top:calc(var(--st) + 72px);z-index:500;display:flex;flex-direction:column;gap:10px}
 #side button{width:54px;height:54px;padding:0;border-radius:16px;background:#fff;box-shadow:0 4px 12px #0003;display:flex;align-items:center;justify-content:center}
@@ -86,6 +86,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 #viewSw button[aria-pressed=true]{background:var(--acc);color:#fff}
 .phm{position:relative;width:52px;height:52px;border-radius:12px;border:3px solid #fff;box-shadow:0 3px 10px #0006;background:#ccc center/cover}
 .phm b{position:absolute;top:-9px;right:-9px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--acc);color:#fff;font:700 13px/22px system-ui;text-align:center;border:2px solid #fff}
+#q::-webkit-search-cancel-button{display:none}#qx{position:absolute;right:5px;top:5px;width:40px;height:40px;min-height:0;border-radius:20px;border:0;background:#e5e7eb;color:#334;font:700 20px/40px system-ui;padding:0;box-shadow:none}#qx[hidden]{display:none}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:1000;background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;display:none;max-width:90vw;text-align:center}
 #hint{position:fixed;left:12px;right:80px;top:calc(var(--st) + 72px);z-index:500;background:var(--acc);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -93,7 +94,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 </head>
 <body>
 <div id="map"></div>
-<div id="top"><input id="q" type="search" placeholder="Adresse, ville, Airbnb…" enterkeyhint="search" autocomplete="off"></div>
+<div id="top"><div id="qw"><input id="q" type="search" placeholder="Adresse, ville, Airbnb…" enterkeyhint="search" autocomplete="off"><button id="qx" aria-label="Effacer la recherche" hidden>×</button></div></div>
 <div id="results" hidden></div>
 <div id="sessionBadge"></div>
 <div id="hint"></div>
@@ -215,7 +216,7 @@ map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 
 // fenêtre du bas
 const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
-function open(html){sc.innerHTML=html;sheet.scrollTop=0;sheet.classList.add('open');scrim.style.display='block'}
+function open(html){sc.onchange=null;sc.innerHTML=html;sheet.scrollTop=0;sheet.classList.add('open');scrim.style.display='block'}
 function close(){sheet.classList.remove('open');scrim.style.display='none';stopRec()}
 scrim.onclick=close;
 const fmtD=d=>d?new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'short',year:'numeric'}):'jamais';
@@ -223,7 +224,7 @@ const fmtT=d=>d?new Date(d).toLocaleString('fr-BE',{day:'numeric',month:'short',
 
 function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${c.lat.toFixed(6)},${c.lon.toFixed(6)}`;
  const zz=zoneAt(c.lat,c.lon);const st=c.home?['Camp de base','#0E3B43']:zz?(zz.cat=='mine'?['✓ Tes permis · '+zz.org,ZC.mine]:['✕ Autre organisation',ZC.other]):['Zone non attribuée ou inconnue','#64748B'];
- open(`<h2 style="font-size:32px">${esc(c.name)}</h2><span class="pill" style="background:${st[1]}">${st[0]}</span>
+ open(`<h2 style="font-size:32px">${esc(c.name)}</h2><span class="pill" style="background:${st[1]}">${st[0]}</span>${c.sid?` <span class="pill" style="background:#7C3AED">Partagé · ${esc(VISN[c.vis]||'')}</span>`:''}
  ${c.note?`<p class="muted">${esc(c.note)}</p>`:''}
  ${svButtons(c.lat,c.lon)}<div class="row"><a href="https://maps.apple.com/?daddr=${q}" target="_blank" rel="noopener">Y aller</a></div>
  ${c.home?'':`<div class="row"><a href="https://www.visplanner.nl/" target="_blank" rel="noopener">VISplanner</a><button data-a="chk">Vérifié aujourd'hui</button></div>
@@ -235,14 +236,16 @@ function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${
  <label for="eN">Nom</label><input id="eN" type="text" value="${esc(c.name)}">
  <label for="eNote">Note</label><textarea id="eNote" rows="2">${esc(c.note)}</textarea>
  <div class="row"><button data-a="save">Enregistrer</button><button data-a="move">Déplacer ici (GPS)</button></div>
+ <div class="row"><button class="primary" data-a="share">Partager ce coin</button></div>
  <div class="row"><button data-a="del" style="color:#B91C1C">Supprimer</button><button data-a="close">Fermer</button></div>
  <p class="muted">${q}</p>`);
  sc.onclick=async e=>{const cb=e.target.closest('[data-cid]');if(cb){catchSheet(cb.dataset.cid);return}const a=e.target.dataset.a;if(!a)return;
   if(a=='chk'){c.checked=new Date().toISOString();save();draw();openCoin(id)}
   if(a=='catch')catchForm(c.id);
-  if(a=='save'){c.name=$('eN').value.trim()||c.name;c.note=$('eNote').value;save();draw();toast('Enregistré',1200)}
-  if(a=='move'){try{const p=await getPos();c.lat=p.lat;c.lon=p.lon;save();draw();openCoin(id);toast('Coin déplacé à ta position')}catch(_){toast('Position introuvable')}}
-  if(a=='del'){if(e.target.dataset.sure){S.coins=S.coins.filter(x=>x!==c);save();draw();close()}else{e.target.dataset.sure=1;e.target.textContent='Toucher encore pour confirmer'}}
+  if(a=='save'){c.name=$('eN').value.trim()||c.name;c.note=$('eNote').value;save();draw();cloudPush(c);toast('Enregistré',1200)}
+  if(a=='move'){try{const p=await getPos();c.lat=p.lat;c.lon=p.lon;save();draw();cloudPush(c);openCoin(id);toast('Coin déplacé à ta position')}catch(_){toast('Position introuvable')}}
+  if(a=='share'){shareSheet(c);return}
+  if(a=='del'){if(e.target.dataset.sure){if(c.sid)cloudUnshare(c,true);S.coins=S.coins.filter(x=>x!==c);save();draw();close()}else{e.target.dataset.sure=1;e.target.textContent='Toucher encore pour confirmer'}}
   if(a=='close')close()}}
 
 function addCoinForm(lat,lon,name=''){
@@ -257,10 +260,10 @@ $('bAdd').onclick=async()=>{toast('Je cherche ta position…',1500);try{const p=
 
 function listCoins(){const ref=me||map.getCenter();const la=ref.lat,lo=ref.lon??ref.lng;
  const d=c=>map.distance([la,lo],[c.lat,c.lon]);const arr=[...S.coins].sort((a,b)=>d(a)-d(b));
- open(`<h2 style="font-size:30px">Mes coins</h2>${arr.map(c=>`<button class="item" data-id="${c.id}"><span class="dot" style="background:${color(c)}"></span><span style="flex:1"><b>${esc(c.name)}</b><br><small class="muted">${(d(c)/1000).toFixed(1)} km · ${c.catches.length} prise(s)</small></span>›</button>`).join('')}
+ open(`<h2 style="font-size:30px">Mes coins</h2><div class="row"><button data-a="paste">Coller un lien de coin reçu</button></div>${arr.map(c=>`<button class="item" data-id="${c.id}"><span class="dot" style="background:${color(c)}"></span><span style="flex:1"><b>${esc(c.name)}</b><br><small class="muted">${(d(c)/1000).toFixed(1)} km · ${c.catches.length} prise(s)</small></span>›</button>`).join('')}
  <h3 style="font-size:20px;margin-top:16px">Sauvegarde</h3><p class="muted">Tes données restent dans ce téléphone. Exporte-les pour les garder ou les passer sur ton Mac.</p>
  <div class="row"><button data-a="exp">Exporter</button><button data-a="imp">Importer</button></div><input id="impF" type="file" accept="application/json,.json" hidden>`);
- sc.onclick=e=>{const b=e.target.closest('[data-id]');if(b){const c=S.coins.find(x=>x.id==b.dataset.id);close();map.setView([c.lat,c.lon],16);setTimeout(()=>openCoin(c.id),250);return}
+ sc.onclick=async e=>{if(e.target.dataset.a=='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(_){}if(!/coin=/.test(t))t=prompt('Colle ici le lien reçu :')||'';const m=t.match(/coin=([\w-]+)/);if(!m){toast('Pas de lien de coin trouvé');return}location.hash='coin='+m[1];return}const b=e.target.closest('[data-id]');if(b){const c=S.coins.find(x=>x.id==b.dataset.id);close();map.setView([c.lat,c.lon],16);setTimeout(()=>openCoin(c.id),250);return}
   const a=e.target.dataset.a;
   if(a=='exp'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='stekmap-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove()}
   if(a=='imp')$('impF').click()};
@@ -334,11 +337,172 @@ function nearCheck(){const c=nearest();if(c&&c.id!==lastNear){lastNear=c.id;toas
 
 // recherche d'adresse
 let qt;
-$('q').addEventListener('input',e=>{clearTimeout(qt);const v=e.target.value.trim();if(v.length<3){$('results').hidden=true;return}
+$('q').addEventListener('input',e=>{$('qx').hidden=!e.target.value;clearTimeout(qt);const v=e.target.value.trim();if(v.length<3){$('results').hidden=true;return}
  qt=setTimeout(async()=>{try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=nl,be&q='+encodeURIComponent(v));const j=await r.json();
-  $('results').innerHTML=j.map((x,i)=>`<button data-i="${i}">${esc(x.display_name)}</button>`).join('')||'<button disabled>Rien trouvé</button>';$('results').hidden=false;
-  $('results').onclick=ev=>{const b=ev.target.closest('[data-i]');if(!b)return;const x=j[b.dataset.i];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
-$('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-i]');b&&b.click()}});
+  $('results').innerHTML=j.map((x,i)=>`<button data-r="${i}">${esc(x.display_name)}</button>`).join('')||'<button disabled>Rien trouvé</button>';$('results').hidden=false;
+  $('results').onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const x=j[b.dataset.r];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
+$('qx').onclick=()=>{$('q').value='';$('qx').hidden=true;$('results').hidden=true;$('results').innerHTML='';$('q').focus()};
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-r]');b&&b.click()}});
+
+// ===== partage de coin par lien =====
+function b64e(t){return btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return decodeURIComponent(escape(atob(t)))}
+function receiveCoin(){const m=location.hash.match(/coin=([\w-]+)/);if(!m)return;history.replaceState(null,'',location.pathname);
+ let d;try{d=JSON.parse(b64d(m[1]));if(typeof d.la!='number'||typeof d.lo!='number'||Math.abs(d.la)>90||Math.abs(d.lo)>180)throw 0}catch(_){toast('Lien de coin non valide');return}
+ const name=String(d.n||'Coin partagé').slice(0,80),note=String(d.no||'').slice(0,500),by=String(d.by||'').slice(0,60);
+ setFollow(false);map.setView([d.la,d.lo],16);const dup=S.coins.find(c=>map.distance([c.lat,c.lon],[d.la,d.lo])<15);
+ open(`<h2 style="font-size:28px">${esc(name)}</h2><p class="muted">${by?'Partagé par '+esc(by):'Coin partagé'}${dup?' · tu as déjà un coin ici : « '+esc(dup.name)+' »':''}</p>${note?`<p>${esc(note)}</p>`:''}
+ <div class="row"><button class="primary" data-a="add">Ajouter à mes coins</button><button data-a="no">Non merci</button></div>`);
+ sc.onclick=e=>{const a=e.target.dataset.a;if(a=='no')close();if(a=='add'){const c={id:'c'+Date.now(),name,lat:d.la,lon:d.lo,note:note+(by?(note?'\n':'')+'Partagé par '+by:''),checked:null,catches:[],shared:by||true};S.coins.push(c);save();draw();openCoin(c.id);toast('Coin ajouté')}}}
+window.addEventListener('hashchange',receiveCoin);
+
+// ===== comptes et partage (Supabase) =====
+const SB_URL='https://oxckzmbrstogjqphlnfk.supabase.co',SB_KEY='sb_publishable_qo-iPASULPaoPNdXKg8x_g_W1LrZwSJ';
+const VISN={people:'amis choisis',friends:'tous mes amis',public:'tout le monde'};
+let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('stekmap-auth'))}catch(_){}
+let CLOUD={me:null,friends:[],groups:[],shared:[]};
+function authSave(a){AUTH=a;try{a?localStorage.setItem('stekmap-auth',JSON.stringify(a)):localStorage.removeItem('stekmap-auth')}catch(_){}}
+function authFrom(j){return {access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:j.user&&j.user.id,email:j.user&&j.user.email}}
+function authMsg(j){const m=(j.msg||j.error_description||j.message||j.error||'')+'',c=(j.error_code||j.code||'')+'';
+ if(/invalid.*credentials|invalid_grant/i.test(m+c))return 'E-mail ou mot de passe incorrect';
+ if(/not.*confirmed/i.test(m+c))return "Confirme d'abord ton e-mail (lien reçu par mail), puis reconnecte-toi";
+ if(/already.*registered|user_already_exists/i.test(m+c))return 'Ce compte existe déjà : touche « Me connecter »';
+ if(/rate|too many/i.test(m+c))return "Trop d'essais, attends une minute";
+ if(/password/i.test(m))return 'Mot de passe trop faible (6 caractères minimum)';
+ return m||'Erreur du serveur'}
+async function authCall(path,body,tok){const r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:Object.assign({'apikey':SB_KEY,'Content-Type':'application/json'},tok?{'Authorization':'Bearer '+tok}:{}),body:JSON.stringify(body||{})});
+ const t=await r.text();let j={};try{j=t?JSON.parse(t):{}}catch(_){}
+ if(!r.ok)throw new Error(authMsg(j));return j}
+async function token(){if(!AUTH)return null;if(Date.now()<AUTH.exp)return AUTH.access;
+ try{const j=await authCall('token?grant_type=refresh_token',{refresh_token:AUTH.refresh});authSave(authFrom(j));return AUTH.access}
+ catch(e){authSave(null);CLOUD={me:null,friends:[],groups:[],shared:[]};drawShared();toast('Session expirée : reconnecte-toi dans Profil › Compte',3500);return null}}
+async function api(method,path,body,prefer){const tk=await token();if(!tk)throw new Error('pas connecté');
+ const r=await fetch(SB_URL+'/rest/v1/'+path,{method,headers:Object.assign({'apikey':SB_KEY,'Authorization':'Bearer '+tk,'Content-Type':'application/json'},prefer?{'Prefer':prefer}:{}),body:body?JSON.stringify(body):undefined});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(_){}
+ if(!r.ok)throw new Error((j&&(j.message||j.hint))||('erreur '+r.status));return j}
+const isMinor=()=>(S.profile||{}).age=='u18';
+function uuid4(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`}
+async function signUp(email,pw,name){const j=await authCall('signup',{email,password:pw,data:{name}});
+ if(j.access_token){authSave(authFrom(j));await cloudLoad();return true}return false}
+async function signIn(email,pw){const j=await authCall('token?grant_type=password',{email,password:pw});authSave(authFrom(j));await cloudLoad()}
+async function signOut(){try{if(AUTH)await authCall('logout',{},AUTH.access)}catch(_){}authSave(null);CLOUD={me:null,friends:[],groups:[],shared:[]};drawShared()}
+async function cloudLoad(){if(!AUTH)return;const u=AUTH.uid;
+ try{const [me,fr,gr,sp]=await Promise.all([
+   api('GET','profiles?select=id,name,code&id=eq.'+u),
+   api('GET','friends?select=friend,p:profiles!friends_friend_fk(id,name,code)&owner=eq.'+u),
+   api('GET','groups?select=id,name,owner,group_members(member)&order=name'),
+   api('GET','spots?select=id,name,lat,lon,note,visibility,owner,o:profiles!spots_owner_fk(name)&owner=neq.'+u+'&limit=2000')]);
+  CLOUD.me=(me&&me[0])||null;CLOUD.friends=(fr||[]).map(x=>x.p).filter(Boolean);CLOUD.groups=gr||[];CLOUD.shared=sp||[];
+  if(CLOUD.me&&!CLOUD.me.name&&S.profile.name){await api('PATCH','profiles?id=eq.'+u,{name:S.profile.name.slice(0,60)},'return=minimal');CLOUD.me.name=S.profile.name}
+  drawShared()}catch(e){toast('Serveur : '+e.message,3500)}}
+function cloudStart(){if(AUTH)cloudLoad()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH)cloudLoad()});
+// coins des autres sur la carte, en violet
+const sharedLayer=L.layerGroup().addTo(map);
+function drawShared(){sharedLayer.clearLayers();if((S.view||'coins')=='photos')return;
+ const mine=new Set(S.coins.flatMap(c=>[c.sid,c.from]).filter(Boolean));
+ CLOUD.shared.forEach(s=>{if(mine.has(s.id))return;
+  const m=L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#7C3AED"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(sharedLayer);
+  m.bindTooltip(esc(s.name),{permanent:true,direction:'right',offset:[14,0],className:'lbl'});m.on('click',()=>sharedSheet(s))})}
+function sharedSheet(s){const by=(s.o&&s.o.name)||'un ami';
+ open(`<h2 style="font-size:28px">${esc(s.name)}</h2><span class="pill" style="background:#7C3AED">Partagé par ${esc(by)}${s.visibility=='public'?' · public':''}</span>
+ ${s.note?`<p>${esc(s.note)}</p>`:''}${svButtons(s.lat,s.lon)}
+ <div class="row"><button class="primary" data-a="add">Ajouter à mes coins</button><button data-a="close">Fermer</button></div>`);
+ sc.onclick=e=>{const a=e.target.dataset.a;if(a=='close')close();
+  if(a=='add'){const c={id:'c'+Date.now(),name:s.name,lat:s.lat,lon:s.lon,note:(s.note?s.note+'\n':'')+'Partagé par '+by,checked:null,catches:[],from:s.id};S.coins.push(c);save();draw();drawShared();openCoin(c.id);toast('Coin ajouté')}}}
+// partage par lien (WhatsApp, SMS), sans compte
+async function linkShare(c){const d={n:c.name,la:+c.lat.toFixed(6),lo:+c.lon.toFixed(6),no:c.note||'',by:(S.profile&&S.profile.name)||''};
+ const url=location.origin+location.pathname+'#coin='+b64e(JSON.stringify(d));
+ const txt=`Coin de pêche « ${c.name} » — ouvre ce lien pour l'ajouter dans StekMap :`;
+ try{if(navigator.share){await navigator.share({title:'StekMap · '+c.name,text:txt,url});return}}catch(err){if(err&&err.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(txt+' '+url);toast('Lien copié : colle-le dans WhatsApp',3000)}catch(_){prompt('Copie ce lien :',url)}}
+// écran « Partager ce coin »
+function shareSheet(c){const logged=!!AUTH,minor=isMinor(),cur=c.sid?c.vis:'private',u=logged?AUTH.uid:'';
+ const fr=CLOUD.friends,gr=CLOUD.groups.filter(g=>g.owner==u),sel=c.to||{users:[],groups:[]};
+ const box=(attr,id,on,label)=>`<label style="display:flex;gap:10px;align-items:center;color:var(--ink);margin:6px 0"><input type="checkbox" ${attr}="${id}" ${on?'checked':''} style="width:24px;height:24px;flex:none">${esc(label)}</label>`;
+ let html=`<h2 style="font-size:28px">Partager « ${esc(c.name)} »</h2>
+ <div class="row"><button class="primary" data-a="link">Envoyer un lien (WhatsApp, SMS…)</button></div>
+ <p class="muted" style="margin:4px 0 10px">Le lien marche pour tout le monde, même sans compte.</p>`;
+ if(minor)html+=`<p class="muted">Le partage par compte est réservé aux 18 ans et plus.</p>`;
+ else if(!logged)html+=`<p class="muted">Pour partager avec tes amis ou tes groupes directement dans l'app, connecte-toi dans Profil › Compte.</p><div class="row"><button data-a="login">Me connecter</button></div>`;
+ else html+=`<h3 style="font-size:20px;margin-top:8px">Qui voit ce coin dans l'app ?</h3>
+  <div class="chips" id="shV">${[['private','Moi seul'],['people','Amis choisis'],['friends','Tous mes amis'],['public','Tout le monde']].map(([v,l])=>`<button type="button" data-v="${v}" class="${cur==v?'on':''}">${l}</button>`).join('')}</div>
+  <div id="shPick" style="${cur=='people'?'':'display:none'}">
+   ${fr.length?'<label>Amis</label>'+fr.map(f=>box('data-u',f.id,sel.users.includes(f.id),f.name||f.code)).join(''):'<p class="muted">Ajoute d\'abord des amis avec leur code : Profil › Compte › Mes amis et groupes.</p>'}
+   ${gr.length?'<label>Mes groupes</label>'+gr.map(g=>box('data-g',g.id,sel.groups.includes(g.id),g.name)).join(''):''}
+  </div><p class="muted" id="shNote" style="font-size:13px"></p>
+  <div class="row"><button class="primary" data-a="apply">Enregistrer</button></div>`;
+ html+=`<div class="row"><button data-a="back">‹ Retour au coin</button></div>`;
+ open(html);let v=cur;
+ const note=()=>{const n=$('shNote');if(n)n.textContent={private:'Le coin reste seulement dans ton téléphone.',people:'Seuls les amis et les groupes cochés le voient.',friends:'Tous les amis de ta liste le voient, y compris ceux que tu ajouteras plus tard.',public:'Tous les utilisateurs de StekMap le voient, avec ton nom.'}[v]};note();
+ sc.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){v=b.dataset.v;document.querySelectorAll('#shV button').forEach(x=>x.classList.toggle('on',x==b));$('shPick').style.display=v=='people'?'':'none';note();return}
+  const a=b.dataset.a;
+  if(a=='back')openCoin(c.id);
+  if(a=='login')profileSheet();
+  if(a=='link')linkShare(c);
+  if(a=='apply'){const users=[...sc.querySelectorAll('[data-u]:checked')].map(x=>x.dataset.u),groups=[...sc.querySelectorAll('[data-g]:checked')].map(x=>x.dataset.g);
+   if(v=='people'&&!users.length&&!groups.length){toast('Coche au moins un ami ou un groupe');return}
+   b.disabled=true;b.textContent='…';
+   try{if(v=='private'){if(c.sid)await cloudUnshare(c)}else await cloudShare(c,v,users,groups);draw();toast(v=='private'?'Le coin est redevenu privé':'Coin partagé');openCoin(c.id)}
+   catch(err){toast('Échec : '+err.message,3500);b.disabled=false;b.textContent='Enregistrer'}}}}
+async function cloudShare(c,vis,users,groups){if(!c.sid)c.sid=uuid4();
+ await api('POST','spots?on_conflict=id',{id:c.sid,name:(c.name||'Coin').slice(0,80),lat:c.lat,lon:c.lon,note:(c.note||'').slice(0,500),visibility:vis,updated_at:new Date().toISOString()},'resolution=merge-duplicates,return=minimal');
+ await api('DELETE','spot_shares?spot_id=eq.'+c.sid);
+ const rows=vis=='people'?[...users.map(x=>({spot_id:c.sid,user_id:x,group_id:null})),...groups.map(g=>({spot_id:c.sid,user_id:null,group_id:g}))]:[];
+ if(rows.length)await api('POST','spot_shares',rows,'return=minimal');
+ c.vis=vis;c.to={users:vis=='people'?users:[],groups:vis=='people'?groups:[]};save()}
+async function cloudUnshare(c,quiet){try{await api('DELETE','spots?id=eq.'+c.sid);delete c.sid;delete c.vis;delete c.to;save()}catch(e){if(!quiet)throw e}}
+async function cloudPush(c){if(!c.sid||!AUTH)return;try{await api('PATCH','spots?id=eq.'+c.sid,{name:(c.name||'Coin').slice(0,80),lat:c.lat,lon:c.lon,note:(c.note||'').slice(0,500),updated_at:new Date().toISOString()},'return=minimal')}catch(e){toast('Partage pas mis à jour : '+e.message,3000)}}
+// section « Compte » du profil
+function accountHtml(p){if(isMinor())return `<p class="muted" style="margin-top:0">Les comptes et le partage sont réservés aux 18 ans et plus.</p>`;
+ if(!AUTH)return `<p class="muted" style="margin-top:0">Avec un compte, tu partages tes coins avec tes amis et tes groupes. Tes coins privés restent dans ton téléphone.</p>
+  <label for="aMail">E-mail</label><input id="aMail" type="email" autocomplete="email" inputmode="email" autocapitalize="off">
+  <label for="aPw">Mot de passe (6 caractères minimum)</label><input id="aPw" type="password" autocomplete="current-password">
+  <div class="row"><button type="button" class="primary" data-ac="in">Me connecter</button><button type="button" data-ac="up">Créer mon compte</button></div>
+  <p class="muted" id="aMsg" style="font-size:14px"></p>`;
+ return `<p style="margin-top:0">Connecté : <b>${esc(AUTH.email||'')}</b></p>
+  <p>Ton code ami : <b id="aCode" style="font-size:22px;letter-spacing:2px">${esc(CLOUD.me?CLOUD.me.code:'…')}</b><br><small class="muted">Donne-le à tes amis pour qu'ils t'ajoutent.</small></p>
+  <div class="row"><button type="button" class="primary" data-ac="friends">Mes amis et groupes</button></div>
+  <div class="row"><button type="button" data-ac="out">Me déconnecter</button></div>`}
+function accountWire(p){if(AUTH&&!CLOUD.me)cloudLoad().then(()=>{const e=$('aCode');if(e&&CLOUD.me)e.textContent=CLOUD.me.code})}
+async function accountAct(b,p){const a=b.dataset.ac;
+ if(a=='in'||a=='up'){const em=$('aMail').value.trim(),pw=$('aPw').value,msg=$('aMsg');
+  if(!/^\S+@\S+\.\S+$/.test(em)){msg.textContent="Cet e-mail n'est pas valide";return}
+  if(pw.length<6){msg.textContent='Mot de passe : 6 caractères minimum';return}
+  p.name=$('pName').value.trim()||p.name;b.disabled=true;msg.textContent='…';
+  try{if(a=='in'){await signIn(em,pw);save();toast('Connecté');profileSheet();return}
+   const ok=await signUp(em,pw,p.name||'');save();
+   if(ok){toast('Compte créé');profileSheet();return}
+   msg.textContent='Compte créé. Ouvre le mail de confirmation et touche le lien, puis reviens ici et touche « Me connecter ».'}
+  catch(e){msg.textContent=e.message}b.disabled=false;return}
+ if(a=='out'){await signOut();toast('Déconnecté');profileSheet()}
+ if(a=='friends')friendsSheet()}
+// écran « Mes amis et groupes »
+async function friendsSheet(){await cloudLoad();if(!AUTH)return;const u=AUTH.uid,fr=CLOUD.friends,mine=CLOUD.groups.filter(g=>g.owner==u),other=CLOUD.groups.filter(g=>g.owner!=u);
+ const nm=id=>{const f=fr.find(x=>x.id==id);return f?(f.name||f.code):'?'};
+ open(`<h2 style="font-size:28px">Mes amis et groupes</h2>
+ <p class="muted" style="margin-top:0">Ton code ami : <b>${esc(CLOUD.me?CLOUD.me.code:'')}</b></p>
+ <label for="fCode">Ajouter un ami avec son code</label><div class="row"><input id="fCode" type="text" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC123" style="flex:1"><button type="button" class="primary" data-f="add" style="flex:none;padding:0 18px">Ajouter</button></div>
+ ${fr.length?fr.map(f=>`<div class="item" style="cursor:default"><span style="flex:1"><b>${esc(f.name||'Sans nom')}</b><br><small class="muted">${esc(f.code)}</small></span><button type="button" data-f="unfriend" data-id="${f.id}" style="min-height:40px">Retirer</button></div>`).join(''):'<p class="muted">Pas encore d\'amis.</p>'}
+ <h3 style="font-size:22px;margin-top:16px">Mes groupes</h3>
+ <div class="row"><input id="gName" type="text" maxlength="60" placeholder="Nom du groupe" style="flex:1"><button type="button" data-f="newg" style="flex:none;padding:0 18px">Créer</button></div>
+ ${mine.map(g=>`<div class="item" style="cursor:default;flex-wrap:wrap;gap:8px"><span style="flex:1;min-width:140px"><b>${esc(g.name)}</b><br><small class="muted">${g.group_members.map(m=>esc(nm(m.member))).join(', ')||'Personne encore'}</small></span>
+   <select data-gadd="${g.id}" aria-label="Ajouter un ami au groupe" style="max-width:150px"><option value="">+ Ajouter…</option>${fr.filter(f=>!g.group_members.some(m=>m.member==f.id)).map(f=>`<option value="${f.id}">${esc(f.name||f.code)}</option>`).join('')}</select>
+   <button type="button" data-f="delg" data-id="${g.id}" style="min-height:40px">Supprimer</button></div>`).join('')}
+ ${other.length?'<h3 style="font-size:20px;margin-top:12px">Groupes dont je fais partie</h3>'+other.map(g=>`<div class="item" style="cursor:default"><span style="flex:1"><b>${esc(g.name)}</b><br><small class="muted">${g.group_members.length} membre(s)</small></span><button type="button" data-f="leave" data-id="${g.id}" style="min-height:40px">Quitter</button></div>`).join(''):''}
+ <div class="row"><button type="button" data-f="close">Fermer</button></div>`);
+ const run=async(fn,ok)=>{try{await fn();if(ok)toast(ok);friendsSheet()}catch(e){toast('Échec : '+e.message,3500)}};
+ sc.onchange=e=>{const g=e.target.dataset.gadd;if(g&&e.target.value)run(()=>api('POST','group_members',{group_id:g,member:e.target.value},'return=minimal'),'Ajouté au groupe')};
+ sc.onclick=async e=>{const b=e.target.closest('button');if(!b||!b.dataset.f)return;const f=b.dataset.f,id=b.dataset.id;
+  if(f=='close')close();
+  if(f=='add'){const code=$('fCode').value.trim().toUpperCase();if(code.length!=6){toast('Le code fait 6 caractères');return}
+   run(async()=>{const r=await api('POST','rpc/find_profile_by_code',{c:code});if(!r||!r.length)throw new Error('code inconnu');if(r[0].id==u)throw new Error("c'est ton propre code");
+    await api('POST','friends',{owner:u,friend:r[0].id},'resolution=ignore-duplicates,return=minimal')},'Ami ajouté')}
+  if(f=='unfriend'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûr ?';return}run(()=>api('DELETE',`friends?owner=eq.${u}&friend=eq.${id}`),'Ami retiré')}
+  if(f=='newg'){const n=$('gName').value.trim();if(!n)return;run(()=>api('POST','groups',{name:n},'return=minimal'),'Groupe créé')}
+  if(f=='delg'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sûr ?';return}run(()=>api('DELETE','groups?id=eq.'+id),'Groupe supprimé')}
+  if(f=='leave')run(()=>api('DELETE',`group_members?group_id=eq.${id}&member=eq.${u}`),'Groupe quitté')}}
 
 // ===== carnet de prises =====
 if(!S.catches){S.catches=[];S.coins.forEach(c=>(c.catches||[]).forEach((k,i)=>S.catches.push({id:'m'+c.id+'_'+i,t:k.t||k.d||'',lat:c.lat,lon:c.lon,coinId:c.id,sp:k.sp||'Brochet',who:k.who||'',cm:k.cm||null,lure:k.lure||'',note:k.note||k.t_||'',n:k.n||1,wx:null,wxText:typeof k.wx=='string'?k.wx:'',moon:null,thumb:''})));save()}
@@ -366,7 +530,7 @@ async function addFromPhotos(files){const ex=await loadExifr().catch(()=>null);l
  save();drawCatches();toast(`${n} prise(s) ajoutée(s)`+(noGps?` · ${noGps} sans position GPS : placée(s) à ta position`:''),4000);logSheet()}
 // prises sur la carte
 const catchLayer=L.layerGroup().addTo(map);
-function setView(v){S.view=v;save();if(v=='photos')map.removeLayer(layer);else if(!map.hasLayer(layer))layer.addTo(map);
+function setView(v){S.view=v;save();if(typeof drawShared=='function')drawShared();if(v=='photos')map.removeLayer(layer);else if(!map.hasLayer(layer))layer.addTo(map);
  document.querySelectorAll('#viewSw button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==v));drawCatches()}
 function drawCatches(){catchLayer.clearLayers();const v=S.view||'coins';if(v=='coins')return;
  const z=map.getZoom(),cell=64,groups={};
@@ -435,23 +599,23 @@ const I18N={
 fr:{add:'+ Coin ici',addS:'à ma position',catch:'Prise',catchS:'à la voix',start:'démarrer',coins:'Mes coins',lgMine:'Tes permis',lgOther:'Autre organisation',lgNone:'Non attribuée',search:'Adresse, ville, Airbnb…',
  prof:'Mon profil',welcome:'Bienvenue sur StekMap',welcomeS:'Quelques réglages pour commencer. Tout est modifiable plus tard.',lang:'Langue',name:'Prénom ou pseudo',bio:'Quelques mots sur toi',photo:'Photo de profil',chPhoto:'Choisir une photo',
  kind:'Tu pêches…',tech:'Techniques',species:'Poissons recherchés',region:'Région où tu pêches le plus',country:'Pays',optional:'Facultatif',theme:'Thème de l\'app',waters:'Couleur des eaux',wMine:'Je peux pêcher',wOther:'Autre organisation',
- share:'Partager de façon anonyme mon pays et mon type de pêche pour améliorer l\'app',privacy:'Ces infos restent dans ton téléphone. Elles ne seraient envoyées qu\'avec ton accord, une fois l\'app en ligne.',save:'Enregistrer',account:'Compte',
+ share:'Partager de façon anonyme mon pays et mon type de pêche pour améliorer l\'app',privacy:'Ces infos restent dans ton téléphone. Elles ne seraient envoyées qu\'avec ton accord, une fois l\'app en ligne.',save:'Enregistrer',account:'Compte',accountOff:'pas connecté',
  accountS:'La connexion arrivera avec la version en ligne : tes coins seront alors sauvegardés et retrouvés sur tous tes appareils.',apple:'Continuer avec Apple',google:'Continuer avec Google',mail:'Continuer avec un e-mail',soon:'bientôt',saved:'Profil enregistré',adjust:'Ajuste ta photo',adjustS:'Glisse pour la déplacer, pince ou utilise le curseur pour zoomer.',cancel:'Annuler',ok:'Valider',permits:'Mes permis',permitsS:'Les eaux bleues de la carte suivent tes permis actifs. Désactive un permis pour voir ce qu\'il te couvre.',addPermit:'+ Ajouter un permis',permit:'Permis',on:'Actif',off:'Inactif',edit:'Modifier',scan:'Scanner la carte',scanS:'Photographie ta carte de permis : l\'app lit l\'association, le numéro et l\'année. Vérifie ensuite les champs.',org:'Organisation',assoc:'Association ou type de carte',number:'Numéro',valid:'Valable pour l\'année',permitNote:'Ces infos et la photo restent dans ton téléphone.',del:'Supprimer ce permis',sure:'Toucher encore pour confirmer',reading:'Lecture de la carte…',scanOk:'Carte lue : vérifie les champs ci-dessous.',yearMissing:'Année non lue : tape-la',locDenied:'Autorise la localisation dans Réglages > Safari',locNone:'Position introuvable pour l\'instant',delCatch:'Supprimer cette prise',view_coins:'Coins',view_photos:'Photos',view_both:'Les deux',logTitle:'Carnet de prises',logCatches:'prises',logDays:'sorties',logBestMonth:'meilleur mois',logFromPhoto:'+ Ajouter depuis une photo',logImport:'Importer un fichier',logShowMap:'Voir sur la carte',logHideMap:'Masquer de la carte',logStatsNote:'Ce sont tes prises, pas les heures sans touche : vois-y des pistes, pas des lois.',logHour:'Heure',logMonth:'Mois',logSky:'Ciel',logWind:'Vent',logPress:'Pression',logTrend:'Pression sur 3 h',logMoon:'Lune',logAll:'Toutes les prises',logEmpty:'Pas encore de prise. Ajoute-en depuis une photo : la date, le coin et la météo se remplissent tout seuls.',logTemp:'Température',logSpecies:'Espèce',logSize:'Taille (cm)',logWho:'Pêcheur',logMe:'Moi',logLure:'Leurre',logOnMap:'Voir sur la carte',secMe:'Moi',secFish:'Ma pêche',secLook:'Apparence',age:'Tranche d\'âge',u18:'Moins de 18 ans',minorNote:'Pour les moins de 18 ans, aucune statistique n\'est partagée, et le partage de coins devra être autorisé par un parent.',scanNo:'Je n\'ai pas su lire la carte. Essaie avec plus de lumière, ou remplis les champs à la main.',scanErr:'La lecture a échoué (connexion ?). Remplis les champs à la main.'},
 nl:{add:'+ Stek hier',addS:'op mijn positie',catch:'Vangst',catchS:'met je stem',start:'starten',coins:'Mijn stekken',lgMine:'Jouw vergunningen',lgOther:'Andere organisatie',lgNone:'Niet toegewezen',search:'Adres, plaats, Airbnb…',
  prof:'Mijn profiel',welcome:'Welkom bij StekMap',welcomeS:'Een paar instellingen om te beginnen. Alles is later aan te passen.',lang:'Taal',name:'Voornaam of bijnaam',bio:'Een paar woorden over jezelf',photo:'Profielfoto',chPhoto:'Foto kiezen',
  kind:'Je vist…',tech:'Technieken',species:'Doelvissen',region:'Regio waar je het meest vist',country:'Land',optional:'Optioneel',theme:'Thema van de app',waters:'Kleur van het water',wMine:'Ik mag vissen',wOther:'Andere organisatie',
  share:'Mijn land en visstijl anoniem delen om de app te verbeteren',privacy:'Deze gegevens blijven op je telefoon. Ze worden alleen met jouw toestemming verstuurd, zodra de app online is.',save:'Opslaan',account:'Account',
- accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen',adjust:'Pas je foto aan',adjustS:'Sleep om te verplaatsen, knijp of gebruik de schuifregelaar om te zoomen.',cancel:'Annuleren',ok:'Klaar',permits:'Mijn vergunningen',permitsS:'Het blauwe water op de kaart volgt je actieve vergunningen. Zet er een uit om te zien wat die dekt.',addPermit:'+ Vergunning toevoegen',permit:'Vergunning',on:'Actief',off:'Uit',edit:'Wijzigen',scan:'Pas scannen',scanS:'Maak een foto van je vispas: de app leest vereniging, nummer en jaar. Controleer daarna de velden.',org:'Organisatie',assoc:'Vereniging of type pas',number:'Nummer',valid:'Geldig voor het jaar',permitNote:'Deze gegevens en de foto blijven op je telefoon.',del:'Deze vergunning verwijderen',sure:'Nogmaals tikken om te bevestigen',reading:'Pas wordt gelezen…',scanOk:'Pas gelezen: controleer de velden hieronder.',yearMissing:'Jaar niet gelezen: typ het',locDenied:'Sta locatie toe in Instellingen > Safari',locNone:'Positie nog niet gevonden',delCatch:'Deze vangst verwijderen',view_coins:'Stekken',view_photos:"Foto's",view_both:'Beide',logTitle:'Vangstlogboek',logCatches:'vangsten',logDays:'visdagen',logBestMonth:'beste maand',logFromPhoto:'+ Toevoegen vanaf foto',logImport:'Bestand importeren',logShowMap:'Toon op kaart',logHideMap:'Verberg op kaart',logStatsNote:'Dit zijn je vangsten, niet de uren zonder aanbeet: zie het als aanwijzingen, niet als wetten.',logHour:'Uur',logMonth:'Maand',logSky:'Bewolking',logWind:'Wind',logPress:'Luchtdruk',logTrend:'Luchtdruk over 3 u',logMoon:'Maan',logAll:'Alle vangsten',logEmpty:'Nog geen vangsten. Voeg er een toe vanaf een foto: datum, stek en weer vullen zich vanzelf in.',logTemp:'Temperatuur',logSpecies:'Soort',logSize:'Lengte (cm)',logWho:'Visser',logMe:'Ik',logLure:'Kunstaas',logOnMap:'Toon op kaart',secMe:'Ik',secFish:'Mijn visserij',secLook:'Weergave',age:'Leeftijdsgroep',u18:'Jonger dan 18',minorNote:'Voor wie jonger is dan 18 worden geen statistieken gedeeld, en het delen van stekken vraagt toestemming van een ouder.',scanNo:'De pas kon niet gelezen worden. Probeer met meer licht of vul de velden zelf in.',scanErr:'Lezen mislukt (verbinding?). Vul de velden zelf in.'},
+ accountOff:'niet ingelogd',accountS:'Inloggen komt met de online versie: je stekken worden dan bewaard op al je apparaten.',apple:'Doorgaan met Apple',google:'Doorgaan met Google',mail:'Doorgaan met e-mail',soon:'binnenkort',saved:'Profiel opgeslagen',adjust:'Pas je foto aan',adjustS:'Sleep om te verplaatsen, knijp of gebruik de schuifregelaar om te zoomen.',cancel:'Annuleren',ok:'Klaar',permits:'Mijn vergunningen',permitsS:'Het blauwe water op de kaart volgt je actieve vergunningen. Zet er een uit om te zien wat die dekt.',addPermit:'+ Vergunning toevoegen',permit:'Vergunning',on:'Actief',off:'Uit',edit:'Wijzigen',scan:'Pas scannen',scanS:'Maak een foto van je vispas: de app leest vereniging, nummer en jaar. Controleer daarna de velden.',org:'Organisatie',assoc:'Vereniging of type pas',number:'Nummer',valid:'Geldig voor het jaar',permitNote:'Deze gegevens en de foto blijven op je telefoon.',del:'Deze vergunning verwijderen',sure:'Nogmaals tikken om te bevestigen',reading:'Pas wordt gelezen…',scanOk:'Pas gelezen: controleer de velden hieronder.',yearMissing:'Jaar niet gelezen: typ het',locDenied:'Sta locatie toe in Instellingen > Safari',locNone:'Positie nog niet gevonden',delCatch:'Deze vangst verwijderen',view_coins:'Stekken',view_photos:"Foto's",view_both:'Beide',logTitle:'Vangstlogboek',logCatches:'vangsten',logDays:'visdagen',logBestMonth:'beste maand',logFromPhoto:'+ Toevoegen vanaf foto',logImport:'Bestand importeren',logShowMap:'Toon op kaart',logHideMap:'Verberg op kaart',logStatsNote:'Dit zijn je vangsten, niet de uren zonder aanbeet: zie het als aanwijzingen, niet als wetten.',logHour:'Uur',logMonth:'Maand',logSky:'Bewolking',logWind:'Wind',logPress:'Luchtdruk',logTrend:'Luchtdruk over 3 u',logMoon:'Maan',logAll:'Alle vangsten',logEmpty:'Nog geen vangsten. Voeg er een toe vanaf een foto: datum, stek en weer vullen zich vanzelf in.',logTemp:'Temperatuur',logSpecies:'Soort',logSize:'Lengte (cm)',logWho:'Visser',logMe:'Ik',logLure:'Kunstaas',logOnMap:'Toon op kaart',secMe:'Ik',secFish:'Mijn visserij',secLook:'Weergave',age:'Leeftijdsgroep',u18:'Jonger dan 18',minorNote:'Voor wie jonger is dan 18 worden geen statistieken gedeeld, en het delen van stekken vraagt toestemming van een ouder.',scanNo:'De pas kon niet gelezen worden. Probeer met meer licht of vul de velden zelf in.',scanErr:'Lezen mislukt (verbinding?). Vul de velden zelf in.'},
 de:{add:'+ Spot hier',addS:'an meiner Position',catch:'Fang',catchS:'per Stimme',start:'starten',coins:'Meine Spots',lgMine:'Deine Erlaubnisse',lgOther:'Andere Organisation',lgNone:'Nicht vergeben',search:'Adresse, Ort, Airbnb…',
  prof:'Mein Profil',welcome:'Willkommen bei StekMap',welcomeS:'Ein paar Einstellungen zum Start. Alles lässt sich später ändern.',lang:'Sprache',name:'Vorname oder Spitzname',bio:'Ein paar Worte über dich',photo:'Profilbild',chPhoto:'Foto wählen',
  kind:'Du angelst…',tech:'Techniken',species:'Zielfische',region:'Region, in der du am meisten angelst',country:'Land',optional:'Optional',theme:'App-Design',waters:'Farbe der Gewässer',wMine:'Ich darf angeln',wOther:'Andere Organisation',
  share:'Mein Land und meine Angelart anonym teilen, um die App zu verbessern',privacy:'Diese Angaben bleiben auf deinem Handy. Sie werden nur mit deiner Zustimmung gesendet, sobald die App online ist.',save:'Speichern',account:'Konto',
- accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert',adjust:'Foto anpassen',adjustS:'Ziehen zum Verschieben, zum Zoomen zusammendrücken oder den Regler nutzen.',cancel:'Abbrechen',ok:'Fertig',permits:'Meine Erlaubnisse',permitsS:'Die blauen Gewässer folgen deinen aktiven Erlaubnissen. Schalte eine aus, um zu sehen, was sie abdeckt.',addPermit:'+ Erlaubnis hinzufügen',permit:'Erlaubnis',on:'Aktiv',off:'Aus',edit:'Bearbeiten',scan:'Karte scannen',scanS:'Fotografiere deine Karte: Die App liest Verein, Nummer und Jahr. Prüfe danach die Felder.',org:'Organisation',assoc:'Verein oder Kartentyp',number:'Nummer',valid:'Gültig für das Jahr',permitNote:'Diese Angaben und das Foto bleiben auf deinem Handy.',del:'Diese Erlaubnis löschen',sure:'Zum Bestätigen erneut tippen',reading:'Karte wird gelesen…',scanOk:'Karte gelesen: prüfe die Felder unten.',yearMissing:'Jahr nicht gelesen: bitte eingeben',locDenied:'Erlaube den Standort in Einstellungen > Safari',locNone:'Position noch nicht gefunden',delCatch:'Diesen Fang löschen',view_coins:'Spots',view_photos:'Fotos',view_both:'Beides',logTitle:'Fangbuch',logCatches:'Fänge',logDays:'Angeltage',logBestMonth:'bester Monat',logFromPhoto:'+ Aus Foto hinzufügen',logImport:'Datei importieren',logShowMap:'Auf Karte zeigen',logHideMap:'Von Karte ausblenden',logStatsNote:'Das sind deine Fänge, nicht die Stunden ohne Biss: Hinweise, keine Gesetze.',logHour:'Uhrzeit',logMonth:'Monat',logSky:'Himmel',logWind:'Wind',logPress:'Luftdruck',logTrend:'Luftdruck über 3 Std.',logMoon:'Mond',logAll:'Alle Fänge',logEmpty:'Noch keine Fänge. Füge einen aus einem Foto hinzu: Datum, Spot und Wetter werden automatisch ausgefüllt.',logTemp:'Temperatur',logSpecies:'Art',logSize:'Länge (cm)',logWho:'Angler',logMe:'Ich',logLure:'Köder',logOnMap:'Auf Karte zeigen',secMe:'Ich',secFish:'Mein Angeln',secLook:'Aussehen',age:'Altersgruppe',u18:'Unter 18',minorNote:'Unter 18 werden keine Statistiken geteilt, und das Teilen von Spots braucht die Erlaubnis eines Elternteils.',scanNo:'Die Karte konnte nicht gelesen werden. Versuche es mit mehr Licht oder fülle die Felder selbst aus.',scanErr:'Lesen fehlgeschlagen (Verbindung?). Fülle die Felder selbst aus.'},
+ accountOff:'nicht angemeldet',accountS:'Die Anmeldung kommt mit der Online-Version: Deine Spots werden dann auf allen Geräten gespeichert.',apple:'Mit Apple fortfahren',google:'Mit Google fortfahren',mail:'Mit E-Mail fortfahren',soon:'bald',saved:'Profil gespeichert',adjust:'Foto anpassen',adjustS:'Ziehen zum Verschieben, zum Zoomen zusammendrücken oder den Regler nutzen.',cancel:'Abbrechen',ok:'Fertig',permits:'Meine Erlaubnisse',permitsS:'Die blauen Gewässer folgen deinen aktiven Erlaubnissen. Schalte eine aus, um zu sehen, was sie abdeckt.',addPermit:'+ Erlaubnis hinzufügen',permit:'Erlaubnis',on:'Aktiv',off:'Aus',edit:'Bearbeiten',scan:'Karte scannen',scanS:'Fotografiere deine Karte: Die App liest Verein, Nummer und Jahr. Prüfe danach die Felder.',org:'Organisation',assoc:'Verein oder Kartentyp',number:'Nummer',valid:'Gültig für das Jahr',permitNote:'Diese Angaben und das Foto bleiben auf deinem Handy.',del:'Diese Erlaubnis löschen',sure:'Zum Bestätigen erneut tippen',reading:'Karte wird gelesen…',scanOk:'Karte gelesen: prüfe die Felder unten.',yearMissing:'Jahr nicht gelesen: bitte eingeben',locDenied:'Erlaube den Standort in Einstellungen > Safari',locNone:'Position noch nicht gefunden',delCatch:'Diesen Fang löschen',view_coins:'Spots',view_photos:'Fotos',view_both:'Beides',logTitle:'Fangbuch',logCatches:'Fänge',logDays:'Angeltage',logBestMonth:'bester Monat',logFromPhoto:'+ Aus Foto hinzufügen',logImport:'Datei importieren',logShowMap:'Auf Karte zeigen',logHideMap:'Von Karte ausblenden',logStatsNote:'Das sind deine Fänge, nicht die Stunden ohne Biss: Hinweise, keine Gesetze.',logHour:'Uhrzeit',logMonth:'Monat',logSky:'Himmel',logWind:'Wind',logPress:'Luftdruck',logTrend:'Luftdruck über 3 Std.',logMoon:'Mond',logAll:'Alle Fänge',logEmpty:'Noch keine Fänge. Füge einen aus einem Foto hinzu: Datum, Spot und Wetter werden automatisch ausgefüllt.',logTemp:'Temperatur',logSpecies:'Art',logSize:'Länge (cm)',logWho:'Angler',logMe:'Ich',logLure:'Köder',logOnMap:'Auf Karte zeigen',secMe:'Ich',secFish:'Mein Angeln',secLook:'Aussehen',age:'Altersgruppe',u18:'Unter 18',minorNote:'Unter 18 werden keine Statistiken geteilt, und das Teilen von Spots braucht die Erlaubnis eines Elternteils.',scanNo:'Die Karte konnte nicht gelesen werden. Versuche es mit mehr Licht oder fülle die Felder selbst aus.',scanErr:'Lesen fehlgeschlagen (Verbindung?). Fülle die Felder selbst aus.'},
 en:{add:'+ Spot here',addS:'at my position',catch:'Catch',catchS:'by voice',start:'start',coins:'My spots',lgMine:'Your permits',lgOther:'Other organisation',lgNone:'Not assigned',search:'Address, town, Airbnb…',
  prof:'My profile',welcome:'Welcome to StekMap',welcomeS:'A few settings to get started. You can change everything later.',lang:'Language',name:'First name or nickname',bio:'A few words about you',photo:'Profile photo',chPhoto:'Choose a photo',
  kind:'You fish…',tech:'Techniques',species:'Target fish',region:'Region where you fish most',country:'Country',optional:'Optional',theme:'App theme',waters:'Water colours',wMine:'I can fish',wOther:'Other organisation',
  share:'Share my country and fishing style anonymously to improve the app',privacy:'This stays on your phone. It would only be sent with your consent, once the app is online.',save:'Save',account:'Account',
- accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',yearMissing:'Year not read: type it',locDenied:'Allow location in Settings > Safari',locNone:'Position not found yet',delCatch:'Delete this catch',view_coins:'Spots',view_photos:'Photos',view_both:'Both',logTitle:'Catch log',logCatches:'catches',logDays:'trips',logBestMonth:'best month',logFromPhoto:'+ Add from a photo',logImport:'Import a file',logShowMap:'Show on map',logHideMap:'Hide from map',logStatsNote:'These are your catches, not the hours without a bite: take them as hints, not rules.',logHour:'Hour',logMonth:'Month',logSky:'Sky',logWind:'Wind',logPress:'Pressure',logTrend:'Pressure over 3 h',logMoon:'Moon',logAll:'All catches',logEmpty:'No catches yet. Add one from a photo: date, spot and weather fill in by themselves.',logTemp:'Temperature',logSpecies:'Species',logSize:'Length (cm)',logWho:'Angler',logMe:'Me',logLure:'Lure',logOnMap:'Show on map',secMe:'Me',secFish:'My fishing',secLook:'Appearance',age:'Age group',u18:'Under 18',minorNote:'Under 18, no statistics are shared, and sharing spots will need a parent\'s permission.',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
+ accountOff:'not signed in',accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',yearMissing:'Year not read: type it',locDenied:'Allow location in Settings > Safari',locNone:'Position not found yet',delCatch:'Delete this catch',view_coins:'Spots',view_photos:'Photos',view_both:'Both',logTitle:'Catch log',logCatches:'catches',logDays:'trips',logBestMonth:'best month',logFromPhoto:'+ Add from a photo',logImport:'Import a file',logShowMap:'Show on map',logHideMap:'Hide from map',logStatsNote:'These are your catches, not the hours without a bite: take them as hints, not rules.',logHour:'Hour',logMonth:'Month',logSky:'Sky',logWind:'Wind',logPress:'Pressure',logTrend:'Pressure over 3 h',logMoon:'Moon',logAll:'All catches',logEmpty:'No catches yet. Add one from a photo: date, spot and weather fill in by themselves.',logTemp:'Temperature',logSpecies:'Species',logSize:'Length (cm)',logWho:'Angler',logMe:'Me',logLure:'Lure',logOnMap:'Show on map',secMe:'Me',secFish:'My fishing',secLook:'Appearance',age:'Age group',u18:'Under 18',minorNote:'Under 18, no statistics are shared, and sharing spots will need a parent\'s permission.',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
 const OPT={
  kind:{fr:['Du bord','En bateau','En float tube','En kayak'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak'],en:['From the bank','From a boat','Float tube','Kayak']},
  tech:{fr:['Leurres','Mouche','Vif ou mort manié','Coup','Carpe','Feeder'],nl:['Kunstaas','Vliegvissen','Dood/levend aas','Witvissen','Karper','Feeder'],de:['Kunstköder','Fliegenfischen','Köderfisch','Stippen','Karpfen','Feeder'],en:['Lures','Fly','Dead or live bait','Match','Carp','Feeder']},
@@ -497,16 +661,15 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
  ${sec('look',T('secLook'),(THEMES[p.theme]||THEMES.polder).n,`<div class="chips" data-k="theme">${Object.entries(THEMES).map(([k,t])=>`<button type="button" data-v="${k}" class="${p.theme==k?'on':''}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${t.deep};margin-right:5px;vertical-align:-1px;box-shadow:5px 0 0 ${t.acc}"></span>&nbsp;${t.n}</button>`).join('')}</div>
   <label>${T('waters')}</label><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:13px">${T('wMine')}</span><div class="sw" data-k="cMine">${MINEC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cMine==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
   <span class="muted" style="font-size:13px">${T('wOther')}</span><div class="sw" data-k="cOther">${OTHC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cOther==c?'on':''}" style="background:${c}"></button>`).join('')}</div></div>`)}
- ${sec('acc',T('account'),T('soon'),`<p class="muted" style="margin-top:0">${T('accountS')}</p><div class="login"><button disabled>${T('apple')}</button><button disabled>${T('google')}</button><button disabled>${T('mail')}</button></div>
-  <label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:10px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label><p class="muted" style="font-size:13px">${T('privacy')}</p>`)}
+ ${sec('acc',T('account'),AUTH?(AUTH.email||''):T('accountOff'),accountHtml(p)+`<label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:10px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label><p class="muted" style="font-size:13px">${T('privacy')}</p>`)}
  <div class="psave"><button class="primary" data-a="save" style="width:100%">${T('save')}</button></div>`);
- $('pPick').onclick=()=>$('pFile').click();
- const ageUpd=()=>{const u=$('pAge').value=='u18';$('pAgeNote').style.display=u?'':'none';$('pShare').disabled=u;if(u)$('pShare').checked=false};$('pAge').onchange=ageUpd;ageUpd();
+ $('pPick').onclick=()=>$('pFile').click();accountWire(p);
+ const ageUpd=()=>{const u=$('pAge').value=='u18';$('pAgeNote').style.display=u?'':'none';if($('pShare')){$('pShare').disabled=u;if(u)$('pShare').checked=false}};$('pAge').onchange=ageUpd;ageUpd();
  $('pAv').onclick=()=>{if(!p.photo)return $('pFile').click();const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc||p.photo};
  $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);p.photoSrc=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);
   const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc};img.src=URL.createObjectURL(f);e.target.value=''};
- sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const box=b.parentElement.dataset.k;
+ sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ac){accountAct(b,p);return}const box=b.parentElement.dataset.k;
   if(b.dataset.pa){p.name=$('pName').value;p.bio=$('pBio').value;const q=S.permits.find(x=>x.id==b.dataset.id);
    if(b.dataset.pa=='toggle'){q.active=!q.active;save();applyProfile();draw();profileSheet();return}
    permitSheet(b.dataset.pa=='add'?null:q);return}
@@ -514,7 +677,7 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
   if(box=='theme'){p.theme=b.dataset.v;applyProfile();box_on(b);return}
   if(box=='cMine'||box=='cOther'){p[box]=b.dataset.v;applyProfile();draw();box_on(b);return}
   if(box&&OPT[box]){const v=+b.dataset.v,a=p[box];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);return}
-  if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.age=$('pAge').value;p.share=$('pShare').checked&&p.age!='u18';const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
+  if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.age=$('pAge').value;p.share=!!($('pShare')&&$('pShare').checked)&&p.age!='u18';if(AUTH&&p.name&&p.age!='u18')api('PATCH','profiles?id=eq.'+AUTH.uid,{name:p.name.slice(0,60)},'return=minimal').catch(()=>{});const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
    if(first&&!me&&p.region){const r=REGIONS.find(x=>x[0]==p.region);if(r)map.setView([r[2],r[3]],12)}}}}
 // recadrage de la photo : glisser pour déplacer, pincer ou curseur pour zoomer
 function cropper(img,done){const D=280,ov=document.createElement('div');
@@ -595,7 +758,7 @@ function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.class
 $('bProf').onclick=profileSheet;
 applyProfile();
 
-draw();badge();setFollow(true);setView(S.view||'coins');
+draw();badge();setFollow(true);setView(S.view||'coins');receiveCoin();cloudStart();
 if(!S.profile.done)setTimeout(profileSheet,600);
 if(S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
 }
