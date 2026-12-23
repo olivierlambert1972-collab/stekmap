@@ -307,46 +307,77 @@ $('bList').onclick=listCoins;
 async function weather(lat,lon){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,wind_direction_10m,surface_pressure,cloud_cover&wind_speed_unit=kmh`);const j=await r.json(),c=j.current;
  const dirs=['N','NE','E','SE','S','SO','O','NO'];return `${Math.round(c.temperature_2m)}°C, vent ${Math.round(c.wind_speed_10m)} km/h ${dirs[Math.round(c.wind_direction_10m/45)%8]}, ${Math.round(c.surface_pressure)} hPa, nuages ${c.cloud_cover}%`}catch(_){return ''}}
 
-// dictée et lecture d'une phrase
-const SPECIES=[['brochet','Brochet'],['snoek','Brochet'],['perche','Perche'],['baars','Perche'],['sandre','Sandre'],['snoekbaars','Sandre'],['silure','Silure'],['meerval','Silure'],['carpe','Carpe'],['bass','Black-bass'],['truite','Truite'],['aspe','Aspe'],['roofblei','Aspe']];
-const LURES=['shad','spinnerbait','spinner','cuillère','cuiller','jerkbait','jerk','grenouille','swimbait','crankbait','poisson nageur','leurre souple','mort manié','vif','bigbait','chatterbait','pike fly','mouche','tube','dropshot','drop shot'];
-function parse(txt){const t=' '+txt.toLowerCase().replace(/[.!?]/g,' ')+' ';const r={raw:txt};
+// dictée et lecture d'une phrase (français et néerlandais)
+const SPECIES=[['brochet','Brochet'],['snoek','Brochet'],['perche','Perche'],['baars','Perche'],['sandre','Sandre'],['snoekbaars','Sandre'],['snoek baars','Sandre'],['silure','Silure'],['meerval','Silure'],['carpe','Carpe'],['karper','Carpe'],['brème','Brème'],['brasem','Brème'],['bass','Black-bass'],['black-bass','Black-bass'],['black bass','Black-bass'],['zwartbaars','Black-bass'],['zwarte baars','Black-bass'],['truite','Truite'],['forel','Truite'],['aspe','Aspe'],['roofblei','Aspe'],['roof blei','Aspe']];
+const LURES=['shad','spinnerbait','spinner','cuillère','cuiller','jerkbait','jerk','grenouille','swimbait','crankbait','poisson nageur','leurre souple','mort manié','vif','bigbait','chatterbait','pike fly','mouche','tube','dropshot','drop shot','softbait','twister','lepel','kikker','plug','streamer','vlieg','dood aas','doodaas','levend aas'].sort((a,b)=>b.length-a.length);
+// nombres néerlandais écrits en lettres, de 10 à 199 (« tweeëntachtig » = 82)
+const NLNUM=(()=>{const m={},u=['','een','twee','drie','vier','vijf','zes','zeven','acht','negen'],t={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
+ ['tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'].forEach((w,i)=>m[w]=10+i);
+ for(const w in t){m[w]=t[w];for(let i=1;i<10;i++)m[u[i]+'en'+w]=t[w]+i}
+ const b={...m};u.forEach((w,i)=>{if(i)b[w]=i});m.honderd=100;for(const w in b){m['honderd'+w]=100+b[w];m['honderden'+w]=100+b[w]}return m})();
+const nlDigits=t=>t.replace(/honderd\s+(en\s+)?(?=[a-zë])/gi,(x,_,i,s)=>{const w=(s.slice(i+x.length).match(/^[a-zë]+/i)||[''])[0].toLowerCase().replace(/ë/g,'e');return NLNUM['honderd'+w]?'honderd':x}).replace(/[a-zë]+/gi,w=>NLNUM[w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')]||w);
+const NOTNAME=/^(een|de|het|mijn|mooie|grote|kleine|dikke|nieuwe|weer|nog|vangst|gevangen|ik|nu|hier|net|eerste|tweede|derde|laatste|vandaag|ja|oké|ok|dit|dat|was|is|met|en|van|wat|flinke|leuke)$/i;
+function parse(txt){if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?](?!\d)/g,' ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
  const sp=[...SPECIES].sort((a,b)=>b[0].length-a[0].length).find(([k])=>t.includes(' '+k));r.sp=sp?sp[1]:'Brochet';
- const cm=t.match(/(\d{2,3})\s*(cm|centim)/)||t.match(/ (\d{2,3}) /);if(cm)r.cm=+cm[1];
- const lw=t.match(/leurre\s+([^,]+)/);const lu=LURES.find(l=>t.includes(l));
- if(lw)r.lure=lw[1].trim();else if(lu){const m=t.match(new RegExp(lu+'(\\s+de)?\\s*(\\d+)?\\s*(cm|centimètres?)?'));r.lure=lu.replace(/^./,c=>c.toUpperCase())+(m&&m[2]&&+m[2]!==r.cm?' '+m[2]+' cm':'')}
- const first=txt.split(',')[0].trim();if(txt.includes(',')&&/^[A-ZÀ-Ü][\wà-ü-]+$/.test(first)&&!SPECIES.some(([k])=>first.toLowerCase()==k))r.who=first;else r.who='Moi';
- const nc=txt.match(/nouveau coin,?\s*(appelle[- ]le|nommé)?\s*([^,.]+)/i);if(nc)r.newCoin=nc[2].trim().replace(/^./,c=>c.toUpperCase());
+ const up=x=>x.replace(/^./,c=>c.toUpperCase());
+ // le leurre d'abord, puis la taille du poisson dans le reste de la phrase
+ const lw=t.match(/(?:leurre|kunstaas)\s+([^,]+)/),lu=LURES.find(l=>t.includes(' '+l));let rest=t;
+ const lm=lu&&t.match(new RegExp(' '+lu+"s?(?:\\s+(?:de|van))?(?:\\s*(\\d+)\\s*(?:cm|centim[eè]tres?|centimeters?)?)?(?=[\\s,])"));
+ if(lm)rest=t.replace(lm[0],' ');
+ const num=x=>x.match(/(\d{2,3})\s*(cm|centim)/)||x.match(/ (\d{2,3})(?=[ ,])/);
+ const mt=rest.match(/ (1|een|één|un)(?:[.,](\d{1,2}))?\s*(?:m|meter|mètre)(?:\s+(?:en\s+)?(\d{1,2}))?(?=[ ,])/);
+ let cm=num(rest);if(mt)r.cm=100+(mt[2]?+mt[2].padEnd(2,'0'):+(mt[3]||0));else if(cm)r.cm=+cm[1];
+ else if(lm&&lm[1]&&+lm[1]>=30){r.cm=+lm[1];lm[1]=''}
+ if(lm)r.lure=up(lu)+(lm[1]?' '+lm[1]+' cm':'');else if(lw)r.lure=up(lw[1].trim());
+ const first=txt.split(',')[0].trim();if(txt.includes(',')&&/^[A-ZÀ-Ü][\wà-ü-]+$/.test(first)&&!SPECIES.some(([k])=>first.toLowerCase()==k)&&!(nl&&NOTNAME.test(first)))r.who=first;else r.who='Moi';
+ if(nl&&r.who=='Moi'){const d=txt.match(/\b(?:door|voor)\s+([A-ZÀ-Ü][\wà-ü-]+)/),w=txt.trim().match(/^([A-ZÀ-Ü][\wà-ü-]+)\s+(?:(?:een|met een|ving een|vangt een)\s+)?(\S+)/);
+  if(d)r.who=d[1];else if(w&&!NOTNAME.test(w[1])&&!SPECIES.some(([k])=>k.split(' ')[0]==w[1].toLowerCase())&&SPECIES.some(([k])=>k.split(' ')[0]==w[2].toLowerCase().replace(/[,.]/g,'')))r.who=w[1]}
+ const nc=txt.match(/nouveau coin,?\s*(appelle[- ]le|nommé)?\s*([^,.]+)/i)||txt.match(/\bnieuwe?\s+(?:vis)?(?:stek|plek|spot)\b,?\s*(noem\s+(?:hem|het|'m|deze|die)|genaamd|die heet|heet|met de naam)?,?\s*([^,.]*)/i);
+ if(nc)r.newCoin=up(nc[2].trim())||'Stek '+new Date().toLocaleDateString('nl-NL');
  return r}
+// langue écoutée : néerlandais des Pays-Bas, néerlandais de Belgique ou français
+const VLANGS=[['nl-NL','Nederlands (NL)'],['nl-BE','Vlaams (BE)'],['fr-FR','Français']];
+function vLang(){if(S.voiceLang&&VLANGS.some(v=>v[0]==S.voiceLang))return S.voiceLang;const p=S.profile||{};return p.lang=='nl'?(p.country=='BE'?'nl-BE':'nl-NL'):'fr-FR'}
+const VEX={nl:'« Alain, snoek 82 centimeter, shad van 15 » / « nieuwe stek, noem hem Jean-Jacques »',fr:'« Alain, brochet 82 centimètres, shad de 15 » / « nouveau coin, appelle-le Jean-Jacques »'};
+const VT={
+fr:{title:'Prise à la voix',ex:'Ex. :',listen:'Je t\'écoute en',speak:'Parler',said:'Ce que tu as dit (tu peux corriger)',spot:'Coin',here:'nouveau coin à ta position',inS:'compté dans la session',cancel:'Annuler',save:'Enregistrer',newSpot:'Nouveau coin',who:'Pêcheur',me:'Moi',sp:'Espèce',cm:'Taille',lure:'Leurre',say:'Dis ou tape quelque chose d\'abord',noPos:'Position introuvable',noPos2:'Position introuvable : ouvre un coin puis « + Prise ici »',done:'Prise enregistrée',autoSpot:'Coin du',kb:'Utilise le micro du clavier pour dicter',bad:'Je n\'ai pas compris. Réessaie ou tape le texte.',off:'Micro indisponible ici : utilise celui du clavier'},
+nl:{title:'Vangst inspreken',ex:'Bijv.:',listen:'Ik luister in het',speak:'Spreken',said:'Wat je zei (je kunt het aanpassen)',spot:'Stek',here:'nieuwe stek op je positie',inS:'telt mee in de sessie',cancel:'Annuleren',save:'Opslaan',newSpot:'Nieuwe stek',who:'Visser',me:'Ik',sp:'Soort',cm:'Lengte',lure:'Kunstaas',say:'Zeg of typ eerst iets',noPos:'Positie niet gevonden',noPos2:'Positie niet gevonden: open een stek en voeg daar je vangst toe',done:'Vangst opgeslagen',autoSpot:'Stek van',kb:'Gebruik de microfoon van je toetsenbord',bad:'Dat heb ik niet verstaan. Probeer het opnieuw of typ de tekst.',off:'Microfoon hier niet beschikbaar: gebruik die van je toetsenbord'},
+de:{title:'Fang einsprechen',ex:'z. B.:',listen:'Ich höre zu auf',speak:'Sprechen',said:'Was du gesagt hast (du kannst es ändern)',spot:'Spot',here:'neuer Spot an deiner Position',inS:'zählt zur Session',cancel:'Abbrechen',save:'Speichern',newSpot:'Neuer Spot',who:'Angler',me:'Ich',sp:'Art',cm:'Länge',lure:'Köder',say:'Sag oder tippe zuerst etwas',noPos:'Position nicht gefunden',noPos2:'Position nicht gefunden: Öffne einen Spot und füge den Fang dort hinzu',done:'Fang gespeichert',autoSpot:'Spot vom',kb:'Nutze das Mikrofon deiner Tastatur',bad:'Nicht verstanden. Versuche es erneut oder tippe den Text.',off:'Mikrofon hier nicht verfügbar: Nutze das der Tastatur'},
+en:{title:'Catch by voice',ex:'E.g.:',listen:'I\'m listening in',speak:'Speak',said:'What you said (you can edit it)',spot:'Spot',here:'new spot at your position',inS:'counted in the session',cancel:'Cancel',save:'Save',newSpot:'New spot',who:'Angler',me:'Me',sp:'Species',cm:'Length',lure:'Lure',say:'Say or type something first',noPos:'Position not found',noPos2:'Position not found: open a spot and add the catch there',done:'Catch saved',autoSpot:'Spot of',kb:'Use your keyboard\'s microphone',bad:'I didn\'t get that. Try again or type the text.',off:'Microphone not available here: use your keyboard\'s'}};
+const vt=k=>(VT[(S.profile||{}).lang]||VT.fr)[k];
+// l'espèce reste enregistrée en français, elle est seulement affichée dans la langue de l'app
+const spName=n=>{const i=OPT.species.fr.indexOf(n);return i<0?n:(OPT.species[(S.profile||{}).lang]||OPT.species.fr)[i]};
 let rec=null;
 function stopRec(){try{rec&&rec.stop()}catch(_){}rec=null}
 function listen(onText){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast('Utilise le micro du clavier pour dicter',3000);$('vTxt').focus();return}
- rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;$('mic').classList.add('rec');
- rec.onresult=e=>{onText([...e.results].map(x=>x[0].transcript).join(' '))};
- rec.onerror=()=>{toast('Je n\'ai pas compris. Réessaie ou tape le texte.');};
- rec.onend=()=>{$('mic')&&$('mic').classList.remove('rec');rec=null};
- try{rec.start()}catch(_){toast('Micro indisponible, utilise celui du clavier')}}
+ if(!SR){toast(vt('kb'),3000);$('vTxt').focus();return}
+ const me_=rec=new SR();rec.lang=vLang();rec.interimResults=true;rec.continuous=false;$('mic').classList.add('rec');
+ rec.onresult=e=>{if(rec==me_)onText([...e.results].map(x=>x[0].transcript).join(' '))};
+ rec.onerror=e=>{if(e.error=='aborted')return;toast(vt(/not-allowed|language-not-supported|audio-capture/.test(e.error)?'off':'bad'),3500)};
+ rec.onend=()=>{if(rec!=me_&&rec)return;$('mic')&&$('mic').classList.remove('rec');rec=null};
+ try{rec.start()}catch(_){rec=null;$('mic').classList.remove('rec');toast(vt('off'),3500)}}
 
 function nearest(){if(!me)return null;let best=null,bd=1e9;S.coins.forEach(c=>{if(c.home)return;const d=map.distance([me.lat,me.lon],[c.lat,c.lon]);if(d<bd){bd=d;best=c}});return bd<400?best:null}
 function catchForm(coinId){const near=coinId?S.coins.find(c=>c.id==coinId):nearest();
- open(`<h2 style="font-size:30px">Prise à la voix</h2><p class="muted">Ex. : « Alain, brochet 82 centimètres, shad de 15 » ou « nouveau coin, appelle-le Jean-Jacques »</p>
- <button class="mic" id="mic" aria-label="Parler"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
- <label for="vTxt">Ce que tu as dit (tu peux corriger)</label><textarea id="vTxt" rows="2"></textarea>
+ open(`<h2 style="font-size:30px">${vt('title')}</h2><p class="muted" style="margin:4px 0">${vt('listen')}</p><div class="chips" id="vL">${VLANGS.map(([v,l])=>`<button type="button" data-v="${v}" class="${vLang()==v?'on':''}" aria-pressed="${vLang()==v}">${l}</button>`).join('')}</div><p class="muted" id="vEx"></p>
+ <button class="mic" id="mic" aria-label="${vt('speak')}"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+ <label for="vTxt">${vt('said')}</label><textarea id="vTxt" rows="2"></textarea>
  <div id="pv"></div>
- <p class="muted">Coin : <b id="where">${near?esc(near.name):'nouveau coin à ta position'}</b>${S.cur?' · compté dans la session':''}</p>
- <div class="row"><button data-a="close">Annuler</button><button class="primary" data-a="ok">Enregistrer</button></div>`);
- const show=()=>{const r=parse($('vTxt').value);$('pv').innerHTML=$('vTxt').value.trim()?(r.newCoin?`<div class="tile" style="margin-top:8px"><small>Nouveau coin</small><b>${esc(r.newCoin)}</b></div>`:`<div class="grid2"><div class="tile"><small>Pêcheur</small><b>${esc(r.who)}</b></div><div class="tile"><small>Espèce</small><b>${esc(r.sp)}</b></div><div class="tile"><small>Taille</small><b>${r.cm?r.cm+' cm':'–'}</b></div><div class="tile"><small>Leurre</small><b>${esc(r.lure||'–')}</b></div></div>`):''};
+ <p class="muted">${vt('spot')} : <b id="where">${near?esc(near.name):vt('here')}</b>${S.cur?' · '+vt('inS'):''}</p>
+ <div class="row"><button data-a="close">${vt('cancel')}</button><button class="primary" data-a="ok">${vt('save')}</button></div>`);
+ const ex=()=>{$('vEx').textContent=vt('ex')+' '+VEX[vLang().slice(0,2)]};ex();
+ $('vL').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;stopRec();$('mic').classList.remove('rec');S.voiceLang=b.dataset.v;save();$('vL').querySelectorAll('button').forEach(x=>{const on=x==b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});ex();show()};
+ const show=()=>{const r=parse($('vTxt').value);$('pv').innerHTML=$('vTxt').value.trim()?(r.newCoin?`<div class="tile" style="margin-top:8px"><small>${vt('newSpot')}</small><b>${esc(r.newCoin)}</b></div>`:`<div class="grid2"><div class="tile"><small>${vt('who')}</small><b>${esc(r.who=='Moi'?vt('me'):r.who)}</b></div><div class="tile"><small>${vt('sp')}</small><b>${esc(spName(r.sp))}</b></div><div class="tile"><small>${vt('cm')}</small><b>${r.cm?r.cm+' cm':'–'}</b></div><div class="tile"><small>${vt('lure')}</small><b>${esc(r.lure||'–')}</b></div></div>`):''};
  $('vTxt').oninput=show;
  $('mic').onclick=()=>{if(rec){stopRec();return}listen(t=>{$('vTxt').value=t;show()})};
  sc.onclick=async e=>{const a=e.target.dataset.a;if(a=='close')close();if(a!='ok')return;
-  const txt=$('vTxt').value.trim();if(!txt){toast('Dis ou tape quelque chose d\'abord');return}
+  const txt=$('vTxt').value.trim();if(!txt){toast(vt('say'));return}
   const r=parse(txt);let p=null;try{p=await getPos()}catch(_){}
-  if(r.newCoin){if(!p){toast('Position introuvable');return}const c={id:'c'+Date.now(),name:r.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c);save();draw();openCoin(c.id);return}
-  let c=near;if(!c){if(!p){toast('Position introuvable : ouvre un coin puis « + Prise ici »',3500);return}c={id:'c'+Date.now(),name:'Coin du '+new Date().toLocaleDateString('fr-BE'),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c)}
+  if(r.newCoin){if(!p){toast(vt('noPos'));return}const c={id:'c'+Date.now(),name:r.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c);save();draw();openCoin(c.id);return}
+  let c=near;if(!c){if(!p){toast(vt('noPos2'),3500);return}c={id:'c'+Date.now(),name:vt('autoSpot')+' '+new Date().toLocaleDateString('fr-BE'),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c)}
   const iso=localISO(new Date()),la=p?p.lat:c.lat,lo=p?p.lon:c.lon;
   const k={id:'v'+Date.now(),t:iso,lat:la,lon:lo,coinId:c.id,who:r.who=='Moi'?'':r.who,sp:r.sp,cm:r.cm||null,lure:r.lure||'',note:txt,n:1,wx:null,moon:+moonAge(iso).toFixed(1),thumb:''};S.catches.push(k);
-  if(S.cur)S.cur.catches.push({coin:c.name,sp:k.sp,cm:k.cm,who:r.who});save();draw();drawCatches();toast('Prise enregistrée : '+r.sp+(r.cm?' '+r.cm+' cm':''));close();
+  if(S.cur)S.cur.catches.push({coin:c.name,sp:k.sp,cm:k.cm,who:r.who});save();draw();drawCatches();toast(vt('done')+' : '+spName(r.sp)+(r.cm?' '+r.cm+' cm':''));close();
   const w=await weatherAt(la,lo,iso);if(w){k.wx=w;save()}}}
 $('bCatch').onclick=()=>catchForm(null);
 
