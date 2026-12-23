@@ -36,9 +36,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #bar button{min-height:62px;border-radius:18px;box-shadow:0 4px 14px #0004;font-size:15px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #bar button small{font-weight:500;font-size:12px;opacity:.85}
 #sessionBadge{position:fixed;left:12px;top:calc(var(--st) + 72px);z-index:500;background:var(--deep);color:#fff;border-radius:14px;padding:8px 12px;font-weight:600;box-shadow:0 4px 12px #0004;display:none;font-size:15px}
-#sheet{position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0005;max-height:82vh;overflow:auto;padding:10px 16px calc(var(--sb) + 18px);transform:translateY(110%);transition:transform .25s}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:900;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px #0005;max-height:75vh;max-height:75dvh;display:flex;flex-direction:column;overflow:hidden;transform:translateY(110%);transition:transform .25s}
+#sheetTop{position:relative;flex:none;height:46px;touch-action:none}
+#shX{position:absolute;right:10px;top:6px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font:700 26px/44px system-ui;z-index:2}
+#sc{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 16px calc(var(--sb) + 18px)}
+.row.stick{position:sticky;bottom:calc(-1 * (var(--sb) + 18px));margin:10px -16px calc(-1 * (var(--sb) + 18px));padding:14px 16px calc(var(--sb) + 14px);background:linear-gradient(transparent,#fff 14px);z-index:1}
 #sheet.open{transform:none}
-#sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+#sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto;position:relative;top:10px}
 #scrim{position:fixed;inset:0;z-index:800;background:#0004;display:none}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1 1 120px}
 .row a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--soft);font-weight:700;text-decoration:none;color:var(--ink);padding:0 10px;text-align:center}
@@ -103,6 +107,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
  <button id="bSV" aria-label="Petit pêcheur : vue de la rue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="5" r="2.2"/><path d="M9 8v6l-2 6M9 14l3 6M9 10l4-1M13 9l7-6M20 3v9"/></svg></button>
  <button id="bProf" aria-label="Mon profil" style="overflow:hidden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
  <button id="bLog" aria-label="Carnet de prises"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+ <button id="bDepth" aria-label="Profondeurs" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5c2 0 2 1.5 4 1.5S8 5 10 5s2 1.5 4 1.5S16 5 18 5s2 1.5 4 1.5M12 11v9M8.5 16.5L12 20l3.5-3.5"/></svg></button>
  <button id="bLayer" aria-label="Plan ou satellite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
 </div>
 <div id="bar">
@@ -114,7 +119,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 <div id="viewSw" role="group" aria-label="Affichage"><button data-v="coins"></button><button data-v="photos"></button><button data-v="both"></button></div>
 <button id="legend" aria-label="Légende, toucher pour masquer ou afficher les zones"><span><i id="lgM" style="background:#1D4ED8">✓</i><b data-i="lgMine" style="font-weight:500">Tes permis</b></span><span><i id="lgO" style="background:#EA580C">✕</i><b data-i="lgOther" style="font-weight:500">Autre organisation</b></span><span><i style="background:#7DD3FC;color:#0E3B43">–</i><b data-i="lgNone" style="font-weight:500">Non attribuée</b></span></button>
 <div id="scrim"></div>
-<div id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sc"></div></div>
+<div id="sheet" role="dialog" aria-modal="true"><div id="sheetTop"><div class="grab"></div><button type="button" id="shX" aria-label="Fermer">×</button></div><div id="sc"></div></div>
 <div id="toast"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -152,8 +157,10 @@ function startWatch(){if(watching||!navigator.geolocation)return;watching=true;
  navigator.geolocation.watchPosition(onPos,e=>{watching=false;toast(e.code==1?T('locDenied'):T('locNone'))},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}
 function getPos(){return new Promise((ok,ko)=>{if(me&&Date.now()-(me.at||0)<30000)return ok(me);if(!navigator.geolocation)return ko();navigator.geolocation.getCurrentPosition(p=>{onPos(p);ok(me)},ko,{enableHighAccuracy:true,timeout:15000,maximumAge:10000})})}
 function setFollow(on){follow=on;$('bLoc').classList.toggle('on',on)}
+// on regarde ailleurs : la carte ne revient plus toute seule à la position
+function away(){setFollow(false);firstFix=false}
 $('bLoc').onclick=()=>{startWatch();setFollow(true);getPos().then(p=>map.setView([p.lat,p.lon],Math.max(map.getZoom(),15))).catch(()=>toast('Position introuvable. Vérifie que la localisation est autorisée.'))};
-map.on('dragstart',()=>{if(follow){setFollow(false);toast('Suivi en pause : touche la cible pour te suivre à nouveau',2500)}});
+map.on('dragstart',()=>{if(follow){away();toast('Suivi en pause : touche la cible pour te suivre à nouveau',2500)}});
 startWatch();
 
 // calques
@@ -175,8 +182,8 @@ function zoneSheet(cat){const mine=isMine(cat);open(`<h2 style="font-size:28px">
  sc.onclick=e=>{if(e.target.dataset.a=='close')close()}}
 fetch('waters.json').then(r=>r.json()).then(W=>{WATERS=W;
  for(const cat of ['other','vis','gr']){const c=isMine(cat)?ZC.mine:ZC.other;
-  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
-  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
+  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode&&!depthOn)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
+  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode&&!depthOn)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
  applyProfile();draw();}).catch(()=>toast('Tracés des eaux indisponibles hors connexion'));
 let zonesOn=true;
 $('legend').onclick=()=>{zonesOn=!zonesOn;zonesOn?zoneLayer.addTo(map):map.removeLayer(zoneLayer);$('legend').classList.toggle('off',!zonesOn);toast(zonesOn?'Eaux affichées':'Eaux masquées',1200)};
@@ -188,6 +195,21 @@ function zoneAt(la,lo){if(!WATERS)return null;let best=null,bd=40;const a=Math.f
   if(z.t=='p'&&inPoly(la,lo,z.pts[0])){if(bd>0||z.cat!='other'){bd=0;best=z}return}
   const P=z.t=='p'?z.pts[0]:z.pts;for(let n=1;n<P.length;n++){const d=segDist(la,lo,P[n-1],P[n]);if(d<bd||(d==bd&&isMine(z.cat))){bd=d;best=z}}});
  return best?{cat:isMine(best.cat)?'mine':'other',org:ORG[best.cat]}:null}
+
+// profondeurs : relevés du fond de Rijkswaterstaat (données libres CC0), en mètres par rapport au NAP
+const RWS='https://geo.rijkswaterstaat.nl/services/ogc/gdr/',DL=[['bodemhoogte_1mtr_historie','bodemhoogte_1mtr_202602'],['bodemhoogte_20mtr','bodemhoogte_20mtr']];
+let depthOn=false,dn=0;map.createPane('depth').style.zIndex=420;map.getPane('depth').style.pointerEvents='none';
+const depthLayer=L.layerGroup([DL[1],DL[0]].map(([s,l])=>L.tileLayer.wms(RWS+s+'/ows',{layers:l,format:'image/png',transparent:true,version:'1.1.1',pane:'depth',opacity:.85,minZoom:9,maxZoom:19,bounds:[[50.7,3.3],[53.1,6.3]],attribution:'Profondeurs © Rijkswaterstaat'})));
+$('bDepth').onclick=()=>{depthOn=!depthOn;$('bDepth').classList.toggle('on',depthOn);$('bDepth').setAttribute('aria-pressed',depthOn);$('legend').style.display=depthOn?'none':'';if(depthOn){depthLayer.addTo(map);toast(map.getZoom()<9?'Zoome pour voir les profondeurs':'Profondeurs : touche l\'eau pour lire la valeur',3000)}else{map.removeLayer(depthLayer);map.closePopup()}};
+async function bedAt(la,lo){const d=.0005;let ok=false;for(const [s,l] of DL){try{const r=await fetch(RWS+s+`/ows?service=WMS&version=1.1.1&request=GetFeatureInfo&layers=${l}&query_layers=${l}&styles=&srs=EPSG:4326&bbox=${lo-d},${la-d},${lo+d},${la+d}&width=101&height=101&x=50&y=50&info_format=application/json`);
+  const f=(await r.json()).features[0];ok=true;const v=f&&f.properties.GRAY_INDEX;if(v!=null&&Math.abs(v)<400)return v}catch(_){}}
+ if(!ok)throw 0;return null}
+// niveau de l'eau proche du NAP seulement dans le delta, sur le bas Lek et sur les grands lacs ; ailleurs on n'affiche pas de profondeur
+const nearNap=(la,lo)=>(la>51.3&&la<52.05&&lo<5.05)||(la>52.25&&la<53.1&&lo>5&&lo<5.9);
+async function depthPop(la,lo){const n=++dn,pop=L.popup({maxWidth:230}).setLatLng([la,lo]).setContent('Je lis la profondeur…').openOn(map);let h;
+ try{const v=await bedAt(la,lo);h=v==null?'Pas de relevé de profondeur ici.':nearNap(la,lo)&&v<0?`<b style="font-size:20px">± ${(-v).toFixed(1).replace('.',',')} m</b><br>Profondeur indicative : elle varie avec la marée et le niveau de l'eau.`:`<b>Fond à ${v.toFixed(1).replace('.',',')} m NAP</b><br>Profondeur = niveau de l'eau du jour moins cette valeur.`;if(v!=null)h+='<br><small>Ne convient pas à la navigation.</small>'}
+ catch(_){h='Valeur indisponible. Vérifie ta connexion.'}
+ if(n==dn&&depthOn)pop.setContent(h)}
 
 // vue de la rue : le petit pêcheur
 let svMode=false;
@@ -207,17 +229,29 @@ function draw(){layer.clearLayers();
  $('nCoins').textContent=S.coins.length+' '+({fr:'coins',nl:'stekken',de:'Spots',en:'spots'}[(S.profile||{}).lang]||'coins');
  if(S.cur&&S.cur.track.length>1){L.polyline(S.cur.track.map(p=>[p[0],p[1]]),{color:'#FF6B35',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(layer)}
 }
-map.on('click',e=>{if(svMode){setSV(false);svSheet(e.latlng.lat,e.latlng.lng)}});
+map.on('click',e=>{if(svMode){setSV(false);svSheet(e.latlng.lat,e.latlng.lng)}else if(depthOn)depthPop(e.latlng.lat,e.latlng.lng)});
 function svButtons(la,lo){la=(+la).toFixed(6);lo=(+lo).toFixed(6);return `<div class="row"><a class="primary" href="comgooglemaps://?center=${la},${lo}&zoom=18&mapmode=streetview">Vue de la rue (app Google Maps)</a></div><div class="row"><a href="${svUrl(la,lo)}" target="_blank" rel="noopener">Vue de la rue (web)</a></div>`}
-function svSheet(la,lo){L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#2563EB"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
+let svMk=null;
+function svSheet(la,lo){if(svMk)svMk.remove();svMk=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#2563EB"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
  open(`<h2 style="font-size:28px">Vue de la rue</h2><p class="muted">${(+la).toFixed(5)}, ${(+lo).toFixed(5)}</p>${svButtons(la,lo)}<p class="muted">Le premier bouton ouvre l'app Google Maps si elle est installée sur ton iPhone.</p><div class="row"><button data-a="add">Enregistrer ce coin</button><button data-a="close">Fermer</button></div>`);
  sc.onclick=e=>{const a=e.target.dataset.a;if(a=='close'){close();draw()}if(a=='add')addCoinForm(+la,+lo)}}
 map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 
 // fenêtre du bas
 const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
-function open(html){sc.onchange=null;sc.innerHTML=html;sheet.scrollTop=0;sheet.classList.add('open');scrim.style.display='block'}
-function close(){sheet.classList.remove('open');scrim.style.display='none';stopRec()}
+function open(html){sc.onchange=null;sc.innerHTML=html;sc.scrollTop=0;sheet.style.transform='';sheet.classList.add('open');scrim.style.display='block';
+ const b=sc.querySelector('.row>[data-a=save],.row>[data-a=ok],.row>[data-a=end],.row>[data-a=apply],.row>[data-k=save],.row>[data-q=save]');if(b)b.parentElement.classList.add('stick')}
+function close(){const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}}
+$('shX').onclick=close;
+// glisser le panneau vers le bas pour le fermer (depuis le haut du panneau, ou quand son contenu est tout en haut)
+{let y0=null,x0=0,dy=0,drag=false;
+ sheet.addEventListener('touchstart',e=>{drag=false;dy=0;y0=null;if(e.touches.length>1||e.target.closest('input,textarea,select'))return;
+  if(sc.contains(e.target)&&sc.scrollTop>0)return;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
+ sheet.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;
+  if(!drag){if(d<-6||Math.abs(e.touches[0].clientX-x0)>12){y0=null;return}if(d<8)return;drag=true;sheet.style.transition='none'}
+  dy=Math.max(0,d);if(e.cancelable)e.preventDefault();sheet.style.transform=`translateY(${dy}px)`},{passive:false});
+ const end=ok=>{if(!drag)return;drag=false;y0=null;sheet.style.transition='';if(ok&&dy>90)close();else sheet.style.transform=''};
+ sheet.addEventListener('touchend',()=>end(true));sheet.addEventListener('touchcancel',()=>end(false))}
 scrim.onclick=close;
 const fmtD=d=>d?new Date(d).toLocaleDateString('fr-BE',{day:'numeric',month:'short',year:'numeric'}):'jamais';
 const fmtT=d=>d?new Date(d).toLocaleString('fr-BE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'date non notée';
@@ -235,10 +269,9 @@ function openCoin(id){const c=S.coins.find(x=>x.id==id);if(!c)return;const q=`${
  <div class="row"><button class="primary" data-a="catch">+ Prise ici</button></div>`}
  <label for="eN">Nom</label><input id="eN" type="text" value="${esc(c.name)}">
  <label for="eNote">Note</label><textarea id="eNote" rows="2">${esc(c.note)}</textarea>
- <div class="row"><button data-a="save">Enregistrer</button><button data-a="move">Déplacer ici (GPS)</button></div>
- <div class="row"><button class="primary" data-a="share">Partager ce coin</button></div>
+ <div class="row"><button data-a="share">Partager ce coin</button><button data-a="move">Déplacer ici (GPS)</button></div>
  <div class="row"><button data-a="del" style="color:#B91C1C">Supprimer</button><button data-a="close">Fermer</button></div>
- <p class="muted">${q}</p>`);
+ <p class="muted">${q}</p><div class="row"><button class="primary" data-a="save">Enregistrer</button></div>`);
  sc.onclick=async e=>{const cb=e.target.closest('[data-cid]');if(cb){catchSheet(cb.dataset.cid);return}const a=e.target.dataset.a;if(!a)return;
   if(a=='chk'){c.checked=new Date().toISOString();save();draw();openCoin(id)}
   if(a=='catch')catchForm(c.id);
@@ -263,7 +296,7 @@ function listCoins(){const ref=me||map.getCenter();const la=ref.lat,lo=ref.lon??
  open(`<h2 style="font-size:30px">Mes coins</h2><div class="row"><button data-a="paste">Coller un lien de coin reçu</button></div>${arr.map(c=>`<button class="item" data-id="${c.id}"><span class="dot" style="background:${color(c)}"></span><span style="flex:1"><b>${esc(c.name)}</b><br><small class="muted">${(d(c)/1000).toFixed(1)} km · ${c.catches.length} prise(s)</small></span>›</button>`).join('')}
  <h3 style="font-size:20px;margin-top:16px">Sauvegarde</h3><p class="muted">Tes données restent dans ce téléphone. Exporte-les pour les garder ou les passer sur ton Mac.</p>
  <div class="row"><button data-a="exp">Exporter</button><button data-a="imp">Importer</button></div><input id="impF" type="file" accept="application/json,.json" hidden>`);
- sc.onclick=async e=>{if(e.target.dataset.a=='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(_){}if(!/coin=/.test(t))t=prompt('Colle ici le lien reçu :')||'';const m=t.match(/coin=([\w-]+)/);if(!m){toast('Pas de lien de coin trouvé');return}location.hash='coin='+m[1];return}const b=e.target.closest('[data-id]');if(b){const c=S.coins.find(x=>x.id==b.dataset.id);close();map.setView([c.lat,c.lon],16);setTimeout(()=>openCoin(c.id),250);return}
+ sc.onclick=async e=>{if(e.target.dataset.a=='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(_){}if(!/coin=/.test(t))t=prompt('Colle ici le lien reçu :')||'';const m=t.match(/coin=([\w-]+)/);if(!m){toast('Pas de lien de coin trouvé');return}location.hash='coin='+m[1];return}const b=e.target.closest('[data-id]');if(b){const c=S.coins.find(x=>x.id==b.dataset.id);close();away();map.setView([c.lat,c.lon],16);setTimeout(()=>openCoin(c.id),250);return}
   const a=e.target.dataset.a;
   if(a=='exp'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='stekmap-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove()}
   if(a=='imp')$('impF').click()};
@@ -336,12 +369,27 @@ let lastNear=null;
 function nearCheck(){const c=nearest();if(c&&c.id!==lastNear){lastNear=c.id;toast('Tu es à '+c.name,3000)}if(!c)lastNear=null}
 
 // recherche d'adresse
-let qt;
-$('q').addEventListener('input',e=>{$('qx').hidden=!e.target.value;clearTimeout(qt);const v=e.target.value.trim();if(v.length<3){$('results').hidden=true;return}
- qt=setTimeout(async()=>{try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=nl,be&q='+encodeURIComponent(v));const j=await r.json();
-  $('results').innerHTML=j.map((x,i)=>`<button data-r="${i}">${esc(x.display_name)}</button>`).join('')||'<button disabled>Rien trouvé</button>';$('results').hidden=false;
-  $('results').onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const x=j[b.dataset.r];map.setView([+x.lat,+x.lon],15);$('results').hidden=true;$('q').blur()}}catch(_){}},450)});
-$('qx').onclick=()=>{$('q').value='';$('qx').hidden=true;$('results').hidden=true;$('results').innerHTML='';$('q').focus()};
+// propose dès 3 lettres : PDOK (Pays-Bas, officiel) et Photon (Pays-Bas et Belgique)
+let qt,qn=0;
+const fold=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+async function findPlaces(v){const j=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}),e=encodeURIComponent;
+ const [a,b]=await Promise.allSettled([
+  j('https://api.pdok.nl/bzk/locatieserver/search/v3_1/suggest?rows=8&fl=weergavenaam,type,centroide_ll&fq='+e('type:(woonplaats OR gemeente OR weg OR adres)')+'&q='+e(v)),
+  j('https://photon.komoot.io/api/?limit=10&bbox=2.5,49.4,7.3,53.7&q='+e(v))]);
+ if(a.status!='fulfilled'&&b.status!='fulfilled')throw 0;const L_=[];
+ if(a.value)a.value.response.docs.forEach(d=>{const m=/\(([-\d.]+) ([-\d.]+)\)/.exec(d.centroide_ll||'');if(m)L_.push({name:d.weergavenaam,lat:+m[2],lon:+m[1],town:d.type=='woonplaats'||d.type=='gemeente'})});
+ if(b.value)b.value.features.forEach(f=>{const q=f.properties,g=f.geometry.coordinates;if(!['NL','BE'].includes(q.countrycode))return;
+  const st=[q.street,q.housenumber].filter(Boolean).join(' '),pr=[q.name,st,q.city,q.state,q.countrycode=='BE'?'België / Belgique':''].filter(Boolean);
+  L_.push({name:[...new Set(pr)].join(', '),lat:g[1],lon:g[0],town:q.osm_key=='place'})});
+ const w=fold(v).split(/[\s,]+/).filter(Boolean),first=x=>fold(x.name).startsWith(w[0]);
+ L_.forEach((x,i)=>{const ws=fold(x.name).split(/[\s,\-\/]+/);x.s=w.filter(t=>ws.some(y=>y.startsWith(t))).length*10+(x.town?4:0)+(first(x)?3:0)-i/100});
+ const out=[];L_.filter(x=>x.s>=10).sort((x,y)=>y.s-x.s).forEach(x=>{const k=fold(x.name.split(',')[0]);if(out.length<6&&!out.some(o=>fold(o.name.split(',')[0])==k&&map.distance([o.lat,o.lon],[x.lat,x.lon])<3000))out.push(x)});return out}
+$('q').addEventListener('input',e=>{$('qx').hidden=!e.target.value;clearTimeout(qt);const n=++qn,v=e.target.value.trim();if(v.length<3){$('results').hidden=true;$('results').innerHTML='';return}
+ qt=setTimeout(async()=>{try{const j=await findPlaces(v);if(n!=qn)return;
+  $('results').innerHTML=j.map((x,i)=>`<button data-r="${i}">${esc(x.name)}</button>`).join('')||'<button disabled>Rien trouvé</button>';$('results').hidden=false;
+  $('results').onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;const x=j[b.dataset.r];qn++;away();map.setView([x.lat,x.lon],15);$('results').hidden=true;$('q').blur()}}
+  catch(_){if(n==qn){$('results').innerHTML='<button disabled>Recherche indisponible, réessaie</button>';$('results').hidden=false}}},300)});
+$('qx').onclick=()=>{qn++;clearTimeout(qt);$('q').value='';$('qx').hidden=true;$('results').hidden=true;$('results').innerHTML='';$('q').focus()};
 $('q').addEventListener('keydown',e=>{if(e.key=='Enter'){const b=$('results').querySelector('[data-r]');b&&b.click()}});
 
 // ===== partage de coin par lien =====
@@ -352,7 +400,7 @@ function receiveCoin(){if(/type=signup|access_token=|error_code=/.test(location.
  const m=location.hash.match(/coin=([\w-]+)/);if(!m)return;history.replaceState(null,'',location.pathname);
  let d;try{d=JSON.parse(b64d(m[1]));if(typeof d.la!='number'||typeof d.lo!='number'||Math.abs(d.la)>90||Math.abs(d.lo)>180)throw 0}catch(_){toast('Lien de coin non valide');return}
  const name=String(d.n||'Coin partagé').slice(0,80),note=String(d.no||'').slice(0,500),by=String(d.by||'').slice(0,60);
- setFollow(false);map.setView([d.la,d.lo],16);const dup=S.coins.find(c=>map.distance([c.lat,c.lon],[d.la,d.lo])<15);
+ away();map.setView([d.la,d.lo],16);const dup=S.coins.find(c=>map.distance([c.lat,c.lon],[d.la,d.lo])<15);
  open(`<h2 style="font-size:28px">${esc(name)}</h2><p class="muted">${by?'Partagé par '+esc(by):'Coin partagé'}${dup?' · tu as déjà un coin ici : « '+esc(dup.name)+' »':''}</p>${note?`<p>${esc(note)}</p>`:''}
  <div class="row"><button class="primary" data-a="add">Ajouter à mes coins</button><button data-a="no">Non merci</button></div>`);
  sc.onclick=e=>{const a=e.target.dataset.a;if(a=='no')close();if(a=='add'){const c={id:'c'+Date.now(),name,lat:d.la,lon:d.lo,note:note+(by?(note?'\n':'')+'Partagé par '+by:''),checked:null,catches:[],shared:by||true};S.coins.push(c);save();draw();openCoin(c.id);toast('Coin ajouté')}}}
@@ -544,7 +592,7 @@ function drawCatches(){catchLayer.clearLayers();const v=S.view||'coins';if(v=='c
   const m=L.marker([la,lo],{zIndexOffset:500,icon:L.divIcon({className:'',html:`<div class="phm" style="background-image:url('${top.thumb||''}')">${g.length>1?`<b>${g.length}</b>`:''}</div>`,iconSize:[52,52],iconAnchor:[26,26]})}).addTo(catchLayer);
   m.on('click',()=>{if(g.length==1)return catchSheet(g[0].id);
    const bb=L.latLngBounds(g.map(k=>[k.lat,k.lon]));
-   if(z<17&&bb.getNorthEast().distanceTo(bb.getSouthWest())>30)map.fitBounds(bb.pad(.3),{maxZoom:18});else groupSheet(g)})})}
+   if(z<17&&bb.getNorthEast().distanceTo(bb.getSouthWest())>30){away();map.fitBounds(bb.pad(.3),{maxZoom:18})}else groupSheet(g)})})}
 function groupSheet(g){open(`<h2 style="font-size:26px">${g.length} ${T('logCatches')}</h2>`+g.map(k=>`<button class="crow" data-cid="${esc(k.id)}">${k.thumb?`<img src="${k.thumb}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(k.sp||'Brochet')}${k.cm?' '+k.cm+' cm':''}</b> · ${esc(k.t.slice(0,10))} ${k.t.slice(11,16)}<br><small class="muted">${esc(wxLine(k.wx)||'')}</small></span>›</button>`).join(''));
  sc.onclick=e=>{const b=e.target.closest('[data-cid]');if(b)catchSheet(b.dataset.cid)}}
 map.on('zoomend',drawCatches);
@@ -577,7 +625,7 @@ function logSheet(){const C=S.catches.filter(k=>k.t),N=C.length,days=new Set(C.m
  $('lgImp').onclick=()=>$('lgIF').click();
  $('lgIF').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!d.stekmapCatches)throw 0;const ids=new Set(S.catches.map(k=>k.id));let n=0;
   d.catches.forEach(k=>{if(ids.has(k.id))return;const c=coinNear(k.lat,k.lon);k.coinId=c?c.id:null;S.catches.push(k);n++});save();drawCatches();toast(`${n} prise(s) importée(s)`);logSheet()}catch(_){toast('Fichier de prises non reconnu')}};
- $('lgMap').onclick=()=>{close();setView('photos');const P=S.catches.filter(k=>k.lat!=null);if(P.length)map.fitBounds(L.latLngBounds(P.map(k=>[k.lat,k.lon])).pad(.1))};
+ $('lgMap').onclick=()=>{close();setView('photos');const P=S.catches.filter(k=>k.lat!=null);if(P.length){away();map.fitBounds(L.latLngBounds(P.map(k=>[k.lat,k.lon])).pad(.1))}};
  sc.onclick=e=>{const b=e.target.closest('[data-cid]');if(b)catchSheet(b.dataset.cid)}}
 function catchSheet(id){const k=S.catches.find(x=>x.id==id);if(!k)return;const co=S.coins.find(c=>c.id==k.coinId);const z=k.lat!=null?zoneAt(k.lat,k.lon):null;
  open(`${k.thumb?`<img src="${k.thumb}" alt="" style="width:160px;height:160px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 8px">`:''}
@@ -595,7 +643,7 @@ ${LASTSHOT&&LASTSHOT.id==k.id?`<div class="row"><button class="primary" data-k="
  <div class="row"><button data-k="back">‹ ${T('logTitle')}</button><button data-k="del" style="color:#B91C1C">${T('delCatch')}</button></div>`);
  sc.onclick=e=>{const a=e.target.dataset.k;if(!a)return;
   if(a=='save'){k.sp=$('kSp').value.trim()||'Brochet';k.cm=+$('kCm').value||null;k.who=$('kWho').value.trim();k.lure=$('kLure').value.trim();k.note=$('kNote').value;save();toast(T('saved'),1200);logSheet()}
-  if(a=='map'&&k.lat!=null){close();if((S.view||'coins')=='coins')setView('both');map.setView([k.lat,k.lon],17)}
+  if(a=='map'&&k.lat!=null){close();if((S.view||'coins')=='coins')setView('both');away();map.setView([k.lat,k.lon],17)}
   if(a=='back')logSheet();
   if(a=='gal'&&LASTSHOT){const f=LASTSHOT.file;(async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(err){if(err&&err.name=='AbortError')return}
    const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download='stekmap-'+k.t.replace(/[:T]/g,'-')+'.jpg';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)})()}
@@ -768,7 +816,7 @@ applyProfile();
 
 draw();badge();setFollow(true);setView(S.view||'coins');receiveCoin();cloudStart();
 if(!S.profile.done)setTimeout(profileSheet,600);
-if(S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
+if(follow&&S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
 }
 </script>
 </body>
