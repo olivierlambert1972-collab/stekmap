@@ -110,6 +110,30 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 #q::-webkit-search-cancel-button{display:none}#qx{position:absolute;right:5px;top:5px;width:40px;height:40px;min-height:0;border-radius:20px;border:0;background:#e5e7eb;color:#334;font:700 20px/40px system-ui;padding:0;box-shadow:none}#qx[hidden]{display:none}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);transform:translateX(-50%);z-index:1000;background:var(--deep);color:#fff;padding:10px 16px;border-radius:14px;font-weight:600;display:none;max-width:90vw;text-align:center}
 #hint{position:fixed;left:12px;right:80px;top:calc(var(--st) + 72px);z-index:500;background:var(--acc);color:#fff;border-radius:14px;padding:10px 12px;font-weight:600;display:none}
+#flow{position:fixed;inset:0;z-index:1200;background:#fff;display:flex;flex-direction:column}#flow[hidden]{display:none}
+#flow .fIn{width:100%;max-width:520px;margin:0 auto}
+.fTop{flex:none;display:flex;align-items:center;gap:8px;padding:calc(var(--st) + 8px) 12px 8px}
+.fIc{flex:none;width:48px;height:48px;padding:0;background:none;font:400 36px/44px system-ui}.fSkip{flex:none;min-width:48px;padding:0 6px;background:none;font-weight:600;color:var(--mute)}
+.fBar{flex:1;display:flex;gap:4px}.fBar i{flex:1;height:5px;border-radius:3px;background:var(--line)}.fBar i.on{background:var(--acc)}
+.fMain{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 20px 20px}
+#flow h1{font:700 36px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px;outline:none;text-wrap:balance}#flow h2{font-size:21px;margin:22px 0 8px}
+.fSub{margin:0 0 18px;color:var(--mute);font-size:17px}.fLead{font-size:21px;line-height:1.35;margin:0 0 14px}
+.fFoot{flex:none;padding:10px 20px calc(var(--sb) + 14px)}.fFoot button{display:block;width:100%;min-height:56px;font-size:18px}.fFoot .fGhost{background:none;min-height:48px;margin-top:4px;font-size:16px;font-weight:600}
+.fDark{background:var(--deep)!important;color:#fff}.fDark .fSub{color:#fffc}.fDark .fSkip{color:#fff}.fDark .fIc{color:#fff}.fDark .fMain{padding-top:4vh}.fDark h1{font-size:54px!important}
+.fArt{flex:0 0 min(300px,30vh);min-height:0;width:100%;display:block}
+.fCard{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;margin:10px 0;padding:10px 16px;text-align:left;border:2px solid transparent;font-weight:500}.fCard.on{background:#fff;border-color:var(--acc)}
+.fCard b{display:block;font-size:18px;line-height:1.2}.fCard small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.fTick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #94A39B;display:flex;align-items:center;justify-content:center;font:700 16px/1 system-ui;color:#fff}.on>.fTick{background:var(--acc);border-color:var(--acc)}.on>.fTick::after{content:'✓'}
+#flow .chips{gap:10px}#flow .chips button{min-height:50px;padding:0 18px;font-size:17px}
+.fWide{display:block;width:100%;min-height:54px;margin:12px 0}
+.fMe{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.fMe .av{padding:0;border-radius:50%}.fMe>button:last-of-type{flex:1}.fBig{width:112px;height:112px;font-size:44px;background:#ffffff26;margin-bottom:20px}
+#flow label{font-size:15px}#flow .fChk{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;color:var(--ink);font-size:16px}.fChk input{width:24px;height:24px;flex:none}
+.fKey{font-size:17px;margin:0 0 14px;color:var(--mute)}.fKey span{display:flex;align-items:center;gap:10px;color:var(--ink);margin-top:6px}.fKey i{width:30px;height:12px;border-radius:6px}
+.fList{margin:0 0 18px;padding-left:22px;font-size:18px;line-height:1.5}.fList li::marker{color:var(--acc)}.fState{font-weight:600;font-size:17px;min-height:24px}
+.fThemes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fThemes .fCard{margin:0;padding:10px 12px;gap:10px}.fPrev{flex:none;width:34px;height:44px;border-radius:8px;display:flex;align-items:flex-end;padding:4px}.fPrev i{width:100%;height:10px;border-radius:4px}.fSwL{margin:10px 0 6px;color:var(--mute);font-size:15px}
+@media (max-height:640px){.fArt{display:none}.fDark .fMain{padding-top:0}}
+body.fl #scrim{z-index:1250}body.fl #sheet{z-index:1300}body.fl #toast{z-index:1400}
+body.fl #sheet:not(.open){box-shadow:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -145,6 +169,7 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 <div id="sheet" role="dialog" aria-modal="true"><div id="sheetTop"><div class="grab"></div><button type="button" id="shX" data-ia="close" aria-label="Fermer">×</button></div><div id="sc"></div></div>
 <div id="toast"></div>
 <div id="undo" role="status"><span></span><button type="button"></button></div>
+<div id="flow" role="dialog" aria-modal="true" hidden></div>
 <div id="sv" role="dialog" aria-modal="true" hidden><div id="svTop"><button type="button" class="primary" id="svX"></button><button type="button" id="svAdd"></button></div><div id="svF"></div><p id="svG"></p></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -162,13 +187,9 @@ const P=(k,n)=>X(k+(n==1||(n==0&&uiLang()=='fr')?1:'n'),n);
 const loc=()=>({fr:'fr-BE',nl:(S.profile||{}).country=='BE'?'nl-BE':'nl-NL',de:'de-DE',en:'en-GB'})[uiLang()];
 const K='stekmap-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seed={coins:[
- {id:'c1',name:'Beesd',lat:51.912806,lon:5.212333,note:'',checked:null,catches:[{t:null,who:'Moi',sp:'Brochet',n:15,note:'15 brochets le même jour'}]},
- {id:'c2',name:'De Paay',lat:51.896999,lon:5.16258,note:'',checked:null,catches:[]},
- {id:'c3',name:'Chez Jacqueline',lat:51.9354283,lon:4.7467015,note:'Benedenberg 97, 2861 LD Bergambacht',checked:null,catches:[],home:true}
-],sessions:[],cur:null,layer:'plan'};
-let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||!S.coins)S=seed;
+// première visite : l'app démarre à vide. Ce qui est déjà enregistré sur le téléphone n'est jamais remis à zéro
+let S;{let raw=null;try{raw=localStorage.getItem(K);S=JSON.parse(raw)}catch(e){try{if(raw)localStorage.setItem(K+'-secours',raw)}catch(_){}}}
+if(!S||!S.coins)S=Object.assign({sessions:[],cur:null,layer:'plan',fresh:true},S||{},{coins:[]});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 
 // carte
@@ -185,6 +206,7 @@ function onPos(p){me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.
  if(!meMk){meMk=L.marker([me.lat,me.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[20,20]}),interactive:false}).addTo(map);acc=L.circle([me.lat,me.lon],{radius:me.acc,weight:0,fillOpacity:.12}).addTo(map)}
  else{meMk.setLatLng([me.lat,me.lon]);acc.setLatLng([me.lat,me.lon]).setRadius(me.acc)}
  if(firstFix){firstFix=false;map.setView([me.lat,me.lon],15)}else if(follow){map.panTo([me.lat,me.lon],{animate:true})}
+ if(S.noGeo){delete S.noGeo;save()}
  if(S.cur)trackPoint(me);
  nearCheck();
 }
@@ -196,7 +218,8 @@ function setFollow(on){follow=on;$('bLoc').classList.toggle('on',on)}
 function away(){setFollow(false);firstFix=false}
 $('bLoc').onclick=()=>{startWatch();setFollow(true);getPos().then(p=>map.setView([p.lat,p.lon],Math.max(map.getZoom(),15))).catch(()=>toast(X('posCheck')))};
 map.on('dragstart',()=>{if(follow){away();toast(X('followOff'),2500)}});
-startWatch();
+// la position n'est demandée qu'après l'écran qui l'explique, et plus au démarrage si elle a été passée ou refusée
+if(!S.fresh&&!S.noGeo)startWatch();
 
 // calques
 const setSw=(id,on)=>$(id).setAttribute('aria-checked',!!on);
@@ -224,8 +247,8 @@ function zoneSheet(cat){const mine=isMine(cat);open(`<h2 style="font-size:28px">
  sc.onclick=e=>{if(e.target.dataset.a=='close')close()}}
 fetch('waters.json').then(r=>r.json()).then(W=>{WATERS=W;
  for(const cat of ['other','vis','gr']){const c=isMine(cat)?ZC.mine:ZC.other;
-  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
-  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
+  W.polys[cat].forEach(pg=>{const l=L.polygon(pg,{renderer:rend,color:c,weight:1,opacity:.9,fillColor:c,fillOpacity:.75});l.on('click',()=>{if(!svMode&&!putMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,pg[0],{cat,t:'p',pts:pg})});
+  W.lines[cat].forEach(ln=>{const l=L.polyline(ln,{renderer:rend,color:c,weight:3,opacity:.9});l.on('click',()=>{if(!svMode&&!putMode)zoneSheet(cat)});WL.push([l,cat]);l.addTo(zoneLayer);index(cat,ln,{cat,t:'l',pts:ln})});}
  applyProfile();draw();}).catch(()=>toast(X('watOff')));
 let zonesOn=true;
 function setZones(on){zonesOn=on;on?zoneLayer.addTo(map):map.removeLayer(zoneLayer);$('legend').classList.toggle('off',!on);setSw('bWat',on);toast(on?X('watShow'):X('watHide'),1200)}
@@ -285,10 +308,10 @@ $('bDepth').onclick=()=>{depthOn=S.depth=!depthOn;save();setSw('bDepth',depthOn)
 function zoneStyle(){WL.forEach(([l,cat])=>{const c=isMine(cat)?ZC.mine:ZC.other,o={color:c,fillColor:c};if(l instanceof L.Polygon){o.fillOpacity=dSeen?.06:.75;o.weight=dSeen?3:1}l.setStyle(o)})}
 
 // vue de la rue : le petit pêcheur
-let svMode=false;
+let svMode=false,putMode=false;
 const svUrl=(la,lo)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la},${lo}`;
 const gmUrl=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
-function setSV(on){svMode=on;$('hint').style.display=on?'block':'none';$('hint').textContent=X('svHint')}
+function setSV(on){svMode=on;putMode=false;$('hint').style.display=on?'block':'none';$('hint').textContent=X('svHint')}
 $('bSV').onclick=()=>{menu(false);setSV(!svMode)};$('hint').onclick=()=>setSV(false);
 // clé Google « Maps Embed API » (gratuite), limitée à l'adresse du site. Vide : la vue s'ouvre dans Google Maps, hors de StekMap
 const SVKEY='AIzaSyBkQ5MsCfebX_wzxdlRAQEIsWn_GnSUzns';
@@ -310,7 +333,7 @@ function draw(){layer.clearLayers();
  $('nCoins').textContent=S.coins.length+' '+({fr:'coins',nl:'stekken',de:'Spots',en:'spots'}[(S.profile||{}).lang]||'coins');
  if(S.cur&&S.cur.track.length>1){const seg=[[]];S.cur.track.forEach(p=>{if(p[3])seg.push([]);seg[seg.length-1].push([p[0],p[1]])});L.polyline(seg.filter(s=>s.length>1),{color:'#FF6B35',weight:4,dashArray:'2 8',lineCap:'round'}).addTo(layer)}
 }
-map.on('click',e=>{if(svMode){setSV(false);(SVKEY?svOpen:svSheet)(e.latlng.lat,e.latlng.lng)}});
+map.on('click',e=>{if(putMode){setPut(false);addCoinForm(e.latlng.lat,e.latlng.lng);return}if(svMode){setSV(false);(SVKEY?svOpen:svSheet)(e.latlng.lat,e.latlng.lng)}});
 function svButtons(la,lo){la=(+la).toFixed(6);lo=(+lo).toFixed(6);if(SVKEY)return `<div class="row"><button type="button" class="primary" data-sv="${la},${lo}">${X('svOpen')}</button></div>`;return `<div class="row"><a class="primary" href="comgooglemaps://?center=${la},${lo}&zoom=18&mapmode=streetview">${X('svApp')}</a></div><div class="row"><a href="${svUrl(la,lo)}" target="_blank" rel="noopener">${X('svWeb')}</a></div><p class="muted" style="margin:4px 0">${X('svNote')}</p>`}
 let svMk=null;
 function svSheet(la,lo){if(svMk)svMk.remove();svMk=L.marker([la,lo],{icon:L.divIcon({className:'',html:'<div class="pin" style="background:#2563EB"></div>',iconSize:[26,26],iconAnchor:[13,13]})}).addTo(layer);
@@ -322,7 +345,8 @@ map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
 function open(html){sc.onchange=null;sc.innerHTML=html;sc.scrollTop=0;sheet.style.transform='';sheet.classList.add('open');scrim.style.display='block';
  const b=sc.querySelector('.row>[data-a=save],.row>[data-a=ok],.row>[data-a=end],.row>[data-a=apply],.row>[data-k=save],.row>[data-q=save]');if(b)b.parentElement.classList.add('stick')}
-function close(){const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}}
+function close(){const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}
+ if(S.profile&&!S.profile.done)setTimeout(flowMaybe,350)}
 $('shX').onclick=close;
 // glisser le panneau vers le bas pour le fermer (depuis le haut du panneau, ou quand son contenu est tout en haut)
 {let y0=null,x0=0,dy=0,drag=false;
@@ -374,7 +398,7 @@ $('bAdd').onclick=async()=>{toast(X('seek'),1500);try{const p=await getPos();map
 const cc=c=>S.catches.filter(k=>k.coinId==c.id).length;
 function listCoins(){const ref=me||map.getCenter();const la=ref.lat,lo=ref.lon??ref.lng;
  const d=c=>map.distance([la,lo],[c.lat,c.lon]);const arr=[...S.coins].sort((a,b)=>d(a)-d(b));
- open(`<h2 style="font-size:30px">${X('myC')}</h2><h3 style="font-size:20px;margin-top:4px">${X('poiT')}</h3><div class="row"><button type="button" data-poi="ramp">${X('poiRamp')}</button><button type="button" data-poi="shop">${X('poiShop')}</button></div><div class="row"><button data-a="paste">${X('paste')}</button></div>${arr.map(c=>`<button class="item" data-id="${c.id}"><span class="dot" style="background:${color(c)}"></span><span style="flex:1"><b>${esc(c.name)}</b><br><small class="muted">${(d(c)/1000).toFixed(1)} km · ${P('c',cc(c))}</small></span>›</button>`).join('')}
+ open(`<h2 style="font-size:30px">${X('myC')}</h2><h3 style="font-size:20px;margin-top:4px">${X('poiT')}</h3><div class="row"><button type="button" data-poi="ramp">${X('poiRamp')}</button><button type="button" data-poi="shop">${X('poiShop')}</button></div><div class="row"><button data-a="paste">${X('paste')}</button></div>${arr.length?'':`<p class="muted">${F('noC')}</p>`}${arr.map(c=>`<button class="item" data-id="${c.id}"><span class="dot" style="background:${color(c)}"></span><span style="flex:1"><b>${esc(c.name)}</b><br><small class="muted">${(d(c)/1000).toFixed(1)} km · ${P('c',cc(c))}</small></span>›</button>`).join('')}
  <h3 style="font-size:20px;margin-top:16px">${X('backup')}</h3><p class="muted">${X('backupS')}</p>
  <div class="row"><button data-a="exp">${X('exp')}</button><button data-a="imp">${X('imp')}</button></div><input id="impF" type="file" accept="application/json,.json" hidden>`);
  sc.onclick=async e=>{if(e.target.dataset.poi){poiList(e.target.dataset.poi);return}if(e.target.dataset.a=='paste'){let t='';try{t=await navigator.clipboard.readText()}catch(_){}if(!/coin=/.test(t))t=prompt(X('pasteP'))||'';const m=t.match(/coin=([\w-]+)/);if(!m){toast(X('noLink'));return}location.hash='coin='+m[1];return}const b=e.target.closest('[data-id]');if(b){const c=S.coins.find(x=>x.id==b.dataset.id);close();away();map.setView([c.lat,c.lon],16);setTimeout(()=>openCoin(c.id),250);return}
@@ -851,20 +875,20 @@ function gmChoose(L_,dup,out,lost){L_.sort((a,b)=>b.near-a.near||a.name.localeCo
  open(`<h2 style="font-size:26px">${L_.length?X('gmWhich'):X('gmNone')}</h2>${L_.length?`<div class="row"><button type="button" data-a="all">${X('gmAll')}</button><button type="button" data-a="none">${X('gmNo')}</button></div>`:''}
  ${part(X('gmNear'),true)}${part(X('gmOther'),false)}
  <p class="muted">${[dup?X('gmDup',dup):'',out?X('gmOut',out):'',lost.length?X('gmLost',esc(lost.slice(0,30).join(', '))+(lost.length>30?'…':'')):''].filter(Boolean).join('<br>')}</p>
- <div class="row"><button type="button" data-a="back">${X('gmBack')}</button></div>${L_.length?`<div class="row"><button type="button" class="primary" data-a="ok">${X('gmAdd',n())}</button></div>`:''}`);
+ <div class="row"><button type="button" data-a="back">${FL?'‹ '+F('back'):X('gmBack')}</button></div>${L_.length?`<div class="row"><button type="button" class="primary" data-a="ok">${X('gmAdd',n())}</button></div>`:''}`);
  const upd=()=>{const b=sc.querySelector('[data-a=ok]');b.textContent=X('gmAdd',n());b.disabled=!n()};if(L_.length)upd();
  sc.onchange=e=>{const i=e.target.dataset.i;if(i!=null){L_[i].on=e.target.checked;upd()}};
- sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a=='back')profileSheet();
+ sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;if(a=='back')profBack();
   if(a=='all'||a=='none'){L_.forEach(x=>x.on=a=='all');sc.querySelectorAll('[data-i]').forEach(x=>x.checked=a=='all');upd()}
   if(a=='ok'){const A=L_.filter(x=>x.on),t=Date.now();A.forEach((x,i)=>S.coins.push({id:'g'+t+'_'+i,name:x.name,lat:x.lat,lon:x.lon,note:x.note,checked:null,catches:[],src:'google'}));save();draw();
-   if(S.profile.done){close();away();map.fitBounds(L.latLngBounds(A.map(x=>[x.lat,x.lon])).pad(.2),{maxZoom:15})}else profileSheet();toast(P('gmDone',A.length),3000)}}}
+   if(FL)profBack();else if(S.profile.done){close();away();map.fitBounds(L.latLngBounds(A.map(x=>[x.lat,x.lon])).pad(.2),{maxZoom:15})}else profileSheet();if(!FL)toast(P('gmDone',A.length),3000)}}}
 const gmInput='<input id="gF" type="file" hidden>';
 function gmWire(){$('gF').onchange=e=>{const f=e.target.files[0];if(f)gmRead(f)}}
 function gmGuide(){const st=(n,more='')=>`<div style="display:flex;gap:12px;margin:14px 0"><span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:17px;background:var(--deep);color:#fff;font:700 18px/34px system-ui;text-align:center">${n}</span><div style="flex:1"><b style="font-size:17px">${X('gm'+n)}</b><p class="muted" style="margin:2px 0 6px">${X('gm'+n+'s')}</p>${more}</div></div>`;
  open(`<h2 style="font-size:26px">${X('gmH')}</h2>
  ${st(1,`<div class="row" style="margin:0"><a class="primary" href="${TAKEOUT}" target="_blank" rel="noopener">${X('gm1b')}</a></div>`)}${st(2)}${st(3)}${st(4)}${st(5)}${st(6,`<div class="row" style="margin:0"><button type="button" class="primary" data-a="pick">${X('gmPick')}</button></div>`)}${gmInput}
- <p class="muted">${X('gmPriv')}</p><p class="muted">${X('gmMy')}</p><div class="row"><button type="button" data-a="back">${X('gmBack')}</button></div>`);gmWire();
- sc.onclick=e=>{const a=(e.target.closest('button')||{dataset:{}}).dataset.a;if(a=='pick')$('gF').click();if(a=='back')profileSheet()}}
+ <p class="muted">${X('gmPriv')}</p><p class="muted">${X('gmMy')}</p><div class="row"><button type="button" data-a="back">${FL?'‹ '+F('back'):X('gmBack')}</button></div>`);gmWire();
+ sc.onclick=e=>{const a=(e.target.closest('button')||{dataset:{}}).dataset.a;if(a=='pick')$('gF').click();if(a=='back')profBack()}}
 
 // ===== profil, langue, thème =====
 const I18N={
@@ -889,14 +913,14 @@ en:{add:'+ Spot here',addS:'at my position',catch:'Catch',catchS:'by voice',star
  share:'Share my country and fishing style anonymously to improve the app',privacy:'This stays on your phone. It would only be sent with your consent, once the app is online.',save:'Save',account:'Account',
  accountOff:'not signed in',accountS:'Sign-in comes with the online version: your spots will then be saved across all your devices.',apple:'Continue with Apple',google:'Continue with Google',mail:'Continue with e-mail',soon:'soon',saved:'Profile saved',adjust:'Adjust your photo',adjustS:'Drag to move it, pinch or use the slider to zoom.',cancel:'Cancel',ok:'Done',permits:'My permits',permitsS:'Blue waters on the map follow your active permits. Turn one off to see what it covers.',addPermit:'+ Add a permit',permit:'Permit',on:'On',off:'Off',edit:'Edit',scan:'Scan the card',scanS:'Take a photo of your permit card: the app reads the club, number and year. Then check the fields.',org:'Organisation',assoc:'Club or card type',number:'Number',valid:'Valid for year',permitNote:'This information and the photo stay on your phone.',del:'Delete this permit',sure:'Tap again to confirm',reading:'Reading the card…',scanOk:'Card read: check the fields below.',yearMissing:'Year not read: type it',locDenied:'Allow location in Settings > Safari',locNone:'Position not found yet',delCatch:'Delete this catch',view_coins:'Spots',view_photos:'Photos',view_both:'Both',logCam:'Take a photo',logCamDone:'Catch added to the log',logSaveGal:'Save to my Photos',logSaveGalS:'Then choose « Save Image » in the menu that opens.',logTitle:'Catch log',logCatches:'catches',logDays:'trips',logBestMonth:'best month',logFromPhoto:'+ Add from a photo',logImport:'Import a file',logShowMap:'Show on map',logHideMap:'Hide from map',logStatsNote:'These are your catches, not the hours without a bite: take them as hints, not rules.',logHour:'Hour',logMonth:'Month',logSky:'Sky',logWind:'Wind',logPress:'Pressure',logTrend:'Pressure over 3 h',logMoon:'Moon',logAll:'All catches',logEmpty:'No catches yet. Add one from a photo: date, spot and weather fill in by themselves.',logTemp:'Temperature',logSpecies:'Species',logSize:'Length (cm)',logWho:'Angler',logMe:'Me',logLure:'Lure',logOnMap:'Show on map',secMe:'Me',secFish:'My fishing',secLook:'Appearance',age:'Age group',u18:'Under 18',minorNote:'Under 18, no statistics are shared, and sharing spots will need a parent\'s permission.',scanNo:'Couldn\'t read the card. Try with more light, or fill in the fields by hand.',scanErr:'Reading failed (connection?). Fill in the fields by hand.'}};
 const OPT={
- kind:{fr:['Du bord','En bateau','En float tube','En kayak'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak'],en:['From the bank','From a boat','Float tube','Kayak']},
+ kind:{fr:['Du bord','En bateau','En float tube','En kayak','En waders'],nl:['Vanaf de kant','Vanuit een boot','Met een bellyboat','Met een kajak','Wadend, in waadpak'],de:['Vom Ufer','Vom Boot','Mit Belly Boat','Mit Kajak','Watend, in Wathose'],en:['From the bank','From a boat','Float tube','Kayak','Wading']},
  tech:{fr:['Leurres','Mouche','Vif ou mort manié','Coup','Carpe','Feeder'],nl:['Kunstaas','Vliegvissen','Dood/levend aas','Witvissen','Karper','Feeder'],de:['Kunstköder','Fliegenfischen','Köderfisch','Stippen','Karpfen','Feeder'],en:['Lures','Fly','Dead or live bait','Match','Carp','Feeder']},
  species:{fr:['Brochet','Sandre','Perche','Silure','Aspe','Black-bass','Carpe','Brème','Truite'],nl:['Snoek','Snoekbaars','Baars','Meerval','Roofblei','Zwartbaars','Karper','Brasem','Forel'],de:['Hecht','Zander','Barsch','Wels','Rapfen','Schwarzbarsch','Karpfen','Brasse','Forelle'],en:['Pike','Zander','Perch','Catfish','Asp','Black bass','Carp','Bream','Trout']}};
 const COUNTRIES=[['','—'],['BE','België / Belgique'],['NL','Nederland'],['DE','Deutschland'],['FR','France'],['LU','Luxembourg'],['GB','United Kingdom'],['XX','…']];
-const REGIONS=[['','—'],['krimpenerwaard','Krimpenerwaard',51.95,4.75],['lopikerwaard','Lopikerwaard',51.99,4.88],['rotterdam','Rotterdam',51.92,4.48],['groenehart','Groene Hart',52.05,4.75],['utrecht','Utrecht',52.09,5.12],['limburg','Limburg / Maastricht',50.85,5.69],['betuwe','Betuwe / Linge',51.90,5.25]];
+const REGIONS=[['','—'],['krimpenerwaard','Krimpenerwaard',51.95,4.75],['lopikerwaard','Lopikerwaard',51.99,4.88],['rotterdam','Rotterdam',51.92,4.48],['groenehart','Groene Hart',52.05,4.75],['utrecht','Utrecht',52.09,5.12],['limburg','Limburg / Maastricht',50.85,5.69],['betuwe','Betuwe / Linge',51.90,5.25],['zeeland','Zeeland',51.50,3.85],['brabant','Noord-Brabant',51.60,5.20],['gelderland','Gelderland',52.05,5.95],['noordholland','Noord-Holland',52.55,4.85],['flevoland','Flevoland',52.50,5.55],['overijssel','Overijssel',52.45,6.40],['drenthe','Drenthe',52.87,6.60],['friesland','Friesland',53.05,5.80],['groningen','Groningen',53.22,6.70]];
 const THEMES={polder:{deep:'#0E3B43',acc:'#C2410C'},nuit:{deep:'#111827',acc:'#2563EB'},roseau:{deep:'#33461F',acc:'#5E7A2E'},brochet:{deep:'#3B3424',acc:'#B0761A'}};
 const MINEC=['#1D4ED8','#15803D','#DB2777','#7C3AED'],OTHC=['#EA580C','#DC2626','#CA8A04','#475569'];
-if(!S.permits)S.permits=[
+if(!S.permits)S.permits=S.fresh?[]:[
  {id:'p1',org:'vis',name:'AHSV GHV Groene Hart (Den Haag)',number:'',valid:'2026',active:true,photo:''},
  {id:'p2',org:'vis',name:'VBV Maas (Maastricht)',number:'',valid:'2026',active:true,photo:''},
  {id:'p3',org:'gr',name:'HSV Groot Rotterdam · Viskaart XL',number:'',valid:'2027',active:true,photo:''}];
@@ -936,6 +960,7 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
   <label>${T('waters')}</label><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><span class="muted" style="font-size:13px">${T('wMine')}</span><div class="sw" data-k="cMine">${MINEC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cMine==c?'on':''}" style="background:${c}"></button>`).join('')}</div>
   <span class="muted" style="font-size:13px">${T('wOther')}</span><div class="sw" data-k="cOther">${OTHC.map(c=>`<button type="button" data-v="${c}" aria-label="${c}" class="${p.cOther==c?'on':''}" style="background:${c}"></button>`).join('')}</div></div>`)}
  ${sec('acc',T('account'),AUTH?(AUTH.email||''):T('accountOff'),accountHtml(p)+`<label style="display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:14px;margin-top:10px"><input id="pShare" type="checkbox" ${p.share?'checked':''} style="width:24px;height:24px;flex:none">${T('share')}</label><p class="muted" style="font-size:13px">${T('privacy')}</p>`)}
+ <button type="button" data-a="again" style="width:100%;margin:14px 0 4px">${F('again')}</button>
  <div class="psave"><button class="primary" data-a="save" style="width:100%">${T('save')}</button></div>`);
  $('pPick').onclick=()=>$('pFile').click();accountWire(p);gmWire();
  // garde ce qui est déjà rempli quand on quitte l'écran sans enregistrer (langue, permis, import)
@@ -943,9 +968,7 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
  $('gF').addEventListener('change',keep);
  const ageUpd=()=>{const u=$('pAge').value=='u18';$('pAgeNote').style.display=u?'':'none';if($('pShare')){$('pShare').disabled=u;if(u)$('pShare').checked=false}};$('pAge').onchange=ageUpd;ageUpd();
  $('pAv').onclick=()=>{if(!p.photo)return $('pFile').click();const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc||p.photo};
- $('pFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
-  c.getContext('2d').drawImage(img,0,0,c.width,c.height);p.photoSrc=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);
-  const im=new Image();im.onload=()=>cropper(im,url=>{p.photo=url;$('pAv').innerHTML=`<img src="${url}" alt="">`});im.src=p.photoSrc};img.src=URL.createObjectURL(f);e.target.value=''};
+ $('pFile').onchange=e=>{const f=e.target.files[0];if(f)photoPick(f,p,()=>{$('pAv').innerHTML=`<img src="${p.photo}" alt="">`});e.target.value=''};
  sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='aEye'){const i=$('aPw'),show=i.type=='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.setAttribute('aria-label',show?X('pwHide'):X('pwShow'));b.style.color=show?'var(--acc)':'var(--ink)';return}if(b.dataset.ac){accountAct(b,p);return}const box=b.parentElement.dataset.k;
   if(b.dataset.gm){if(b.dataset.gm=='file')$('gF').click();else{keep();gmGuide()}return}
   if(b.dataset.pa){keep();const q=S.permits.find(x=>x.id==b.dataset.id);
@@ -955,8 +978,13 @@ function profileSheet(){const p=S.profile;const ini=(p.name||'?').trim().slice(0
   if(box=='theme'){p.theme=b.dataset.v;applyProfile();box_on(b);return}
   if(box=='cMine'||box=='cOther'){p[box]=b.dataset.v;applyProfile();draw();box_on(b);return}
   if(box&&OPT[box]){const v=+b.dataset.v,a=p[box];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.classList.toggle('on');b.setAttribute('aria-pressed',i<0);return}
+  if(b.dataset.a=='again'){keep();close();flowOpen(true);return}
   if(b.dataset.a=='save'){p.name=$('pName').value.trim();p.bio=$('pBio').value;p.region=$('pReg').value;p.country=$('pCty').value;p.age=$('pAge').value;p.share=!!($('pShare')&&$('pShare').checked)&&p.age!='u18';if(AUTH&&p.name&&p.age!='u18')api('PATCH','profiles?id=eq.'+AUTH.uid,{name:p.name.slice(0,60)},'return=minimal').catch(()=>{});const first=!p.done;p.done=true;save();applyProfile();close();toast(T('saved'));
    if(first&&!me&&p.region){const r=REGIONS.find(x=>x[0]==p.region);if(r)map.setView([r[2],r[3]],12)}}}}
+// photo choisie : réduite, puis recadrée
+function photoPick(f,p,done){const img=new Image();img.onload=()=>{const k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(img.src);
+ const im=new Image();im.onload=()=>cropper(im,url=>{p.photoSrc=src;p.photo=url;done()});im.src=src};img.src=URL.createObjectURL(f)}
 // recadrage de la photo : glisser pour déplacer, pincer ou curseur pour zoomer
 function cropper(img,done){const D=280,ov=document.createElement('div');
  ov.style.cssText='position:fixed;inset:0;z-index:2000;background:#071C20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;touch-action:none';
@@ -1025,19 +1053,120 @@ function permitSheet(q){const isNew=!q;q=q||{id:'p'+Date.now(),org:'vis',name:''
    $('scanS').textContent=(got.number||got.name)?T('scanOk'):T('scanNo')}catch(_){$('scanS').textContent=T('scanErr')}};
  sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.parentElement.dataset.k=='org'){q.org=b.dataset.v;box_on(b);return}
-  const a=b.dataset.q;if(a=='back'){profileSheet();return}
-  if(a=='del'){if(b.dataset.sure){S.permits=S.permits.filter(x=>x.id!==q.id);save();applyProfile();draw();profileSheet()}else{b.dataset.sure=1;b.textContent=T('sure')}return}
+  const a=b.dataset.q;if(a=='back'){profBack();return}
+  if(a=='del'){if(b.dataset.sure){S.permits=S.permits.filter(x=>x.id!==q.id);save();applyProfile();draw();profBack()}else{b.dataset.sure=1;b.textContent=T('sure')}return}
   if(a=='save'){if(!/^20\d\d$/.test($('qYear').value.trim())){$('qYear').style.outline='3px solid #DC2626';$('qYear').focus();return}
    q.name=$('qName').value.trim()||(q.org=='gr'?'HSV Groot Rotterdam':'VISpas');q.number=$('qNum').value.trim();q.valid=$('qYear').value.trim();
    if(isNew){const key=x=>(x.name.toLowerCase().match(/maas|groene hart|groot rotterdam|[a-z]{5,}/)||[''])[0];
-    const twin=S.permits.find(x=>x.org==q.org&&key(x)&&key(x)==key(q));
-    if(twin){Object.assign(twin,{name:q.name,number:q.number,valid:q.valid,photo:q.photo||twin.photo,active:true})}else S.permits.push(q)}save();applyProfile();draw();profileSheet()}}}
+    const twin=S.permits.find(x=>x.org==q.org&&(x.quick||key(x)&&key(x)==key(q)));
+    if(twin){delete twin.quick;Object.assign(twin,{name:q.name,number:q.number,valid:q.valid,photo:q.photo||twin.photo,active:true})}else S.permits.push(q)}else delete q.quick;save();applyProfile();draw();profBack()}}}
+// ===== bienvenue : création du profil, un écran à la fois =====
+const FT={
+fr:{hi1:'Tes coins. Tes prises.',hi2:'Les eaux où tu peux pêcher.',hiS:'Réglons l\'app à ta façon. Deux minutes, et tout reste modifiable dans ton profil.',go:'C\'est parti',skipAll:'Passer l\'introduction',next:'Continuer',skip:'Passer',back:'Retour',quit:'Fermer',step:'Étape {0}',
+ langH:'Quelle langue parles-tu ?',meH:'Comment t\'appelles-tu ?',meS:'Ce nom s\'affiche dans l\'app et sur les coins que tu partages.',u18q:'J\'ai moins de 18 ans',chg:'Changer de photo',
+ fishH:'Comment pêches-tu ?',fishS:'Choisis tout ce qui te correspond.',spH:'Quels poissons cherches-tu ?',plH:'Où pêches-tu le plus ?',plS:'La carte s\'ouvrira sur cette région si l\'app n\'a pas ta position.',
+ pmH:'Quels permis as-tu ?',pmS:'Tes permis colorent la carte :',pmY:'tu peux pêcher',pmN:'autre organisation',pmAdd:'J\'ai ce permis',pmScan:'Scanner ou ajouter une carte',pmCov:'Pour l\'instant, les eaux colorées couvrent la Krimpenerwaard et la Lopikerwaard. En cas de doute, vérifie sur VISplanner.',
+ geoH:'Voir où tu es sur la carte',geoS:'Avec ta position, l\'app peut :',geo1:'te montrer sur la carte',geo2:'enregistrer un coin là où tu te trouves',geo3:'mesurer ta marche pendant une session',geoP:'StekMap te suit seulement quand l\'app est ouverte. Ton téléphone va te demander ton accord.',geoB:'Autoriser ma position',geoW:'Recherche de ta position…',geoOk:'Position activée',geoNo:'Position refusée. Tu peux continuer sans, et l\'autoriser plus tard dans les réglages de ton téléphone.',
+ gmH:'Tu as déjà des coins dans Google Maps ?',gmS:'Tu peux les reprendre dans StekMap. Google prépare d\'abord un fichier, ce qui peut prendre un moment. Tu peux aussi le faire plus tard, depuis ton profil.',gmN:'Tu as {0} coins dans StekMap.',gmN1:'Tu as 1 coin dans StekMap.',
+ lkH:'Choisis ton style',lkT:'Couleurs de l\'app',done:'Terminer',
+ endH:'C\'est prêt, {0} !',endH0:'C\'est prêt !',endS:'Il te reste à poser ton premier coin.',endS2:'Tes coins t\'attendent sur la carte.',put:'Poser mon premier coin',map:'Voir la carte',putHint:'Zoome, puis touche l\'endroit de ton coin. Touche ici pour annuler.',again:'Revoir les écrans de bienvenue',noC:'Pas encore de coin. Touche « + Coin ici », ou garde le doigt appuyé sur la carte.'},
+nl:{hi1:'Jouw stekken. Jouw vangsten.',hi2:'Het water waar je mag vissen.',hiS:'We stellen de app in zoals jij vist. Twee minuten, en alles blijft aan te passen in je profiel.',go:'Aan de slag',skipAll:'Introductie overslaan',next:'Verder',skip:'Overslaan',back:'Terug',quit:'Sluiten',step:'Stap {0}',
+ langH:'Welke taal spreek je?',meH:'Hoe heet je?',meS:'Deze naam zie je in de app en bij de stekken die je deelt.',u18q:'Ik ben jonger dan 18',chg:'Andere foto',
+ fishH:'Hoe vis je?',fishS:'Kies alles wat bij je past.',spH:'Op welke vissen vis je?',plH:'Waar vis je het meest?',plS:'De kaart opent op deze regio als de app je positie niet heeft.',
+ pmH:'Welke vergunningen heb je?',pmS:'Je vergunningen kleuren de kaart:',pmY:'hier mag je vissen',pmN:'andere organisatie',pmAdd:'Deze heb ik',pmScan:'Pas scannen of toevoegen',pmCov:'Het gekleurde water dekt nu de Krimpenerwaard en de Lopikerwaard. Twijfel je? Kijk op VISplanner.',
+ geoH:'Zie waar je bent op de kaart',geoS:'Met je positie kan de app:',geo1:'laten zien waar je bent',geo2:'een stek opslaan op de plek waar je staat',geo3:'meten hoeveel je loopt tijdens een sessie',geoP:'StekMap volgt je alleen als de app open is. Je telefoon vraagt zo om toestemming.',geoB:'Mijn positie toestaan',geoW:'Je positie wordt gezocht…',geoOk:'Positie staat aan',geoNo:'Positie geweigerd. Je kunt zonder verder, en het later toestaan in de instellingen van je telefoon.',
+ gmH:'Heb je al stekken in Google Maps?',gmS:'Je kunt ze overnemen in StekMap. Google maakt eerst een bestand klaar, dat kan even duren. Later kan ook, vanuit je profiel.',gmN:'Je hebt {0} stekken in StekMap.',gmN1:'Je hebt 1 stek in StekMap.',
+ lkH:'Kies je stijl',lkT:'Kleuren van de app',done:'Klaar',
+ endH:'Je bent klaar, {0}!',endH0:'Je bent klaar!',endS:'Nu nog je eerste stek op de kaart zetten.',endS2:'Je stekken staan klaar op de kaart.',put:'Mijn eerste stek plaatsen',map:'Naar de kaart',putHint:'Zoom in en tik op de plek van je stek. Tik hier om te annuleren.',again:'Welkomstschermen opnieuw bekijken',noC:'Nog geen stekken. Tik op « + Stek hier », of houd je vinger op de kaart.'},
+de:{hi1:'Deine Spots. Deine Fänge.',hi2:'Die Gewässer, an denen du angeln darfst.',hiS:'Wir richten die App so ein, wie du angelst. Zwei Minuten, und alles bleibt in deinem Profil änderbar.',go:'Los geht\'s',skipAll:'Einführung überspringen',next:'Weiter',skip:'Überspringen',back:'Zurück',quit:'Schließen',step:'Schritt {0}',
+ langH:'Welche Sprache sprichst du?',meH:'Wie heißt du?',meS:'Dieser Name erscheint in der App und bei den Spots, die du teilst.',u18q:'Ich bin unter 18',chg:'Foto ändern',
+ fishH:'Wie angelst du?',fishS:'Wähle alles aus, was zu dir passt.',spH:'Welche Fische suchst du?',plH:'Wo angelst du am meisten?',plS:'Die Karte öffnet sich in dieser Region, wenn die App deinen Standort nicht hat.',
+ pmH:'Welche Erlaubnisse hast du?',pmS:'Deine Erlaubnisse färben die Karte:',pmY:'hier darfst du angeln',pmN:'andere Organisation',pmAdd:'Die habe ich',pmScan:'Karte scannen oder hinzufügen',pmCov:'Die farbigen Gewässer umfassen zurzeit Krimpenerwaard und Lopikerwaard. Im Zweifel sieh im VISplanner nach.',
+ geoH:'Sieh auf der Karte, wo du bist',geoS:'Mit deinem Standort kann die App:',geo1:'dich auf der Karte zeigen',geo2:'einen Spot dort speichern, wo du stehst',geo3:'messen, wie weit du bei einer Session gehst',geoP:'StekMap folgt dir nur, wenn die App offen ist. Dein Handy fragt dich gleich um Erlaubnis.',geoB:'Standort erlauben',geoW:'Dein Standort wird gesucht…',geoOk:'Standort ist aktiv',geoNo:'Standort abgelehnt. Du kannst ohne ihn weitermachen und ihn später in den Einstellungen deines Handys erlauben.',
+ gmH:'Hast du schon Spots in Google Maps?',gmS:'Du kannst sie in StekMap übernehmen. Google bereitet zuerst eine Datei vor, das kann etwas dauern. Das geht auch später in deinem Profil.',gmN:'Du hast {0} Spots in StekMap.',gmN1:'Du hast 1 Spot in StekMap.',
+ lkH:'Wähle deinen Stil',lkT:'Farben der App',done:'Fertig',
+ endH:'Alles bereit, {0}!',endH0:'Alles bereit!',endS:'Jetzt fehlt nur noch dein erster Spot.',endS2:'Deine Spots warten auf der Karte.',put:'Meinen ersten Spot setzen',map:'Zur Karte',putHint:'Zoome heran und tippe auf die Stelle deines Spots. Zum Abbrechen hier tippen.',again:'Willkommensbildschirme erneut ansehen',noC:'Noch keine Spots. Tippe auf « + Spot hier » oder halte den Finger auf der Karte.'},
+en:{hi1:'Your spots. Your catches.',hi2:'The waters you can fish.',hiS:'Let\'s set the app up for the way you fish. Two minutes, and you can change it all later in your profile.',go:'Let\'s go',skipAll:'Skip the introduction',next:'Continue',skip:'Skip',back:'Back',quit:'Close',step:'Step {0}',
+ langH:'Which language do you speak?',meH:'What\'s your name?',meS:'This name shows in the app and on the spots you share.',u18q:'I\'m under 18',chg:'Change photo',
+ fishH:'How do you fish?',fishS:'Pick everything that fits you.',spH:'Which fish are you after?',plH:'Where do you fish most?',plS:'The map opens on this region when the app doesn\'t have your position.',
+ pmH:'Which permits do you have?',pmS:'Your permits colour the map:',pmY:'you can fish here',pmN:'other organisation',pmAdd:'I have this one',pmScan:'Scan or add a card',pmCov:'For now, the coloured waters cover the Krimpenerwaard and Lopikerwaard. If in doubt, check VISplanner.',
+ geoH:'See where you are on the map',geoS:'With your position, the app can:',geo1:'show you on the map',geo2:'save a spot right where you stand',geo3:'measure how far you walk during a session',geoP:'StekMap only follows you while the app is open. Your phone will ask for your permission.',geoB:'Allow my position',geoW:'Finding your position…',geoOk:'Position is on',geoNo:'Position refused. You can carry on without it and allow it later in your phone\'s settings.',
+ gmH:'Already have spots in Google Maps?',gmS:'You can bring them into StekMap. Google prepares a file first, which can take a while. You can also do it later from your profile.',gmN:'You have {0} spots in StekMap.',gmN1:'You have 1 spot in StekMap.',
+ lkH:'Choose your style',lkT:'App colours',done:'Finish',
+ endH:'You\'re all set, {0}!',endH0:'You\'re all set!',endS:'All that\'s left is your first spot.',endS2:'Your spots are waiting on the map.',put:'Add my first spot',map:'Go to the map',putHint:'Zoom in, then tap where your spot is. Tap here to cancel.',again:'See the welcome screens again',noC:'No spots yet. Tap "+ Spot here", or press and hold on the map.'}};
+const F=(k,v)=>(FT[S.profile.lang]||FT.fr)[k].replace('{0}',()=>v);
+const FSTEPS=['hi','lang','me','fish','species','place','perm','geo','spots','look','end'];
+let FL=null; // écran affiché : {i, again (revu depuis le profil), geo (état de la position)}
+// retour d'un panneau (permis, import) : vers l'écran de bienvenue s'il est ouvert, sinon vers le profil
+function profBack(){if(FL){close();flowDraw()}else profileSheet()}
+const FBG=['map','top','side','bar','legend','sessionBadge'];
+function flowOpen(again){if(FL)return;FL={i:again?0:Math.max(0,FSTEPS.indexOf(S.flow)),again:!!again};document.body.classList.add('fl');$('flow').hidden=false;FBG.forEach(i=>$(i).inert=true);flowDraw(true)}
+// première visite : l'accueil attend que le panneau d'un coin partagé soit fermé
+function flowMaybe(){if(!S.profile.done&&!FL&&!putMode&&!sheet.classList.contains('open'))flowOpen()}
+function flowGo(d){FL.i=Math.max(0,Math.min(FSTEPS.length-1,FL.i+d));if(!FL.again){S.flow=FSTEPS[FL.i];save()}flowDraw(true)}
+function flowEnd(put){const p=S.profile,first=!p.done;p.name=p.name.trim();p.done=true;if(S.fresh&&!watching)S.noGeo=true;delete S.fresh;delete S.flow;save();
+ if(AUTH&&p.name&&!isMinor())api('PATCH','profiles?id=eq.'+AUTH.uid,{name:p.name.slice(0,60)},'return=minimal').catch(()=>{});
+ FL=null;document.body.classList.remove('fl');$('flow').hidden=true;$('flow').innerHTML='';FBG.forEach(i=>$(i).inert=false);applyProfile();draw();
+ if(first&&!me){setFollow(false);const r=REGIONS.find(x=>x[0]==p.region);if(r&&r[2]&&!S.coins.length)map.setView([r[2],r[3]],12)}
+ if(put)setPut(true)}
+function flowPerms(p){const on=o=>S.permits.filter(q=>q.org==o);
+ return [['vis','VISpas','Sportvisunie'],['gr','Viskaart','HSV Groot Rotterdam']].map(([o,t,s])=>{const Q=on(o);
+  return Q.length?Q.map(q=>`<button type="button" class="fCard${q.active?' on':''}" data-f="ptog" data-id="${esc(q.id)}" aria-pressed="${!!q.active}"><i class="fTick" aria-hidden="true"></i><span><b>${esc(q.name)}</b><small>${esc([o=='gr'?'HSV Groot Rotterdam':q.name=='VISpas'?'Sportvisunie':'VISpas',q.valid].filter(Boolean).join(' · '))}</small></span></button>`).join('')
+   :`<button type="button" class="fCard" data-f="pnew" data-id="${o}" aria-pressed="false"><i class="fTick" aria-hidden="true"></i><span><b>${t}</b><small>${s} · ${F('pmAdd')}</small></span></button>`}).join('')}
+function flowBody(s,p){const h=(a,b)=>`<h1 tabindex="-1">${a}</h1>${b?`<p class="fSub">${b}</p>`:''}`;
+ if(s=='hi')return `<h1 tabindex="-1">StekMap</h1><p class="fLead">${F('hi1')}<br>${F('hi2')}</p><p class="fSub">${F('hiS')}</p>`;
+ if(s=='lang')return h(F('langH'))+[['nl','Nederlands'],['fr','Français'],['de','Deutsch'],['en','English']].map(([c,n])=>`<button type="button" lang="${c}" class="fCard${p.lang==c?' on':''}" data-f="lang" data-id="${c}" aria-pressed="${p.lang==c}"><i class="fTick" aria-hidden="true"></i><span><b>${n}</b></span></button>`).join('');
+ if(s=='me')return h(F('meH'),F('meS'))+`<div class="fMe"><button type="button" class="av" id="fAv" data-f="photo" aria-label="${T('photo')}">${flowAv(p)}</button><button type="button" data-f="photo">${p.photo?F('chg'):T('chPhoto')}</button><input id="fFile" type="file" accept="image/*" hidden></div>
+  <label for="fName">${T('name')}</label><input id="fName" type="text" maxlength="60" value="${esc(p.name)}" autocomplete="nickname" enterkeyhint="next">
+  <label class="fChk"><input id="fU18" type="checkbox" ${p.age=='u18'?'checked':''}>${F('u18q')}</label><p class="muted" id="fMin" ${p.age=='u18'?'':'hidden'}>${T('minorNote')}</p>`;
+ if(s=='fish')return h(F('fishH'),F('fishS'))+`<h2>${T('kind')}</h2>${chips('kind',p.kind)}<h2>${T('tech')}</h2>${chips('tech',p.tech)}`;
+ if(s=='species')return h(F('spH'),F('fishS'))+chips('species',p.species);
+ if(s=='place')return h(F('plH'),F('plS'))+`<div class="chips" data-k="region">${REGIONS.slice(1).map(r=>`<button type="button" data-v="${r[0]}" class="${p.region==r[0]?'on':''}" aria-pressed="${p.region==r[0]}">${esc(r[1])}</button>`).join('')}</div>`;
+ if(s=='perm')return h(F('pmH'))+`<p class="fKey">${F('pmS')}<span><i style="background:${p.cMine}"></i>${F('pmY')}</span><span><i style="background:${p.cOther}"></i>${F('pmN')}</span></p>${flowPerms(p)}<button type="button" class="fWide" data-f="scan">${F('pmScan')}</button><p class="muted">${F('pmCov')}</p>`;
+ if(s=='geo')return h(F('geoH'),F('geoS'))+`<ul class="fList"><li>${F('geo1')}</li><li>${F('geo2')}</li><li>${F('geo3')}</li></ul><p class="muted">${me?'':F('geoP')}</p><p class="fState" role="status">${me?'✓ '+F('geoOk'):FL.geo?F(FL.geo):''}</p>`;
+ if(s=='spots'){const n=S.coins.length;return h(F('gmH'),F('gmS'))+`${n?`<p class="fState">✓ ${n==1?F('gmN1'):F('gmN',n)}</p>`:''}<button type="button" class="fWide" data-f="gm">${X('gmGo')}</button><button type="button" class="fWide" data-f="gmf">${X('gmHave')}</button>${gmInput.replace('gF','fGm')}`}
+ if(s=='look')return h(F('lkH'))+`<h2>${F('lkT')}</h2><div class="fThemes">${Object.entries(THEMES).map(([k,t])=>`<button type="button" class="fCard${p.theme==k?' on':''}" data-f="theme" data-id="${k}" aria-pressed="${p.theme==k}"><i class="fPrev" style="background:${t.deep}" aria-hidden="true"><i style="background:${t.acc}"></i></i><span><b>${X('th_'+k)}</b></span></button>`).join('')}</div>
+  <h2>${T('waters')}</h2>${[['cMine',MINEC,'wMine'],['cOther',OTHC,'wOther']].map(([k,A,t])=>`<p class="fSwL">${T(t)}</p><div class="sw" data-k="${k}">${A.map((c,i)=>`<button type="button" data-v="${c}" aria-label="${T(t)} ${i+1}" aria-pressed="${p[k]==c}" class="${p[k]==c?'on':''}" style="background:${c}"></button>`).join('')}</div>`).join('')}`;
+ return `<div class="av fBig">${flowAv(p)}</div><h1 tabindex="-1">${p.name.trim()?F('endH',esc(p.name.trim())):F('endH0')}</h1><p class="fLead">${S.coins.length?F('endS2'):F('endS')}</p>`}
+const flowAv=p=>p.photo?`<img src="${p.photo}" alt="">`:p.name.trim()?esc(p.name.trim().slice(0,2).toUpperCase()):`<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>`;
+// polder vu d'en haut : les fossés où l'on peut pêcher, les autres, et un coin
+const FART=()=>`<svg class="fArt" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-opacity=".13" stroke-width="3">${Array.from({length:12},(_,i)=>`<path d="M${-60+i*42} 310L${20+i*42} 128"/>`).join('')}</g><path d="M-20 118C70 92 130 150 214 122S330 78 420 104" stroke="${S.profile.cMine}" stroke-width="22"/><path d="M108 310L188 128" stroke="${S.profile.cMine}" stroke-width="9"/><path d="M276 310L356 98" stroke="${S.profile.cOther}" stroke-width="9"/><path d="M-20 232L420 206" stroke="${S.profile.cMine}" stroke-width="7"/></g><circle cx="142" cy="222" r="17" fill="#fff"/><circle cx="142" cy="222" r="11" fill="var(--acc)"/></svg>`;
+function flowDraw(moved){const p=S.profile,s=FSTEPS[FL.i],n=FSTEPS.length-2,dark=s=='hi'||s=='end',el=$('flow'),y=moved?0:(el.querySelector('.fMain')||{}).scrollTop||0;
+ const pr=(f,t)=>`<button type="button" class="primary" data-f="${f}">${t}</button>`,se=(f,t)=>`<button type="button" class="fGhost" data-f="${f}">${t}</button>`;
+ const foot=s=='hi'?pr('next',F('go'))+(FL.again?'':se('skipAll',F('skipAll'))):s=='geo'&&!me&&!FL.geo?pr('geo',F('geoB')):s=='end'?(S.coins.length?pr('end',F('map')):pr('put',F('put'))+se('end',F('map'))):pr('next',s=='look'?F('done'):F('next'));
+ el.className=dark?'fDark':'';el.setAttribute('aria-label',T('welcome'));
+ el.innerHTML=`<div class="fTop">${FL.i?`<button type="button" class="fIc" data-f="prev" aria-label="${F('back')}">‹</button>`:'<span class="fIc"></span>'}
+  <div class="fBar" ${dark?'style="visibility:hidden"':`role="img" aria-label="${F('step',FL.i+' / '+n)}"`}>${Array.from({length:n},(_,i)=>`<i class="${i<FL.i?'on':''}"></i>`).join('')}</div>
+  ${FL.again?`<button type="button" class="fSkip" data-f="end">${F('quit')}</button>`:dark||s=='lang'||s=='look'?'<span class="fSkip"></span>':`<button type="button" class="fSkip" data-f="next">${F('skip')}</button>`}</div>
+  <div class="fMain"><div class="fIn">${flowBody(s,p)}</div></div>${s=='hi'?FART():''}<div class="fFoot"><div class="fIn">${foot}</div></div>`;
+ el.querySelector('.fMain').scrollTop=y;if(moved)el.querySelector('h1').focus({preventScroll:true});
+ if(s=='me'){$('fName').oninput=e=>{p.name=e.target.value;save();if(!p.photo)$('fAv').innerHTML=flowAv(p)};$('fName').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();flowGo(1)}};
+  $('fU18').onchange=e=>{p.age=e.target.checked?'u18':'';if(p.age)p.share=false;$('fMin').hidden=!p.age;save()};
+  $('fFile').onchange=e=>{const f=e.target.files[0];if(f)photoPick(f,p,()=>{save();applyProfile();if(FL)flowDraw()});e.target.value=''}}
+ if(s=='spots')$('fGm').onchange=e=>{const f=e.target.files[0];if(f)gmRead(f);e.target.value=''}}
+$('flow').onclick=e=>{const b=e.target.closest('button');if(!b||!FL)return;const p=S.profile,f=b.dataset.f,id=b.dataset.id,k=b.parentElement.dataset.k;
+ if(f=='next')flowGo(1);else if(f=='prev')flowGo(-1);else if(f=='skipAll'||f=='end')flowEnd();else if(f=='put')flowEnd(true);
+ else if(f=='lang'){p.lang=id;save();applyProfile();draw();flowDraw()}
+ else if(f=='photo')$('fFile').click();
+ else if(f=='ptog'){const q=S.permits.find(x=>x.id==id);q.active=!q.active;save();applyProfile();draw();flowDraw()}
+ else if(f=='pnew'){S.permits.push({id:'p'+Date.now(),org:id,name:id=='gr'?'HSV Groot Rotterdam · Viskaart':'VISpas',number:'',valid:'',active:true,photo:'',quick:true});save();applyProfile();draw();flowDraw()}
+ else if(f=='scan')permitSheet(null);
+ else if(f=='geo'){const F0=FL;FL.geo='geoW';flowDraw();getPos().then(()=>'geoOk',e=>e&&e.code==1?'geoNo':'').then(r=>{
+   if(r!='geoNo'){delete S.noGeo;startWatch()}else S.noGeo=true;save();if(FL!=F0)return;FL.geo=r=='geoNo'?r:'geoOk';if(FSTEPS[FL.i]=='geo')flowDraw()})}
+ else if(f=='gm')gmGuide();else if(f=='gmf')$('fGm').click();
+ else if(f=='theme'){p.theme=id;save();applyProfile();flowDraw()}
+ else if(k=='cMine'||k=='cOther'){p[k]=b.dataset.v;save();applyProfile();draw();flowDraw()}
+ else if(k=='region'){p.region=p.region==b.dataset.v?'':b.dataset.v;save();flowDraw()}
+ else if(OPT[k]){const v=+b.dataset.v,a=p[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);save();flowDraw()}};
+// poser un coin en touchant la carte
+function setPut(on){putMode=on;if(on)svMode=false;const h=$('hint');h.style.display=on?'block':'none';h.textContent=on?F('putHint'):''}
+$('hint').onclick=()=>{if(putMode)setPut(false);else if(svMode)setSV(false)};
 function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 $('bProf').onclick=()=>{menu(false);profileSheet()};
 applyProfile();
 
 draw();badge();setFollow(true);setView(S.view||'coins');receiveCoin();cloudStart();
-if(!S.profile.done)setTimeout(profileSheet,600);
+flowMaybe();
 if(follow&&S.coins.length)map.fitBounds(S.coins.map(c=>[c.lat,c.lon]),{padding:[60,60]});
 }
 </script>
