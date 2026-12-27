@@ -149,6 +149,24 @@ select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12p
 #toast{top:calc(var(--st) + 190px)}
 body.fl #undo{z-index:1400}body.fl #scrim{z-index:1250}body.fl #sheet{z-index:1300}body.fl #toast{z-index:1400}
 body.fl #sheet:not(.open){box-shadow:none}
+#day{position:fixed;inset:0;z-index:1200;background:#fff;display:flex;flex-direction:column}#day[hidden]{display:none}#day .fIn{width:100%;max-width:520px;margin:0 auto}
+#day h1{font:700 36px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 10px;outline:none;text-wrap:balance}#day h2{font-size:22px;margin:24px 0 6px}#day label{font-size:15px}
+input[type=time]{width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:8px 12px;-webkit-appearance:none;appearance:none}
+.jDays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.jDays .fCard{margin:0;min-height:62px;padding:8px 14px}
+.jPl{display:flex;gap:8px;align-items:center}.jPl .fCard{flex:1;min-width:0}.jPl .fCard>span{min-width:0;overflow-wrap:anywhere}.jPl .jX{flex:none;width:48px;padding:0;font:700 22px system-ui;background:none;color:var(--mute)}
+#jRes button{display:block;width:100%;text-align:left;border-radius:0;background:none;border-bottom:1px solid var(--line);font-weight:500;min-height:52px;padding:8px 4px}
+.jForm{background:var(--soft);border-radius:18px;padding:14px;margin:12px 0}.jForm input{background:#fff}.jForm .primary{width:100%;margin-top:12px;min-height:52px}
+.jCo{align-items:flex-start}.jCo .fTick{border-radius:8px;margin-top:2px}.jCo .dot{margin-top:7px}.jCo>span:last-child{flex:1;min-width:0}.jCo b{overflow-wrap:anywhere}.jGd{display:inline-block;background:#DCFCE7;color:#14532D;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin-top:6px}
+.jW{background:var(--soft);border-radius:18px;padding:14px;margin:6px 0 16px}.jW h2{margin:0!important}.jW p{margin:6px 0 0;font-size:15px}.jW table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px;text-align:center;table-layout:fixed}.jW th{font:700 18px "Barlow Condensed",Barlow,sans-serif}.jW td{padding:2px 0}.jW tr.b td{font-weight:700;font-size:18px}
+.jWf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;color:var(--mute);font-size:14px}.jWf button{background:none;padding:0 4px;min-height:44px;color:var(--ink);text-decoration:underline;font-size:15px}
+#jMap{height:220px;border-radius:18px;overflow:hidden;background:#DDE5DC;margin:4px 0 8px;isolation:isolate}
+.jN{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;border:2px solid #fff;box-shadow:0 2px 6px #0006;font:700 14px/24px Barlow,system-ui,sans-serif;text-align:center}.jN.h{background:var(--deep);border-radius:8px}.jN.d{background:#64748B}
+.jLeg{margin:0;padding:6px 0 6px 13px;color:var(--mute);font-size:14px}.jLeg span{display:block;border-left:3px dotted #A3AEA7;padding:3px 0 3px 25px}
+.jEn{display:flex;align-items:center;gap:12px;font-size:17px}.jEn .jN,.jS .jN{flex:none;box-shadow:none}.jEn span{flex:1;min-width:0;overflow-wrap:anywhere}.jEn b{white-space:nowrap}
+.jS{border:2px solid var(--line);border-radius:18px;margin-left:-8px;margin-right:-8px}.jS.op{border-color:var(--ink)}.jS.late{border-color:#B91C1C}.jSh{display:flex;align-items:flex-start;gap:12px;width:100%;background:none;text-align:left;font-weight:500;padding:10px 12px 10px 6px;min-height:60px}.jSh>span{flex:1;min-width:0;overflow-wrap:anywhere}.jSh b{font-size:18px;line-height:1.2}.jSh small{display:block;font-size:14px;color:var(--mute);margin-top:2px}.jSh small.r{color:#B91C1C;font-weight:700}.jSh>b{white-space:nowrap}
+.jSb{padding:0 12px 12px}.jDu{display:flex;align-items:center;gap:10px}.jDu span{flex:1}.jDu b{min-width:74px;text-align:center}.jDu button{width:52px;padding:0;font-size:24px}
+.jWarn{background:#FEE2E2;color:#7F1D1D;border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:600}
+.jTot{font-size:17px;margin:0 0 12px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,6 +192,7 @@ body.fl #sheet:not(.open){box-shadow:none}
 <div id="mScrim"></div>
 <nav id="menu" data-ia="a_menu" aria-label="Menu" inert>
  <button id="bProf" class="mProf"><span id="mAv"></span><span><b id="mName"></b><small data-i="prof">Mon profil</small></span></button>
+ <button id="bDay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5v-12A1.5 1.5 0 0 1 5 5zM8 3v4M16 3v4M3.5 10h17M8.5 15l2.5 2.5 4.5-4.5"/></svg><span><span data-x="jT"></span><small id="mDayS"></small></span></button>
  <button id="bLog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg><span data-x="mLog"></span></button>
  <button id="bStat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-x="mStat"></span></button>
  <button id="bPro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1.1M12 14v.01"/></svg><span data-x="pAdd"></span></button>
@@ -187,6 +206,7 @@ body.fl #sheet:not(.open){box-shadow:none}
 <div id="toast"></div>
 <div id="undo" role="status"><span></span><button type="button"></button></div>
 <div id="flow" role="dialog" aria-modal="true" hidden></div>
+<div id="day" role="dialog" aria-modal="true" hidden></div>
 <div id="sv" role="dialog" aria-modal="true" hidden><div id="svTop"><button type="button" class="primary" id="svX"></button><button type="button" id="svAdd"></button></div><div id="svF"></div><p id="svG"></p></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -205,6 +225,41 @@ fr:{sLive:'Session en cours',sPz:'Session en pause',bLive:'en cours',bPz:'en pau
 nl:{sLive:'Sessie bezig',sPz:'Sessie gepauzeerd',bLive:'bezig',bPz:'pauze',time:'Vistijd',pause:'Pauze',resume:'Hervatten',pzOn:'Sessie gepauzeerd. Tijd en kilometers tellen niet meer mee.',pzOff:'Sessie hervat',pzFor:'Pauze',sEndH:'Mooie sessie, {0}!',sEndH0:'Mooie sessie!',sEndN:'Sessie afgelopen',sSp:'Je vangsten',sAll:'Alle details',sNo:'Deze keer niets gevangen.',sMax:'grootste: {0} cm',sPause:'Pauze: {0}, niet meegeteld in de vistijd.',sCar:'Ritten met de auto of fiets: ongeveer {0} km, niet meegeteld bij het lopen.',sOk:'Klaar',sTop:'Je grootste vangst',sTopAdd:'Foto toevoegen: {0}',sBack:'Sessie hervatten',sDel:'Deze sessie verwijderen',sDelS:'Sessie verwijderd, je vangsten blijven in het logboek',sList:'Mijn sessies'},
 de:{sLive:'Session läuft',sPz:'Session pausiert',bLive:'läuft',bPz:'Pause',time:'Angelzeit',pause:'Pause',resume:'Fortsetzen',pzOn:'Session pausiert. Zeit und Kilometer zählen nicht weiter.',pzOff:'Session läuft weiter',pzFor:'Pause',sEndH:'Schöne Session, {0}!',sEndH0:'Schöne Session!',sEndN:'Session beendet',sSp:'Deine Fänge',sAll:'Im Detail',sNo:'Diesmal kein Fang.',sMax:'größter: {0} cm',sPause:'Pause: {0}, nicht in der Angelzeit enthalten.',sCar:'Fahrten mit Auto oder Rad: etwa {0} km, nicht als Fußweg gezählt.',sOk:'Fertig',sTop:'Dein größter Fang',sTopAdd:'Foto hinzufügen: {0}',sBack:'Session fortsetzen',sDel:'Diese Session löschen',sDelS:'Session gelöscht, deine Fänge bleiben im Fangbuch',sList:'Meine Sessions'},
 en:{sLive:'Session in progress',sPz:'Session paused',bLive:'in progress',bPz:'paused',time:'Fishing time',pause:'Pause',resume:'Resume',pzOn:'Session paused. Time and distance have stopped counting.',pzOff:'Session resumed',pzFor:'Paused',sEndH:'Nice session, {0}!',sEndH0:'Nice session!',sEndN:'Session over',sSp:'Your catches',sAll:'Details',sNo:'No catch this time.',sMax:'biggest: {0} cm',sPause:'Break: {0}, not counted in fishing time.',sCar:'Trips by car or bike: about {0} km, not counted as walking.',sOk:'Done',sTop:'Your biggest catch',sTopAdd:'Add the photo: {0}',sBack:'Resume the session',sDel:'Delete this session',sDelS:'Session deleted, your catches stay in the log',sList:'My sessions'}
+}).forEach(([l,t])=>Object.assign(UI[l],t));
+// textes de « Préparer ma journée »
+Object.entries({
+fr:{jT:'Préparer ma journée',jTS:'Tes coins, la météo et ton tour',jNext:'Continuer',jBack:'Retour',jStep:'Étape {0}',jNew:'Préparer une autre journée',jHomeH:'Tes journées',jToday:'Aujourd\'hui',jTom:'Demain',jHas:'déjà préparée',
+ jWhenH:'Quand pars-tu ?',jWhenS:'Jusqu\'à une semaine à l\'avance, pour que la prévision reste utile.',jDep:'Départ à',jBy:'Arrivé au plus tard à (facultatif)',jFar7:'La prévision peut encore changer. Elle se met à jour quand tu rouvres ta journée.',
+ jFromH:'D\'où pars-tu ?',jFromS:'Chez toi, un Airbnb, un hôtel ou chez des amis.',jToH:'Où finis-tu ta journée ?',jToS:'L\'arrivée change le tour : une boucle, ou une route vers un autre endroit.',jLoop:'Retour au point de départ',jMe:'Ma position actuelle',jSeek:'Je cherche ta position…',jSearch:'Ajouter une adresse',jSearchP:'Adresse, ville, hôtel…',jNameL:'Nom de ce lieu',jNameP:'Ex. : Maison, Chez Jacqueline',jUse:'Utiliser ce lieu',jDelP:'Retirer {0} de la liste',jPickP:'Choisis d\'abord un lieu',
+ jCoH:'Quels coins veux-tu faire ?',jCoS:'Coche tes coins. C\'est toi qui décides, l\'app propose ensuite un tour.',jConf:'Mes coins',jNoCo:'Tu n\'as pas encore de coin. Ajoute-en un sur la carte, puis reviens ici.',jMax:'12 coins au maximum pour une journée',jGo1:'Proposer un tour · 1 coin',jGon:'Proposer un tour · {0} coins',jGo0:'Coche au moins un coin',jKm:'à {0} du départ',
+ jGood:'Potentiellement bon',jSim:'{0} dans des conditions proches',jFew:'Trop peu de prises avec météo pour juger ({0})',jHow:'Comment c\'est calculé ?',jHowS:'Pour chaque prise de ce coin, l\'app compare la prévision à la même heure : pression et tendance, vent, température, ciel et période de l\'année. Une prise compte comme « proche » si au moins deux tiers de ces points se ressemblent. « Potentiellement bon » demande au moins 5 prises avec météo, dont 3 proches, sur 2 jours différents, et au moins la moitié des prises. Tes sorties sans touche ne sont pas comptées : c\'est une piste, pas une promesse.',
+ jWx:'Météo du {0}',jWxNear:'autour de {0}',jWxL:'Je cherche la météo…',jWxE:'Météo indisponible. Vérifie ta connexion.',jWxU:'Mise à jour à {0}',jWxR:'Actualiser',jRain:'Pluie',jPr:'Pression {0}',jSun:'Soleil {0}',
+ jTourH:'Ton tour',jOrd:'Dans quel ordre ?',jFar:'Le plus loin d\'abord',jFarS:'Tu te rapproches ensuite de l\'arrivée. Si un coin te retient, il te reste les plus proches.',jNear:'Le plus proche d\'abord',jNearS:'Tu t\'éloignes petit à petit. Si un coin te retient, ce sont les plus éloignés qui sautent.',jMine:'Ton ordre',jMineS:'Tu as déplacé les coins toi-même.',
+ jSt:'Départ',jEnd:'Arrivée',jDur:'Temps sur place',jUp:'Plus tôt',jDown:'Plus tard',jOff:'Retirer',jSee:'Voir le coin',jDone:'J\'ai fini ici',jUndone:'Pas encore fini',jDoneAt:'Terminé à {0}',jLate:'Ne passe plus avant {0}',jLateN:'Tu arriverais à {0}. Retire un coin, raccourcis un arrêt ou change l\'ordre.',jDark:'après le coucher du soleil',jEst:'Trajets estimés à vol d\'oiseau : les vrais temps de route n\'ont pas pu être chargés.',jRt:'Calcul des temps de route…',jGm:'Tout le trajet dans Google Maps',jGmN:'Avec plus de 3 coins, il faut l\'app Google Maps.',jEdit:'Changer les coins',jDel:'Supprimer cette journée',jDelD:'Journée supprimée',jSaved:'Ta journée est enregistrée',jOk:'C\'est bon',jCoN1:'1 coin',jCoNn:'{0} coins',jTapS:'Touche un coin pour changer le temps sur place ou sa place dans le tour.',jDrive:'{0} de route'},
+nl:{jT:'Mijn dag voorbereiden',jTS:'Je stekken, het weer en je ronde',jNext:'Verder',jBack:'Terug',jStep:'Stap {0}',jNew:'Nog een dag voorbereiden',jHomeH:'Jouw dagen',jToday:'Vandaag',jTom:'Morgen',jHas:'al voorbereid',
+ jWhenH:'Wanneer ga je?',jWhenS:'Tot een week vooruit, zodat de verwachting bruikbaar blijft.',jDep:'Vertrek om',jBy:'Uiterlijk aankomen om (optioneel)',jFar7:'De verwachting kan nog veranderen. Ze wordt bijgewerkt als je je dag opnieuw opent.',
+ jFromH:'Waar vertrek je?',jFromS:'Thuis, een Airbnb, een hotel of bij vrienden.',jToH:'Waar eindig je je dag?',jToS:'Het eindpunt verandert de ronde: een lus, of een route naar een andere plek.',jLoop:'Terug naar het vertrekpunt',jMe:'Mijn huidige locatie',jSeek:'Ik zoek je locatie…',jSearch:'Adres toevoegen',jSearchP:'Adres, plaats, hotel…',jNameL:'Naam van deze plek',jNameP:'Bijv.: Thuis, Bij Jacqueline',jUse:'Deze plek gebruiken',jDelP:'{0} uit de lijst halen',jPickP:'Kies eerst een plek',
+ jCoH:'Welke stekken wil je doen?',jCoS:'Vink je stekken aan. Jij beslist, daarna stelt de app een ronde voor.',jConf:'Mijn stekken',jNoCo:'Je hebt nog geen stek. Voeg er een toe op de kaart en kom dan terug.',jMax:'Maximaal 12 stekken per dag',jGo1:'Ronde voorstellen · 1 stek',jGon:'Ronde voorstellen · {0} stekken',jGo0:'Vink minstens één stek aan',jKm:'{0} van je vertrekpunt',
+ jGood:'Mogelijk goed',jSim:'{0} in vergelijkbare omstandigheden',jFew:'Te weinig vangsten met weer om te oordelen ({0})',jHow:'Hoe wordt dit berekend?',jHowS:'Voor elke vangst op deze stek vergelijkt de app de verwachting op hetzelfde uur: luchtdruk en trend, wind, temperatuur, lucht en periode van het jaar. Een vangst telt als vergelijkbaar als minstens twee derde van die punten overeenkomt. „Mogelijk goed” vraagt minstens 5 vangsten met weer, waarvan 3 vergelijkbaar, op 2 verschillende dagen, en minstens de helft van de vangsten. Dagen zonder aanbeet tellen niet mee: het is een aanwijzing, geen belofte.',
+ jWx:'Weer op {0}',jWxNear:'rond {0}',jWxL:'Ik zoek het weer op…',jWxE:'Weer niet beschikbaar. Controleer je verbinding.',jWxU:'Bijgewerkt om {0}',jWxR:'Vernieuwen',jRain:'Regen',jPr:'Luchtdruk {0}',jSun:'Zon {0}',
+ jTourH:'Jouw ronde',jOrd:'In welke volgorde?',jFar:'Verste eerst',jFarS:'Daarna kom je steeds dichter bij je eindpunt. Blijf je ergens hangen, dan houd je de dichtstbijzijnde over.',jNear:'Dichtstbijzijnde eerst',jNearS:'Je gaat stap voor stap verder weg. Blijf je ergens hangen, dan vallen de verste stekken af.',jMine:'Jouw volgorde',jMineS:'Je hebt de stekken zelf verplaatst.',
+ jSt:'Vertrek',jEnd:'Aankomst',jDur:'Tijd ter plaatse',jUp:'Eerder',jDown:'Later',jOff:'Weghalen',jSee:'Stek bekijken',jDone:'Ik ben hier klaar',jUndone:'Nog niet klaar',jDoneAt:'Klaar om {0}',jLate:'Lukt niet meer vóór {0}',jLateN:'Je zou om {0} aankomen. Haal een stek weg, maak een stop korter of verander de volgorde.',jDark:'na zonsondergang',jEst:'Ritten geschat in rechte lijn: de echte rijtijden konden niet worden geladen.',jRt:'Rijtijden berekenen…',jGm:'Hele route in Google Maps',jGmN:'Met meer dan 3 stekken heb je de Google Maps-app nodig.',jEdit:'Stekken wijzigen',jDel:'Deze dag verwijderen',jDelD:'Dag verwijderd',jSaved:'Je dag is opgeslagen',jOk:'Prima zo',jCoN1:'1 stek',jCoNn:'{0} stekken',jTapS:'Tik op een stek om de tijd ter plaatse of de volgorde te wijzigen.',jDrive:'{0} rijden'},
+de:{jT:'Meinen Tag planen',jTS:'Deine Spots, das Wetter und deine Tour',jNext:'Weiter',jBack:'Zurück',jStep:'Schritt {0}',jNew:'Weiteren Tag planen',jHomeH:'Deine Tage',jToday:'Heute',jTom:'Morgen',jHas:'schon geplant',
+ jWhenH:'Wann geht es los?',jWhenS:'Bis zu eine Woche im Voraus, damit die Vorhersage brauchbar bleibt.',jDep:'Abfahrt um',jBy:'Spätestens ankommen um (optional)',jFar7:'Die Vorhersage kann sich noch ändern. Sie wird aktualisiert, wenn du deinen Tag wieder öffnest.',
+ jFromH:'Wo fährst du los?',jFromS:'Zu Hause, ein Airbnb, ein Hotel oder bei Freunden.',jToH:'Wo endet dein Tag?',jToS:'Das Ziel verändert die Tour: eine Runde oder eine Strecke zu einem anderen Ort.',jLoop:'Zurück zum Startpunkt',jMe:'Mein aktueller Standort',jSeek:'Ich suche deinen Standort…',jSearch:'Adresse hinzufügen',jSearchP:'Adresse, Ort, Hotel…',jNameL:'Name dieses Ortes',jNameP:'Z. B.: Zuhause, Bei Jacqueline',jUse:'Diesen Ort verwenden',jDelP:'{0} aus der Liste entfernen',jPickP:'Wähle zuerst einen Ort',
+ jCoH:'Welche Spots willst du anfahren?',jCoS:'Hake deine Spots an. Du entscheidest, danach schlägt die App eine Tour vor.',jConf:'Meine Spots',jNoCo:'Du hast noch keinen Spot. Füge einen auf der Karte hinzu und komm dann zurück.',jMax:'Höchstens 12 Spots pro Tag',jGo1:'Tour vorschlagen · 1 Spot',jGon:'Tour vorschlagen · {0} Spots',jGo0:'Hake mindestens einen Spot an',jKm:'{0} vom Start',
+ jGood:'Möglicherweise gut',jSim:'{0} bei ähnlichen Bedingungen',jFew:'Zu wenige Fänge mit Wetterdaten für ein Urteil ({0})',jHow:'Wie wird das berechnet?',jHowS:'Für jeden Fang an diesem Spot vergleicht die App die Vorhersage zur selben Uhrzeit: Luftdruck und Tendenz, Wind, Temperatur, Himmel und Jahreszeit. Ein Fang gilt als ähnlich, wenn mindestens zwei Drittel dieser Punkte übereinstimmen. „Möglicherweise gut“ verlangt mindestens 5 Fänge mit Wetterdaten, davon 3 ähnliche, an 2 verschiedenen Tagen und mindestens die Hälfte der Fänge. Tage ohne Biss zählen nicht mit: ein Hinweis, kein Versprechen.',
+ jWx:'Wetter am {0}',jWxNear:'rund um {0}',jWxL:'Ich suche das Wetter…',jWxE:'Wetter nicht verfügbar. Prüfe deine Verbindung.',jWxU:'Aktualisiert um {0}',jWxR:'Aktualisieren',jRain:'Regen',jPr:'Luftdruck {0}',jSun:'Sonne {0}',
+ jTourH:'Deine Tour',jOrd:'In welcher Reihenfolge?',jFar:'Der weiteste zuerst',jFarS:'Danach kommst du dem Ziel immer näher. Hält dich ein Spot auf, bleiben dir die nächstgelegenen.',jNear:'Der nächste zuerst',jNearS:'Du entfernst dich Schritt für Schritt. Hält dich ein Spot auf, fallen die weitesten weg.',jMine:'Deine Reihenfolge',jMineS:'Du hast die Spots selbst verschoben.',
+ jSt:'Abfahrt',jEnd:'Ankunft',jDur:'Zeit vor Ort',jUp:'Früher',jDown:'Später',jOff:'Entfernen',jSee:'Spot ansehen',jDone:'Ich bin hier fertig',jUndone:'Noch nicht fertig',jDoneAt:'Fertig um {0}',jLate:'Klappt nicht mehr vor {0}',jLateN:'Du würdest um {0} ankommen. Entferne einen Spot, kürze einen Halt oder ändere die Reihenfolge.',jDark:'nach Sonnenuntergang',jEst:'Fahrten nach Luftlinie geschätzt: Die echten Fahrzeiten konnten nicht geladen werden.',jRt:'Fahrzeiten werden berechnet…',jGm:'Ganze Route in Google Maps',jGmN:'Bei mehr als 3 Spots brauchst du die Google-Maps-App.',jEdit:'Spots ändern',jDel:'Diesen Tag löschen',jDelD:'Tag gelöscht',jSaved:'Dein Tag ist gespeichert',jOk:'Passt so',jCoN1:'1 Spot',jCoNn:'{0} Spots',jTapS:'Tippe auf einen Spot, um die Zeit vor Ort oder die Reihenfolge zu ändern.',jDrive:'{0} Fahrt'},
+en:{jT:'Plan my day',jTS:'Your spots, the weather and your round',jNext:'Continue',jBack:'Back',jStep:'Step {0}',jNew:'Plan another day',jHomeH:'Your days',jToday:'Today',jTom:'Tomorrow',jHas:'already planned',
+ jWhenH:'When are you going?',jWhenS:'Up to a week ahead, so the forecast stays useful.',jDep:'Leave at',jBy:'Arrive no later than (optional)',jFar7:'The forecast may still change. It updates when you reopen your day.',
+ jFromH:'Where do you start?',jFromS:'Home, an Airbnb, a hotel or a friend\'s place.',jToH:'Where do you finish?',jToS:'The finish changes the round: a loop, or a route to another place.',jLoop:'Back to the start',jMe:'My current position',jSeek:'Finding your position…',jSearch:'Add an address',jSearchP:'Address, town, hotel…',jNameL:'Name of this place',jNameP:'E.g. Home, Jacqueline\'s',jUse:'Use this place',jDelP:'Remove {0} from the list',jPickP:'Choose a place first',
+ jCoH:'Which spots do you want to fish?',jCoS:'Tick your spots. You decide, then the app suggests a round.',jConf:'My spots',jNoCo:'You have no spots yet. Add one on the map, then come back here.',jMax:'12 spots at most for one day',jGo1:'Suggest a round · 1 spot',jGon:'Suggest a round · {0} spots',jGo0:'Tick at least one spot',jKm:'{0} from the start',
+ jGood:'Potentially good',jSim:'{0} in similar conditions',jFew:'Too few catches with weather to judge ({0})',jHow:'How is this worked out?',jHowS:'For each catch at this spot, the app compares the forecast at the same hour: pressure and trend, wind, temperature, sky and time of year. A catch counts as similar if at least two thirds of those points match. "Potentially good" needs at least 5 catches with weather, 3 of them similar, on 2 different days, and at least half of the catches. Trips without a bite are not counted: it is a hint, not a promise.',
+ jWx:'Weather on {0}',jWxNear:'around {0}',jWxL:'Getting the weather…',jWxE:'Weather unavailable. Check your connection.',jWxU:'Updated at {0}',jWxR:'Refresh',jRain:'Rain',jPr:'Pressure {0}',jSun:'Sun {0}',
+ jTourH:'Your round',jOrd:'In which order?',jFar:'Farthest first',jFarS:'Then you work your way towards the finish. If a spot keeps you, the closest ones are still within reach.',jNear:'Closest first',jNearS:'You move away step by step. If a spot keeps you, the farthest ones drop out.',jMine:'Your order',jMineS:'You moved the spots yourself.',
+ jSt:'Start',jEnd:'Finish',jDur:'Time at the spot',jUp:'Earlier',jDown:'Later',jOff:'Remove',jSee:'View spot',jDone:'I\'m done here',jUndone:'Not done yet',jDoneAt:'Done at {0}',jLate:'No longer fits before {0}',jLateN:'You would arrive at {0}. Remove a spot, shorten a stop or change the order.',jDark:'after sunset',jEst:'Drives estimated in a straight line: the real driving times could not be loaded.',jRt:'Working out driving times…',jGm:'Whole route in Google Maps',jGmN:'With more than 3 spots you need the Google Maps app.',jEdit:'Change spots',jDel:'Delete this day',jDelD:'Day deleted',jSaved:'Your day is saved',jOk:'All good',jCoN1:'1 spot',jCoNn:'{0} spots',jTapS:'Tap a spot to change the time there or its place in the round.',jDrive:'{0} driving'}
 }).forEach(([l,t])=>Object.assign(UI[l],t));
 // textes de la prospection
 Object.entries({
@@ -258,10 +313,10 @@ $('bLayer').onclick=()=>{const on=S.layer!='sat';map.removeLayer(on?plan:sat);(o
 
 // menu à trois barres : profil, carnet, statistiques et réglages de la carte
 function menu(on){$('menu').classList.toggle('open',on);$('mScrim').classList.toggle('open',on);$('menu').inert=!on;$('bMenu').setAttribute('aria-expanded',on);if(on)$('bProf').focus({preventScroll:true});else if($('menu').contains(document.activeElement))$('bMenu').focus({preventScroll:true})}
-$('bMenu').onclick=()=>menu(true);$('mScrim').onclick=()=>menu(false);
+$('bMenu').onclick=()=>{jMenu();menu(true)};$('mScrim').onclick=()=>menu(false);
 {let x0=null,y0=0;$('menu').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  $('menu').addEventListener('touchend',e=>{const t=e.changedTouches[0];if(x0!=null&&x0-t.clientX>60&&Math.abs(t.clientY-y0)<50)menu(false);x0=null})}
-document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('sv').hidden)svClose();else if(SUM&&!sheet.classList.contains('open'))sumClose();else if($('menu').classList.contains('open'))menu(false);else if(sheet.classList.contains('open'))close()});
+document.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(!$('sv').hidden)svClose();else if(J&&!sheet.classList.contains('open'))jClose();else if(SUM&&!sheet.classList.contains('open'))sumClose();else if($('menu').classList.contains('open'))menu(false);else if(sheet.classList.contains('open'))close()});
 
 // eaux de pêche : tracés officiels (TOP10NL et BGT, PDOK) triés d'après tes captures VISplanner et Groot Rotterdam
 const ZC={mine:'#1D4ED8',other:'#EA580C'};const WL=[];
@@ -386,7 +441,7 @@ const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
 function open(html){sc.onchange=null;sc.innerHTML=html;sc.scrollTop=0;sheet.style.transform='';sheet.classList.add('open');scrim.style.display='block';
  const b=sc.querySelector('.row>[data-a=vYes]')||sc.querySelector('.row>[data-a=save],.row>[data-a=ok],.row>[data-a=end],.row>[data-a=apply],.row>[data-k=save],.row>[data-q=save]');if(b)b.parentElement.classList.add('stick')}
 function close(){const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}
- if(SUM)sumDraw();
+ if(SUM)sumDraw();if(J)jDraw();
  if(S.profile&&!S.profile.done)setTimeout(flowMaybe,350)}
 $('shX').onclick=close;
 // glisser le panneau vers le bas pour le fermer (depuis le haut du panneau, ou quand son contenu est tout en haut)
@@ -1280,6 +1335,180 @@ $('bPro').onclick=()=>{menu(false);setPut('pro')};
 $('hint').onclick=()=>{if(putMode)setPut(false);else if(svMode)setSV(false)};
 function box_on(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 $('bProf').onclick=()=>{menu(false);profileSheet()};
+
+// ===== préparer ma journée : date, départ, arrivée, coins, puis le tour, sur des écrans à part de la carte =====
+// S.days : [{id,date,dep,by,from,to (null = boucle),ids,mode (far, near, mine),order,dur,done,wx,D}] ; S.places : lieux enregistrés
+const JSTEPS=['when','from','to','coins','tour'],JDUR=60,JH=[8,11,14,17];
+let J=null,JDRAFT=null,JMAP=null; // écran affiché : {step, d, pick, open (coin déplié), wx, rt}
+const jDay=(n=0)=>{const t=new Date();return localISO(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n)).slice(0,10)};
+const jDate=(d,o)=>new Date(d+'T12:00').toLocaleDateString(loc(),o||{weekday:'long',day:'numeric',month:'long'}),jCap=t=>t[0].toUpperCase()+t.slice(1);
+const jName=d=>d==jDay()?X('jToday'):d==jDay(1)?X('jTom'):jCap(jDate(d,{weekday:'long'}));
+const jNextDays=()=>(S.days||[]).filter(d=>d.date>=jDay()).sort((a,b)=>a.date.localeCompare(b.date));
+const jCoin=id=>S.coins.find(c=>c.id==id),jIds=d=>d.ids.filter(jCoin),jTo=d=>d.to||d.from;
+const jSay=n=>X(n==1?'jCoN1':'jCoNn',n);
+const jMin=m=>hm(m*60000);
+function jMenu(){const d=jNextDays()[0],n=d&&jIds(d).length;$('mDayS').textContent=n?`${jName(d.date)} · ${jSay(n)}`:X('jTS')}
+function jFresh(){const l=[...(S.days||[])].sort((a,b)=>b.id-a.id)[0];return {id:Date.now(),date:jDay(new Date().getHours()>=15?1:0),dep:'',by:'',from:l?l.from:null,to:l?l.to:null,ids:[],mode:'far',order:[],dur:{},done:{}}}
+function jDep(d){if(d.dep)return d.dep;if(d.date!=jDay())return '08:00';const t=new Date(Date.now()+15*60000);t.setMinutes(Math.ceil(t.getMinutes()/15)*15);return localISO(t).slice(0,10)==d.date?localISO(t).slice(11,16):'23:45'}
+function jOpen(){if(J)return;const up=jNextDays();J=JDRAFT||{step:up.length?'home':'when',d:up.length?null:jFresh()};JDRAFT=null;if(J.d&&J.d.date<jDay()){J.d.date=jDay();delete J.d.wx}
+ document.body.classList.add('fl');$('day').hidden=false;FBG.forEach(i=>$(i).inert=true);jDraw(true)}
+// fermer en cours de route garde les réponses jusqu'à la prochaine ouverture
+function jClose(){if(!J)return;if(J.d&&!(S.days||[]).includes(J.d)){J.pick=null;JDRAFT=J}J=null;if(JMAP){JMAP.remove();JMAP=null}
+ document.body.classList.remove('fl');$('day').hidden=true;$('day').innerHTML='';FBG.forEach(i=>$(i).inert=false);jMenu()}
+function jShow(d){J={step:'tour',d,open:d.date==jDay()?(jOrder(d).find(id=>!d.done[id])||null):null};jDraw(true)}
+
+// météo : une demande pour toutes les zones d'une dizaine de km, jamais la position exacte d'un coin
+const jCell=c=>(Math.round(c.lat*10)/10).toFixed(1)+','+(Math.round(c.lon*10)/10).toFixed(1);
+const jFrom=(d,c)=>map.distance([d.from.lat,d.from.lon],[c.lat,c.lon]);
+const jList=d=>S.coins.filter(c=>!c.home&&stOf(c)!='no').sort((a,b)=>jFrom(d,a)-jFrom(d,b));
+async function jWxLoad(force){const s=J,d=s.d,all=s.step=='tour'?jIds(d).map(jCoin):[...jIds(d).map(jCoin),...jList(d)],need=[...new Set(all.map(jCell))].slice(0,40);
+ if(!need.length||s.wx=='load')return;const w=d.wx,date=d.date;
+ if(!force&&w&&Date.now()-w.at<36e5&&need.every(k=>w.cells[k]))return;
+ s.wx='load';if(J==s)jDraw();
+ try{const q=need.map(k=>k.split(',')),u=`https://api.open-meteo.com/v1/forecast?latitude=${q.map(x=>x[0])}&longitude=${q.map(x=>x[1])}&hourly=temperature_2m,surface_pressure,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation&daily=sunrise,sunset&start_date=${date}&end_date=${date}&timezone=Europe%2FAmsterdam`;
+  const r=await jGet(u),L_=Array.isArray(r)?r:[r],cells={};
+  need.forEach((k,i)=>{const h=L_[i].hourly,a=n=>h[n].map(v=>v==null?null:Math.round(v*10)/10);if(h.temperature_2m[12]==null)throw 0;cells[k]={t:a('temperature_2m'),p:a('surface_pressure'),w:a('wind_speed_10m'),wd:a('wind_direction_10m'),c:a('cloud_cover'),r:a('precipitation'),sr:L_[i].daily.sunrise[0].slice(11,16),ss:L_[i].daily.sunset[0].slice(11,16)}});
+  if(d.date==date)d.wx={at:Date.now(),cells};s.wx=''}catch(_){s.wx='err'}
+ if((S.days||[]).includes(d))save();if(J==s)d.date==date?jDraw():jWxLoad()}
+async function jGet(u){const a=new AbortController(),t=setTimeout(()=>a.abort(),12000);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+const jWxAt=(d,c,h)=>{const w=d.wx&&d.wx.cells[jCell(c)];return w&&w.t[h]!=null?{temp:w.t[h],p:w.p[h],d3:h>=3?+(w.p[h]-w.p[h-3]).toFixed(1):null,wind:w.w[h],wdir:w.wd[h],cloud:w.c[h],rain:w.r[h]}:null};
+const jSky=c=>c<30?0:c<70?1:2,jDir=v=>v<=-1?-1:v>=1?1:0,jSkyN=c=>X(['clear','cloudy','overc'][jSky(c)]);
+// un coin déjà pêché : combien de ses prises ont été faites dans des conditions proches de la prévision, à la même heure
+function jScore(d,c){const K_=S.catches.filter(k=>k.t&&k.wx&&k.wx.p!=null&&(k.coinId==c.id||(k.lat!=null&&map.distance([k.lat,k.lon],[c.lat,c.lon])<150)));if(!d.wx||!d.wx.cells[jCell(c)])return null;
+ const mo=+d.date.slice(5,7),sim=K_.filter(k=>{const f=jWxAt(d,c,+k.t.slice(11,13)||12),w=k.wx;if(!f)return false;const dm=Math.abs(+k.t.slice(5,7)-mo),t=[Math.abs(f.p-w.p)<=6,Math.abs(f.wind-w.wind)<=8,Math.abs(f.temp-w.temp)<=5,jSky(f.cloud)==jSky(w.cloud),Math.min(dm,12-dm)<=1];
+  if(f.d3!=null&&w.d3!=null)t.push(jDir(f.d3)==jDir(w.d3));return t.filter(Boolean).length>=t.length*2/3});
+ const n=K_.length,days=new Set(sim.map(k=>k.t.slice(0,10))).size;return {n,sim:sim.length,few:n<5,good:n>=5&&sim.length>=3&&days>=2&&sim.length*2>=n}}
+function jWxCard(d){const sel=jIds(d).map(jCoin),L_=sel.length?sel:jList(d),by={};L_.forEach(c=>(by[jCell(c)]=by[jCell(c)]||[]).push(c));
+ const g=Object.values(by).sort((a,b)=>b.length-a.length)[0];if(!g)return '';const c=g[0],w=d.wx&&d.wx.cells[jCell(c)],load=J.wx=='load';
+ const re=`<button type="button" data-j="wx">${X('jWxR')}</button>`;
+ if(!w)return `<div class="jW" role="status"><h2>${X('jWx',esc(jDate(d.date)))}</h2><p>${X(J.wx=='err'?'jWxE':'jWxL')}</p>${J.wx=='err'?`<div class="jWf"><span></span>${re}</div>`:''}</div>`;
+ const H=JH.map(h=>jWxAt(d,c,h)),row=(f,cl='')=>`<tr class="${cl}">${H.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`,a=H[0].p,b=H[3].p,tr=b-a<=-2?'down':b-a>=2?'up':'stable',late=d.date>=jDay(4);
+ return `<div class="jW"><h2>${X('jWx',esc(jDate(d.date)))}</h2><p class="muted" style="margin-top:2px">${X('jWxNear',esc(c.name))}</p>
+ <table><thead><tr>${JH.map(h=>`<th scope="col">${pad(h)}:00</th>`).join('')}</tr></thead><tbody>${row(x=>Math.round(x.temp)+'°','b')}${row(x=>jSkyN(x.cloud))}${row(x=>Math.round(x.wind)+' km/h '+windDir(x.wdir))}${row(x=>x.rain>=.1?dec(x.rain)+' mm':'0 mm')}</tbody></table>
+ <p><b>${X('jPr',`${Math.round(a)} → ${Math.round(b)} hPa`)}</b>, ${X(tr)}</p><p>${X('jSun',w.sr+' – '+w.ss)} · ${T('logMoon')}${uiLang()=='fr'?' :':':'} ${moonName(moonAge(d.date+'T12:00'))}</p>${late?`<p class="muted">${X('jFar7')}</p>`:''}
+ <div class="jWf"><span>${load?X('jWxL'):J.wx=='err'?X('jWxE'):X('jWxU',new Date(d.wx.at).toDateString()==new Date().toDateString()?hour(d.wx.at):new Date(d.wx.at).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}<br><a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:inherit">Open-Meteo</a></span>${re}</div></div>`}
+
+// temps de route entre le départ (0), les coins (1 à n) et l'arrivée (n+1) ; à défaut de réseau, une estimation à vol d'oiseau
+const jPts=d=>[d.from,...jIds(d).map(jCoin),jTo(d)],jKey=P_=>P_.map(p=>p.lat.toFixed(4)+','+p.lon.toFixed(4)).join(';');
+function jGuess(d){const P_=jPts(d),m=P_.map(a=>P_.map(b=>Math.round(map.distance([a.lat,a.lon],[b.lat,b.lon])*1.35)));return {k:jKey(P_),m,s:m.map(r=>r.map(x=>x<30?0:Math.round(x/12.5+60))),est:true}}
+async function jRoads(){const s=J,d=s.d,P_=jPts(d),k=jKey(P_);if(d.D&&d.D.k==k&&!d.D.est)return;if(!d.D||d.D.k!=k){d.D=jGuess(d);jSort(d)}
+ if(s.rt==k)return;s.rt=k;if(J==s)jDraw();
+ try{const r=await jGet('https://router.project-osrm.org/table/v1/driving/'+P_.map(p=>p.lon.toFixed(4)+','+p.lat.toFixed(4)).join(';')+'?annotations=duration,distance');if(r.code!='Ok')throw 0;
+  if(jIds(d).length&&jKey(jPts(d))==k){const g=jGuess(d);d.D={k,s:r.durations.map((x,i)=>x.map((v,j)=>v==null?g.s[i][j]:Math.round(v))),m:r.distances.map((x,i)=>x.map((v,j)=>v==null?g.m[i][j]:Math.round(v)))};jSort(d)}}catch(_){}
+ if(s.rt==k)s.rt='';if((S.days||[]).includes(d))save();if(J==s)jDraw()}
+// le chemin le plus court de a à b en passant par tous les points de M (12 au plus)
+function jPath(C,a,M,b){const n=M.length;if(!n)return [];const T_=1<<n,best=Array.from({length:T_},()=>Array(n).fill(1e12)),prev=Array.from({length:T_},()=>Array(n).fill(-1));M.forEach((x,i)=>best[1<<i][i]=C[a][x]);
+ for(let s=1;s<T_;s++)for(let i=0;i<n;i++){const v=best[s][i];if(v>=1e12)continue;for(let j=0;j<n;j++){if(s>>j&1)continue;const t=s|1<<j,w=v+C[M[i]][M[j]];if(w<best[t][j]){best[t][j]=w;prev[t][j]=i}}}
+ let e=0,s=T_-1;for(let i=1;i<n;i++)if(best[s][i]+C[M[i]][b]<best[s][e]+C[M[e]][b])e=i;const out=[];while(e>=0){out.unshift(M[e]);const q=prev[s][e];s^=1<<e;e=q}return out}
+// loin d'abord : le coin le plus loin de l'arrivée, puis le chemin le plus court vers elle. Proche d'abord : l'inverse, le plus loin du départ en dernier
+function jRank(d,mode){const ids=jIds(d),C=d.D.s,done=jDoneIds(d),a=done.length?ids.indexOf(done[done.length-1])+1:0,z=ids.length+1,M=ids.map((_,i)=>i+1).filter(i=>!d.done[ids[i-1]]);if(!M.length)return done;
+ const top=f=>M.reduce((x,y)=>f(y)>f(x)?y:x);let R;if(mode=='far'){const f=top(i=>C[i][z]);R=[f,...jPath(C,f,M.filter(i=>i!=f),z)]}else{const f=top(i=>C[a][i]);R=[...jPath(C,a,M.filter(i=>i!=f),f),f]}
+ return [...done,...R.map(i=>ids[i-1])]}
+const jDoneIds=d=>jIds(d).filter(id=>d.done[id]).sort((a,b)=>d.done[a]-d.done[b]);
+// l'ordre affiché : les coins terminés, puis ceux qui restent
+const jOrder=d=>{const ids=jIds(d),o=d.order.filter(id=>ids.includes(id));ids.forEach(id=>{if(!o.includes(id))o.push(id)});return [...jDoneIds(d),...o.filter(id=>!d.done[id])]};
+function jSort(d){d.order=d.mode=='mine'?jOrder(d):jRank(d,d.mode)}
+function jLen(d,o){const ids=jIds(d),N=[0,...o.map(id=>ids.indexOf(id)+1),ids.length+1];let m=0,s=0;for(let i=1;i<N.length;i++){m+=d.D.m[N[i-1]][N[i]];s+=d.D.s[N[i-1]][N[i]]}return {m,s}}
+// heures de passage. Le jour même, un coin où l'on s'attarde repousse tous les suivants
+function jPlan(d){const ids=jIds(d),C=d.D.s,M=d.D.m,z=ids.length+1,at=h=>new Date(d.date+'T'+h).getTime(),now=Date.now(),live=d.date==jDay(),by=d.by?at(d.by):0;let t=at(jDep(d)),p=0,first=true;const start=t;
+ const R=jOrder(d).map(id=>{const i=ids.indexOf(id)+1,leg={s:C[p][i],m:M[p][i]};if(d.done[id]){t=d.done[id];p=i;return {id,leg,done:t}}
+  const arr=t+leg.s*1000,min=d.dur[id]||JDUR;let out=arr+min*60000;if(live&&first)out=Math.max(out,now);first=false;t=out;p=i;return {id,leg,arr,out,min,late:!!by&&out+C[i][z]*1000>by}});
+ return {R,start,leg:{s:C[p][z],m:M[p][z]},end:t+C[p][z]*1000,by}}
+
+function jBody(){const d=J.d,h=(a,b)=>`<h1 tabindex="-1">${a}</h1>${b?`<p class="fSub">${b}</p>`:''}`,tick='<i class="fTick" aria-hidden="true"></i>';
+ if(J.step=='home')return h(X('jHomeH'))+jNextDays().map(x=>`<button type="button" class="fCard" data-j="show" data-id="${x.id}"><span style="flex:1"><b>${esc(jName(x.date))}</b><small>${esc(jDate(x.date,{day:'numeric',month:'long'}))} · ${jSay(jIds(x).length)}<br>${esc(x.from.name)} → ${esc(jTo(x).name)}</small></span>›</button>`).join('')+`<button type="button" class="fWide" data-j="new">+ ${X('jNew')}</button>`;
+ if(J.step=='when'){return h(X('jWhenH'),X('jWhenS'))+`<div class="jDays">${[...Array(8)].map((_,i)=>{const k=jDay(i),o=(S.days||[]).some(x=>x!=d&&x.date==k);return `<button type="button" class="fCard${d.date==k?' on':''}" data-j="date" data-id="${k}" aria-pressed="${d.date==k}"><span><b>${esc(jName(k))}</b><small>${esc(jDate(k,{day:'numeric',month:'long'}))}${o?'<br>'+X('jHas'):''}</small></span></button>`}).join('')}</div>
+  <div class="grid2" style="align-items:end"><div><label for="jDe">${X('jDep')}</label><input id="jDe" type="time" value="${jDep(d)}"></div><div><label for="jBy">${X('jBy')}</label><input id="jBy" type="time" value="${d.by}"></div></div>`}
+ if(J.step=='from'||J.step=='to'){const to=J.step=='to',cur=to?d.to:d.from,on=q=>cur&&cur.lat==q.lat&&cur.lon==q.lon&&!cur.me;
+  const card=(k,id,name,sub,sel,del)=>`<div class="jPl"><button type="button" class="fCard${sel?' on':''}" data-j="${k}" data-id="${esc(id)}" aria-pressed="${!!sel}">${tick}<span><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>${del?`<button type="button" class="jX" data-j="pdel" data-id="${esc(id)}" aria-label="${esc(X('jDelP',name))}">×</button>`:''}</div>`;
+  return h(X(to?'jToH':'jFromH'),X(to?'jToS':'jFromS'))+(to?card('loop','',X('jLoop'),d.from.name,!cur):'')+(J.seek?`<p class="fState" role="status">${X('jSeek')}</p>`:card('me','',X('jMe'),'',cur&&cur.me))+
+   S.coins.filter(c=>c.home).map(c=>card('home',c.id,c.name,X('camp'),on(c))).join('')+(S.places||[]).map(q=>card('place',q.id,q.name,q.ad,on(q),true)).join('')+
+   (J.pick?`<div class="jForm"><b>${esc(J.pick.ad)}</b><label for="jPn">${X('jNameL')}</label><input id="jPn" type="text" value="${esc(J.pick.name)}" placeholder="${esc(X('jNameP'))}"><button type="button" class="primary" data-j="use">${X('jUse')}</button></div>`
+   :`<label for="jQ" style="margin-top:18px">${X('jSearch')}</label><input id="jQ" type="text" placeholder="${esc(X('jSearchP'))}" autocomplete="off" enterkeyhint="search"><div id="jRes"></div>`)}
+ if(J.step=='coins'){const A=jList(d),pro=A.filter(c=>stOf(c)=='pro'),sc_=new Map(A.map(c=>[c.id,jScore(d,c)])),g=c=>(sc_.get(c.id)||{}).good?0:1,ok=A.filter(c=>!stOf(c)).sort((a,b)=>g(a)-g(b));
+  const row=c=>{const on=d.ids.includes(c.id),s=stOf(c)?null:sc_.get(c.id),z=zoneAt(c.lat,c.lon);return `<button type="button" class="fCard jCo${on?' on':''}" data-j="coin" data-id="${esc(c.id)}" aria-pressed="${on}">${tick}${dotOf(c)}<span><b>${esc(c.name)}</b><small>${X('jKm',kms(jFrom(d,c)))}${z&&z.cat!='mine'?' · '+X('otherP'):''}</small>${s&&s.n?`<small>${s.few?X('jFew',s.n):X('jSim',s.sim+' / '+P('c',s.n))}</small>${s.good?`<span class="jGd">${X('jGood')}</span>`:''}`:''}</span></button>`};
+  if(!A.length)return h(X('jCoH'))+`<p class="fLead">${X('jNoCo')}</p>`;
+  return h(X('jCoH'),X('jCoS'))+jWxCard(d)+(ok.length?`<h2>${X('jConf')} · ${ok.length}</h2>${ok.map(row).join('')}<details class="psec"><summary><b>${X('jHow')}</b></summary><div class="pbody"><p style="margin:0 0 8px">${X('jHowS')}</p></div></details>`:'')+(pro.length?`<h2>${X('pro')} · ${pro.length}</h2>${pro.map(row).join('')}`:'')}
+ const Q=jPlan(d),n=Q.R.length,L_=jLen(d,Q.R.map(r=>r.id)),live=d.date==jDay(),late=Q.by&&Q.end>Q.by,left=Q.R.filter(r=>!r.done).length;
+ const leg=l=>`<p class="jLeg"><span>${jMin(Math.max(1,Math.round(l.s/60)))} · ${kms(l.m)}</span></p>`;
+ const md=(m,t,s)=>{const on=d.mode==m,o=on?L_:jLen(d,jRank(d,m));return `<button type="button" class="fCard${on?' on':''}" data-j="mode" data-id="${m}" aria-pressed="${on}">${tick}<span><b>${X(t)}</b><small>${kms(o.m)} · ${X('jDrive',hm(o.s*1000))}<br>${X(s)}</small></span></button>`};
+ return h(esc(jCap(jDate(d.date))))+`<p class="jTot">${jSay(n)} · ${kms(L_.m)} · ${X('jDrive',hm(L_.s*1000))}</p><div id="jMapAt"></div>
+  ${late?`<p class="jWarn" role="status">${X('jLateN',hour(Q.end))}</p>`:''}
+  ${left>1?`<h2>${X('jOrd')}</h2>${md('far','jFar','jFarS')}${md('near','jNear','jNearS')}${d.mode=='mine'?`<div class="fCard on">${tick}<span><b>${X('jMine')}</b><small>${kms(L_.m)} · ${X('jDrive',hm(L_.s*1000))}<br>${X('jMineS')}</small></span></div>`:''}`:''}
+  <h2>${X('jTourH')}</h2><p class="muted" style="margin:0 0 12px">${X('jTapS')}</p>
+  <div class="jEn"><i class="jN h" aria-hidden="true"></i><span>${X('jSt')} · ${esc(d.from.name)}</span><b>${hour(Q.start)}</b></div>
+  ${Q.R.map((r,i)=>{const c=jCoin(r.id),op=J.open==r.id,w=r.done?null:jWxAt(d,c,new Date(r.arr).getHours()),cw=d.wx&&d.wx.cells[jCell(c)],dark=!r.done&&cw&&(localISO(new Date(r.arr)).slice(0,10)>d.date||localISO(new Date(r.arr)).slice(11,16)>cw.ss),q=c.lat.toFixed(6)+','+c.lon.toFixed(6),k=Q.R.filter(x=>x.done).length;
+   return leg(r.leg)+`<div class="jS${op?' op':''}${r.late?' late':''}"><button type="button" class="jSh" data-j="open" data-id="${esc(r.id)}" aria-expanded="${op}"><i class="jN${r.done?' d':''}">${r.done?'✓':i+1}</i><span><b>${esc(c.name)}</b>${stOf(c)=='pro'?`<small>${X('pro')}</small>`:''}${r.done?`<small>${X('jDoneAt',hour(r.done))}</small>`:`<small>${hour(r.arr)} – ${hour(r.out)}${dark?' · '+X('jDark'):''}</small>${w?`<small>${wxLine(w)}${w.rain>=.1?' · '+X('jRain')+' '+dec(w.rain)+' mm':''}</small>`:''}${r.late?`<small class="r">${X('jLate',hour(Q.by))}</small>`:''}`}</span>${r.done?'':`<b>${jMin(r.min)}</b>`}</button>
+   ${op?`<div class="jSb">${r.done?`<div class="row"><button type="button" data-j="undone" data-id="${esc(r.id)}">${X('jUndone')}</button><button type="button" data-j="see" data-id="${esc(r.id)}">${X('jSee')}</button></div>`:`<div class="jDu"><span>${X('jDur')}</span><button type="button" data-j="less" data-id="${esc(r.id)}" aria-label="− 15 min">−</button><b>${jMin(r.min)}</b><button type="button" data-j="more" data-id="${esc(r.id)}" aria-label="+ 15 min">+</button></div>
+    ${left>1?`<div class="row"><button type="button" data-j="up" data-id="${esc(r.id)}" ${i<=k?'disabled style="opacity:.4"':''}>↑ ${X('jUp')}</button><button type="button" data-j="down" data-id="${esc(r.id)}" ${i==n-1?'disabled style="opacity:.4"':''}>↓ ${X('jDown')}</button></div>`:''}
+    <div class="row"><button type="button" data-j="see" data-id="${esc(r.id)}">${X('jSee')}</button><button type="button" data-j="off" data-id="${esc(r.id)}">${X('jOff')}</button></div>
+    <div class="row"><a class="${live?'':'primary'}" href="https://maps.apple.com/?daddr=${q}" target="_blank" rel="noopener">${X('go')}</a>${live?`<button type="button" class="primary" data-j="done" data-id="${esc(r.id)}">${X('jDone')}</button>`:''}</div>`}</div>`:''}</div>`}).join('')}
+  ${leg(Q.leg)}<div class="jEn"><i class="jN h" aria-hidden="true"></i><span>${X('jEnd')} · ${esc(jTo(d).name)}</span><b${late?' style="color:#B91C1C"':''}>${hour(Q.end)}</b></div>
+  <p class="muted" style="margin:14px 0 0" role="status">${J.rt?X('jRt'):d.D.est?X('jEst'):''}</p>
+  <h2></h2>${jWxCard(d)}
+  ${left&&left<=9?`<div class="row"><a href="${esc(jGmap(d,Q))}" target="_blank" rel="noopener">${X('jGm')}</a></div>${left>3?`<p class="muted" style="margin:0">${X('jGmN')}</p>`:''}`:''}
+  <div class="row"><button type="button" data-j="edit">${X('jEdit')}</button><button type="button" data-j="del" style="color:#B91C1C">${X('jDel')}</button></div>
+  <p class="muted" style="font-size:13px"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:inherit">© OpenStreetMap</a> · <a href="https://project-osrm.org/" target="_blank" rel="noopener" style="color:inherit">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener" style="color:inherit">Fix the map</a></p>`}
+// en route, Google Maps part de la position du moment ; avant, du départ choisi
+function jGmap(d,Q){const e=p=>p.lat.toFixed(6)+','+p.lon.toFixed(6),W=Q.R.filter(r=>!r.done).map(r=>e(jCoin(r.id))),u=new URLSearchParams({api:1,destination:e(jTo(d)),travelmode:'driving',waypoints:W.join('|')});if(!Q.R.some(r=>r.done)&&!d.from.me)u.set('origin',e(d.from));return 'https://www.google.com/maps/dir/?'+u}
+function jMapDraw(d){const at=$('jMapAt');if(!at)return;if(!JMAP){const el=document.createElement('div');el.id='jMap';el.setAttribute('aria-hidden','true');at.replaceWith(el);
+  JMAP=L.map(el,{zoomControl:false,dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,zoomAnimation:false,fadeAnimation:false}).setView([d.from.lat,d.from.lon],10);JMAP.attributionControl.setPrefix(false);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(JMAP);JMAP.g=L.layerGroup().addTo(JMAP)}else at.replaceWith(JMAP.getContainer());
+ const g=JMAP.g.clearLayers(),o=jOrder(d),P_=[d.from,...o.map(jCoin),jTo(d)].map(p=>[p.lat,p.lon]),mk=(p,h,z)=>L.marker(p,{interactive:false,keyboard:false,zIndexOffset:z,icon:L.divIcon({className:'',html:h,iconSize:[28,28],iconAnchor:[14,14]})}).addTo(g);
+ L.polyline(P_,{color:'#0E3B43',weight:3,dashArray:'2 7',lineCap:'round',interactive:false}).addTo(g);mk(P_[0],'<div class="jN h"></div>',0);if(d.to)mk(P_[P_.length-1],'<div class="jN h"></div>',0);
+ o.forEach((id,i)=>mk(P_[i+1],`<div class="jN${d.done[id]?' d':''}">${d.done[id]?'✓':i+1}</div>`,1000-i));JMAP.invalidateSize(false);JMAP.fitBounds(L.latLngBounds(P_),{padding:[28,28],maxZoom:14,animate:false})}
+function jDraw(moved){const el=$('day'),s=J.step,d=J.d,y=moved?0:(el.querySelector('.fMain')||{}).scrollTop||0,i=JSTEPS.indexOf(s);
+ // un coin supprimé entre-temps sort du tour
+ if(s=='tour'){if(!jIds(d).length){J.step='coins';return jDraw(true)}if(!d.D||d.D.k!=jKey(jPts(d))){d.D=jGuess(d);jSort(d)}}
+ const f=document.activeElement,fk=!moved&&f&&el.contains(f)&&f.dataset.j?[f.dataset.j,f.dataset.id]:null,n=d?jIds(d).length:0;
+ const foot=s=='home'?'':s=='tour'?`<button type="button" class="primary" data-j="ok">${X('jOk')}</button>`:s=='coins'&&!jList(d).length?`<button type="button" class="primary" data-j="ok">${F('map')}</button>`:`<button type="button" class="primary" data-j="next">${s=='coins'?n?X(n==1?'jGo1':'jGon',n):X('jGo0'):X('jNext')}</button>`;
+ el.setAttribute('aria-label',X('jT'));
+ el.innerHTML=`<div class="fTop">${i>0||s=='when'&&jNextDays().length?`<button type="button" class="fIc" data-j="prev" aria-label="${X('jBack')}">‹</button>`:'<span class="fIc"></span>'}
+  <div class="fBar" ${i<0?'style="visibility:hidden"':`role="img" aria-label="${X('jStep',i+1+' / 5')}"`}>${JSTEPS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div><button type="button" class="fSkip" data-j="quit">${X('close')}</button></div>
+  <div class="fMain"><div class="fIn">${jBody()}</div></div>${foot?`<div class="fFoot"><div class="fIn">${foot}</div></div>`:''}`;
+ if(s=='tour')jMapDraw(d);
+ el.querySelector('.fMain').scrollTop=y;if(moved)el.querySelector('h1').focus({preventScroll:true});else if(fk){const b=[...el.querySelectorAll('[data-j]')].find(b=>b.dataset.j==fk[0]&&b.dataset.id==fk[1]);if(b)b.focus({preventScroll:true})}
+ if(s=='when'){$('jDe').onchange=e=>{d.dep=e.target.value;delete d.D};$('jBy').onchange=e=>{d.by=e.target.value}}
+ if($('jQ')){let t,q=0;$('jQ').oninput=e=>{clearTimeout(t);const v=e.target.value.trim(),k=++q,out=h=>{if(k==q&&$('jRes'))$('jRes').innerHTML=h};if(v.length<3){out('');return}
+  t=setTimeout(async()=>{try{const R=await findPlaces(v);if(k!=q||!J)return;J.res=R;out(R.map((x,i)=>`<button type="button" data-j="pick" data-id="${i}">${esc(x.name)}</button>`).join('')||`<p class="muted">${X('noRes')}</p>`)}catch(_){out(`<p class="muted">${X('noSearch')}</p>`)}},300)}}
+ if($('jPn'))$('jPn').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();el.querySelector('[data-j=use]').click()}};
+ if(moved&&(s=='coins'||s=='tour'))setTimeout(()=>{if(J&&J.d==d){jWxLoad();if(J.step=='tour')jRoads()}})}
+function jGo(step){J.step=step;J.pick=null;J.res=null;jDraw(true)}
+$('day').onclick=e=>{const b=e.target.closest('button');if(!b||!J)return;const a=b.dataset.j,id=b.dataset.id,d=J.d,i=JSTEPS.indexOf(J.step),keep=()=>{if((S.days||[]).includes(d))save()};
+ const setP=q=>{J.step=='to'?d.to=q:d.from=q;J.pick=null;delete d.D;keep();jDraw()};
+ if(a=='quit'||a=='ok'){const t=a=='ok'&&J.step=='tour';jClose();if(t)toast(X('jSaved'),1800)}
+ if(a=='show')jShow(S.days.find(x=>x.id==id));
+ if(a=='new'){const up=jNextDays();J={step:'when',d:jFresh()};for(let k=0;k<8;k++)if(!up.some(x=>x.date==jDay(k))&&jDay(k)>=J.d.date){J.d.date=jDay(k);break}jDraw(true)}
+ if(a=='prev'){if(J.step=='when'){J={step:'home',d:null};jDraw(true)}else jGo(JSTEPS[i-1])}
+ if(a=='date'){const x=(S.days||[]).find(x=>x!=d&&x.date==id);if(x){jShow(x);return}if(d.date!=id){d.date=id;d.done={};delete d.wx}keep();jDraw()}
+ if(a=='loop')setP(null);
+ if(a=='me'){const s=J,at=J.step;J.seek=true;jDraw();getPos().then(p=>({me:true,name:X('jMe'),lat:p.lat,lon:p.lon}),()=>null).then(q=>{s.seek=false;if(!q)toast(X('posCheck'),3500);else{at=='to'?d.to=q:d.from=q;delete d.D;keep()}if(J==s)jDraw()})}
+ if(a=='home'){const c=jCoin(id);setP({name:c.name,lat:c.lat,lon:c.lon})}
+ if(a=='place'){const q=S.places.find(x=>x.id==id);setP({name:q.name,lat:q.lat,lon:q.lon})}
+ if(a=='pdel'){const q=S.places.find(x=>x.id==id),k=S.places.indexOf(q);S.places.splice(k,1);save();jDraw();undoToast(X('jDelP',q.name),()=>{S.places.splice(k,0,q);save();if(J)jDraw()})}
+ if(a=='pick'){const x=J.res[id];J.pick={ad:x.name,name:x.name.split(',')[0],lat:x.lat,lon:x.lon};jDraw();$('jPn').focus({preventScroll:true});$('jPn').select();$('jPn').scrollIntoView({block:'center'})}
+ if(a=='use'){const q={id:'l'+Date.now(),name:$('jPn').value.trim()||J.pick.name,ad:J.pick.ad,lat:J.pick.lat,lon:J.pick.lon};(S.places=S.places||[]).push(q);save();setP({name:q.name,lat:q.lat,lon:q.lon})}
+ if(a=='coin'){const k=d.ids.indexOf(id);if(k<0&&jIds(d).length>=12){toast(X('jMax'));return}k<0?d.ids.push(id):d.ids.splice(k,1);delete d.done[id];keep();jDraw()}
+ if(a=='wx')jWxLoad(true);
+ if(a=='next'){if(J.step=='from'&&!d.from){toast(X('jPickP'));return}
+  if(J.step!='coins'){jGo(JSTEPS[i+1]);return}if(!jIds(d).length){toast(X('jGo0'));return}
+  d.ids=jIds(d);if(!d.dep)d.dep=jDep(d);if(d.wx){const k=new Set(d.ids.map(x=>jCell(jCoin(x))));Object.keys(d.wx.cells).forEach(x=>{if(!k.has(x))delete d.wx.cells[x]})}
+  S.days=(S.days||[]).filter(x=>x.date>=jDay(-30));if(!S.days.includes(d))S.days.push(d);d.D=jGuess(d);jSort(d);save();J.open=d.date==jDay()?jOrder(d).find(x=>!d.done[x])||null:null;jGo('tour')}
+ if(a=='mode'){d.mode=id;jSort(d);save();jDraw()}
+ if(a=='open'){J.open=J.open==id?null:id;jDraw()}
+ if(a=='less'||a=='more'){d.dur[id]=Math.max(15,Math.min(720,(d.dur[id]||JDUR)+(a=='more'?15:-15)));save();jDraw()}
+ if(a=='up'||a=='down'){const o=jOrder(d),k=o.indexOf(id),q=k+(a=='up'?-1:1);if(q<0||q>=o.length||d.done[o[q]])return;[o[k],o[q]]=[o[q],o[k]];d.order=o;d.mode='mine';save();jDraw()}
+ if(a=='off'){const was={ids:[...d.ids],order:[...d.order],D:d.D};d.ids=d.ids.filter(x=>x!=id);J.open=null;const s=J;undoToast(jCoin(id).name+' · '+X('jOff'),()=>{Object.assign(d,was);save();if(J==s){J.step='tour';jDraw()}},X('undo'));save();jDraw();if(jIds(d).length)jRoads()}
+ if(a=='done'){d.done[id]=Date.now();d.order=jOrder(d);J.open=d.order.find(x=>!d.done[x])||null;save();jDraw()}
+ if(a=='undone'){delete d.done[id];save();jDraw()}
+ if(a=='see')openCoin(id);
+ if(a=='edit')jGo('coins');
+ if(a=='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=X('sure');return}S.days=S.days.filter(x=>x!==d);save();J.d=null;jClose();toast(X('jDelD'))}};
+// le tour ouvert suit l'heure ; au retour dans l'app, la météo de plus d'une heure est redemandée
+const jTick=()=>{if(J&&J.step=='tour'&&!document.hidden&&!sheet.classList.contains('open')&&!$('day').querySelector('[data-sure]')){jDraw();jWxLoad();jRoads()}};
+setInterval(jTick,60000);document.addEventListener('visibilitychange',jTick);
+$('bDay').onclick=()=>{menu(false);jOpen()};
+
 applyProfile();
 
 draw();badge();setFollow(true);setView(S.view||'coins');receiveCoin();cloudStart();
