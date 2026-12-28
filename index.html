@@ -733,7 +733,7 @@ function lureOf(t){const r={name:'',cm:null,color:'',heard:'',rest:t};
   if(/ \d/.test(b)){left=b+left;seg=a}else seg=a+b}
  // taille du leurre dite après une virgule : « shad jaune, 15 cm » alors que le poisson a déjà la sienne
  r.rest=t.slice(0,st)+' , '+left+' ';
- if(!r.cm){const N=[...r.rest.matchAll(/ (\d{1,3}) ?(?:cm|centim\S*)(?= )/g)];if(N.length>1){const s=N.reduce((a,b)=>+b[1]<+a[1]?b:a);r.cm=+s[1];r.rest=r.rest.replace(s[0],' ')}}
+ if(!r.cm){const N=[...r.rest.matchAll(/ (\d{1,3}(?:\.\d)?) ?(?:cm|centim\S*)(?= )/g)];if(N.length>1){const s=N.reduce((a,b)=>+b[1]<+a[1]?b:a);r.cm=+s[1];r.rest=r.rest.replace(s[0],' ')}}
  seg=seg.replace(/ +/g,' ').trim();
  let br='';m=(' '+seg+' ').match(/ (?:de |van |du )?(?:chez|la marque|marque|het merk|merk|van|from|by|von|de) (.+?) $/);
  if(m){const w=m[1].split(' '),b=knownIn(w,false);if(b&&b.i==0){br=w.join(' ')}else if(/chez|marque|merk/.test(m[0]))br=m[1];
@@ -742,6 +742,7 @@ function lureOf(t){const r={name:'',cm:null,color:'',heard:'',rest:t};
   if(c&&low.trim()!=c){r.color=up(c);seg=low.slice(0,-c.length-2).trim()}else if(n){r.color=up(NLCOL[n]);seg=low.slice(n.length+2).trim()}}
  if(r.color.toLowerCase()=='fire tiger'||r.color.toLowerCase()=='motor oil')r.color=r.color.replace(/ ./,x=>x.toUpperCase());
  seg=seg.replace(/^(?:un|une|le|la|een|the|a) /,'').replace(/ (?:de|en|van|in|met|avec)$/,'').replace(/^d'/,'').trim();
+ r.color=r.color.replace(/(?: (?:un|une|een|a|ein|eine|de|en|in|c'est|het is))+$/i,'');
  r.heard=[br,seg].filter(Boolean).join(' ');
  r.name=nameFix(r.heard);return r}
 // nom entendu → nom correct : d'abord ce que le pêcheur a déjà corrigé, puis les noms connus
@@ -760,12 +761,12 @@ const NLNUM=(()=>{const m={},u=['','een','twee','drie','vier','vijf','zes','zeve
  const b={...m};u.forEach((w,i)=>{if(i)b[w]=i});m.honderd=100;for(const w in b){m['honderd'+w]=100+b[w];m['honderden'+w]=100+b[w]}return m})();
 const nlDigits=t=>t.replace(/honderd\s+(en\s+)?(?=[a-zë])/gi,(x,_,i,s)=>{const w=(s.slice(i+x.length).match(/^[a-zë]+/i)||[''])[0].toLowerCase().replace(/ë/g,'e');return NLNUM['honderd'+w]?'honderd':x}).replace(/[a-zë]+/gi,w=>NLNUM[w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')]||w);
 const NOTNAME=/^(een|de|het|mijn|mooie|grote|kleine|dikke|nieuwe|weer|nog|vangst|gevangen|ik|nu|hier|net|eerste|tweede|derde|laatste|vandaag|ja|oké|ok|dit|dat|was|is|met|en|van|wat|flinke|leuke)$/i;
-function parse(txt){if(vLang().startsWith('fr'))txt=txt.replace(/(^|[\s,])broch(?:er|ers|é|és|ée|ez|ait|e|es|ette|ettes)(?=[\s,.]|$)/gi,'$1brochet').replace(/(^|[\s,])cendres?(?=[\s,.]|$)/gi,'$1sandre').replace(/(^|[\s,])(?:ah|bah|ben|bon|alors|donc|voilà|enfin|euh+|heu+)(?=[\s,.]|$)/gi,'$1');if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?;](?!\d)/g,' , ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
+function parse(txt){if(vLang().startsWith('fr'))txt=txt.replace(/(^|[\s,])broch(?:er|ers|é|és|ée|ez|ait|e|es|ette|ettes)(?=[\s,.]|$)/gi,'$1brochet').replace(/(^|[\s,])cendres?(?=[\s,.]|$)/gi,'$1sandre').replace(/(^|[\s,])(?:ah|bah|ben|bon|alors|donc|voilà|enfin|euh+|heu+|hem+|hum+|tout simplement)(?=[\s,.]|$)/gi,'$1').replace(/(?:avec )?quel(?:le)? leurre[ ,?]*(?:c'est|c'était)?[ ,]*(?:avec)?[ ,]*(?=\S)/gi,'avec ').replace(/colo\S+[ ,.]*c'est (?:le |un )?(?:colo\S+ )?/gi,'coloris ').replace(/c'est (?:le |un )?(?=coloris )/gi,'');txt=decims(txt);if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?;](?!\d)/g,' , ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
  // le leurre d'abord, puis l'espèce et la taille du poisson dans le reste de la phrase
  const pre="(?: (?:et|en|and|und|puis|weer|ik|heb|hem|haar|is|was|il a été|été|on l'a|je l'ai|poisson|vis|ist|wurde))*",cut=w=>{const m=t.match(new RegExp(pre+' (?:'+w+')(?= )'));if(m)t=t.replace(m[0],' , ');return !!m};
  if(cut("(?:pas|niet|nicht|not) (?:relâch\\S*|relach\\S*|teruggezet|zurückgesetzt|released)|gardée?|conservée?|meegenomen|gehouden|mitgenommen|behalten|kept"))r.rel=false;else if(cut("relâch\\S*|relach\\S*|remise? à l'eau|no[ -]?kill|teruggezet|terug gezet|losgelaten|vrijgelaten|zurückgesetzt|freigelassen|released|catch and release"))r.rel=true;
  const l=lureOf(t),rest=l.rest+' ',sp=[...SPECIES].sort((a,b)=>b[0].length-a[0].length).find(([k])=>rest.includes(' '+k));r.sp=sp?sp[1]:'Brochet';r.spOk=!!sp;
- const num=x=>x.match(/(\d{2,3})\s*(cm|centim)/)||x.match(/ (\d{2,3})(?=[ ,])/);
+ const num=x=>x.match(/ (\d{2,3})(?:\.\d)?\s*(cm|centim)/)||x.match(/ (\d{2,3})(?:\.\d)?(?=[ ,])/);
  const mt=rest.match(/ (1|een|één|un)(?:[.,](\d{1,2}))?\s*(?:m|meter|mètre)(?:\s+(?:en\s+)?(\d{1,2}|een|twee|drie|vier|vijf|zes|zeven|acht|negen))?(?=[ ,])/);if(mt&&mt[3]&&!+mt[3])mt[3]=NLNUM[mt[3]]||['een','twee','drie','vier','vijf','zes','zeven','acht','negen'].indexOf(mt[3])+1;
  let cm=num(rest);if(mt)r.cm=100+(mt[2]?+mt[2].padEnd(2,'0'):+(mt[3]||0));else if(cm)r.cm=+cm[1];
  else if(l.cm>=30){r.cm=l.cm;l.cm=null}
@@ -795,7 +796,7 @@ function stopRec(){if(rec){rec.mute();rec.off()}}
 // micro : il reste ouvert pendant les silences. Safari coupe l'écoute après une petite pause : on la relance et on garde ce qui est déjà dit.
 // h.text(phrase), h.state('wait'|'on'|'off')
 const VQUIET=45e3; // sans un mot pendant ce temps, le micro se coupe
-function glue(a,b){return !a?b:!b?a:a+(/(?:^| )(?:le|la|les|un|une|de|du|des|en|à|avec|chez|coloris|couleur|the|of|a|with|in|colou?r|de|het|een|met|van|kleur|der|die|das|ein|mit|von|farbe|\d+)$/i.test(a)||/^(?:cm|centim|en |de |du |chez |of |van |in |von )/i.test(b)?' ':', ')+b}
+function glue(a,b){return !a?b:!b?a:a+(/(?:^| )(?:le|la|les|un|une|de|du|des|en|à|avec|chez|coloris|couleur|the|of|a|with|in|colou?r|de|het|een|met|van|kleur|der|die|das|ein|mit|von|farbe|\d+)$/i.test(a)||/^(?:cm|centim|et demi|virgule|komma|en (?:een )?hal|en |de |du |chez |of |van |in |von )/i.test(b)?' ':', ')+b}
 function listen(h){const SR=hasV();stopRec();if(!SR){toast(vt('kb'),3000);return null}
  let kept='',live='',on=true,r=null,t0=0,ev=0,said=Date.now(),fast=0,got=false,st='';
  const N=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim(),state=s=>{if(s!=st){st=s;h.state(s)}},out=()=>h.text(glue(kept,live));
@@ -820,6 +821,16 @@ function listen(h){const SR=hasV();stopRec();if(!SR){toast(vt('kb'),3000);return
  // nouvelle phrase, sans fermer le micro
  const cut=()=>{said0=true;kept=live='';said=Date.now();fast=0;drop();go()};
  const me_=rec={off,cut,mute(){h.text=()=>{}}};state('wait');go();return me_}
+// nombres à virgule : « 3,5 », « 3 virgule 5 », « trois centimètres et demi », « drie en een halve centimeter » → 3.5
+const N12={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,een:1,één:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,eins:1,zwei:2,drei:3,fünf:5,sechs:6,sieben:7,neun:9,zehn:10,zwölf:12,one:1,two:2,three:3,four:4,five:5,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+function decims(t){const W=Object.keys(N12).join('|'),U='cm|centim\\S*|zentimeter\\S*',H="et demie?|en (?:een )?hal(?:f|ve)|und (?:ein )?halb\\S*|and a half",g=(x,f)=>{t=t.replace(new RegExp(x,'gi'),f)};
+ g('(\\d),(?=\\d)','$1.');
+ g(`(^|[\\s,])(${W})(?=\\s+(?:virgule|komma|point|${U}|${H})(?=[\\s,.]|$))`,(m,a,w)=>a+N12[w.toLowerCase()]);
+ g(`(virgule|komma|point)\\s+(${W})(?=[\\s,.]|$)`,(m,a,w)=>a+' '+N12[w.toLowerCase()]);
+ g('(\\d)\\s+(?:virgule|komma|point)\\s+(\\d)(?!\\d)','$1.$2');
+ g(`(^|[\\s,])(zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)einhalb(?=[\\s,.]|$)`,(m,a,w)=>a+N12[w.toLowerCase()]+'.5');
+ g('(^|[\\s,])anderhalve?(?=[\\s,.]|$)','$11.5');
+ g(`(^|[\\s,])(\\d{1,3})(\\s*(?:${U}))?\\s+(?:${H})(?=[\\s,.]|$)`,(m,a,n,u)=>a+n+'.5'+(u||''));return t}
 // ===== écran du micro : toute la prise d'un coup d'œil =====
 let VS=null; // {aim : case à dire, base : ce qui était rempli avant, old : texte déjà dit, live}
 const VSL={fr:['leurre ','coloris '],nl:['kunstaas ','kleur '],de:['Köder ','Farbe '],en:['lure ','colour ']};
@@ -839,7 +850,7 @@ function vsOpen(){if(!hasV()){toast(vt('kb'),3000);$('vTxt').focus();return}if(d
   if(b.dataset.r){const v=b.dataset.r=='1';CF.rel=CF.rel===v?null:v;vsBase(null);cfShow()}
   else if(b.dataset.l){lurePick(b.dataset.l);vsBase(null);cfShow()}
   else if(a=='x'){vsClose();cfHand(false)}else if(a=='hand'){vsClose();cfHand(true)}else if(a=='ok')cfSave();else if(a=='mic'){if(rec)rec.off();else vsBase(null,true)}
-  else if(a)vsBase(VS.aim==a?null:a,true)};
+  else if(a)vsBase(a,true)};
  vsBase(null,true)}
 // ce qui est rempli est acquis ; la suite s'ajoute, ou remplit la case touchée
 function vsBase(aim,go){VS.aim=aim;VS.base=cfVal();VS.old=VS.base.note.trim();VS.live='';if(rec)rec.cut();else if(go)vsMic();vsDraw()}
@@ -852,7 +863,7 @@ function vsSay(t){const a=VS.aim,V=VSL[vLang().slice(0,2)]||VSL.fr,clean=t.repla
  if(a=='cLu'){const r=parse('brochet avec le leurre '+clean);if(r.lure){v.cLu=r.lure;v.cLc=r.lcm||v.cLc;v.cCo=r.lcol||v.cCo;CF.heard=r.heard;CF.said=r.lure}if(r.rel!=null)v.rel=r.rel;v.note=note(V[0]+clean)}
  if(a=='cCo'){const x=clean.replace(/^(?:coloris|colori|couleur|kleur|farbe|colou?r)[ ,]+/i,''),r=parse('brochet avec le leurre shad coloris '+x);v.cCo=r.lcol||x;if(r.rel!=null)v.rel=r.rel;v.note=note(V[1]+x)}
  if(a=='cCm'){const r=parse(t);if(r.cm)v.cCm=r.cm;if(r.spOk)v.cSp=r.sp;if(r.rel!=null)v.rel=r.rel;v.note=note(t)}
- if(a=='cLc'){const s=nlDigits(t.toLowerCase()),m=s.match(/\d{1,2}(?:[.,]\d)?/),w=s.split(/\s+/).map(y=>['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'].indexOf(y)+1).find(Boolean);if(m||w)v.cLc=m?m[0].replace(',','.'):w;v.note=note(V[0]+t)}
+ if(a=='cLc'){const s=decims(nlDigits(t.toLowerCase())),m=s.match(/\d{1,2}(?:[.,]\d)?/),w=s.split(/\s+/).map(y=>['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'].indexOf(y)+1).find(Boolean);if(m||w)v.cLc=m?m[0].replace(',','.'):w;v.note=note(V[0]+t)}
  cfSet(v)}
 function vsDraw(){const el=$('vs');if(!VS||!CF||!el)return;const q=s=>el.querySelector(s),val=id=>{const i=$(id),v=i.value.trim();return !v?'':id=='cSp'?spName(v):id=='cCm'||id=='cLc'?String(v).replace('.',dec(1.5)[1])+' cm':v};
  el.querySelectorAll('.vC[data-v]').forEach(b=>{const v=val(b.dataset.v),aim=VS.aim==b.dataset.v;b.classList.toggle('ok',!!v);b.classList.toggle('aim',aim);b.setAttribute('aria-pressed',aim);b.querySelector('b').textContent=v||(aim?X('vsNow'):X('cfSay'))});
