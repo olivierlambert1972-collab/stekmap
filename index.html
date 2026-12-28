@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #side button.on{background:var(--acc);color:#fff}
 #side svg{width:26px;height:26px}
 #bar{position:fixed;left:10px;right:10px;bottom:calc(var(--sb) + 10px);z-index:500}
-#bar>div{display:none;gap:8px}.m-home #navH,.m-fish #navF,.m-pro #navP{display:grid}#navF{grid-template-columns:2.1fr 1fr 1fr}#navP{grid-template-columns:1.7fr 1fr 1fr}
+#bar>div{display:none;gap:8px}.m-home #navH,.m-fish #navF,.m-pro #navP{display:grid}#navF{grid-template-columns:1.6fr 1fr 1fr 1fr}#navP{grid-template-columns:1.7fr 1fr 1fr}
 #bar svg{width:26px;height:26px;flex:none}#bar button{min-width:0;line-height:1.1}
 #navH{background:#fff;border-radius:22px;box-shadow:0 4px 18px #0004;padding:6px;gap:0!important}
 #navH button,#bPrev button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border-radius:16px;min-height:62px;padding:0 2px;font-size:14px;font-weight:600}#navH button.go,#bPrev button.go{background:var(--acc);color:#fff;font-weight:700}
@@ -70,6 +70,10 @@ input[type=text],input[type=number],input[type=email],input[type=password],texta
 .dot{width:14px;height:14px;border-radius:50%;flex:none}
 .catch{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.catch small{color:var(--mute)}
 .mic{width:96px;height:96px;border-radius:50%;background:var(--acc);color:#fff;margin:6px auto;display:flex;align-items:center;justify-content:center}
+.cMic{scroll-margin-top:44px;display:flex;align-items:center;gap:14px;margin:12px 0}.cMic .mic{width:84px;height:84px;margin:0;flex:none}.cMic b{font-size:17px;line-height:1.25}.cMic p{margin:4px 0 0}
+.cBig{position:relative}.cBig>img{width:100%;height:170px;object-fit:cover;border-radius:18px;display:block}.cBig button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;padding:0;background:#fff;box-shadow:0 2px 8px #0005}.cTh{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.cTh button{flex:none;padding:0;width:60px;height:60px;border-radius:14px;border:3px solid transparent;overflow:hidden}.cTh button.on{border-color:var(--acc)}.cTh img{width:100%;height:100%;object-fit:cover;display:block}#cPic{margin-top:10px}#cPic .row{margin:8px 0}#cPic p{margin:6px 0 0}.cCam{display:flex;align-items:center;justify-content:center;gap:8px}.cCam svg{width:24px;height:24px}.cKp{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 0;font-size:16px}.cKp input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--ok)}
+.cG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cF{border:2px dashed #A9B8AC;border-radius:16px;padding:8px 10px 10px;min-width:0}.cF.ok{border:2px solid var(--ok)}.cF label,.cL{margin:0 0 4px;display:block}.cF.ok>label::after,.cF.ok>.cL::after{content:' ✓';color:var(--ok);font-weight:700}.cF .cG{margin-top:8px}.cW{grid-column:1/-1}.cR{display:flex;gap:8px}.cR button{flex:1;border:2px solid transparent}.cR button.on{background:#fff;border-color:var(--ok);color:var(--ok)}#cMy:empty{display:none}#cMy{margin:8px 0 0}
+#sheet select{width:100%}
 .mic.rec{animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px #c2410c33}}
 .muted{color:var(--mute);font-size:14px}
@@ -217,10 +221,11 @@ input[type=time]{width:100%;min-height:52px;border:1px solid var(--line);border-
 </div>
 <div id="bar">
  <div id="navH"></div>
- <div id="navF"><button class="primary" id="bCatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span data-x="nCatchV"></span></button><button id="bAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg><span data-x="nSpot"></span></button><button id="bPause"></button></div>
+ <div id="navF"><button class="primary" id="bCatch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/></svg><span data-x="nCatch"></span></button><button id="bVoice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span data-x="nVoice"></span></button><button id="bAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg><span data-x="nSpot"></span></button><button id="bPause"></button></div>
  <div id="navP"><button class="primary" id="bProHere"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1.1M12 14v.01"/></svg><span data-x="proHere"></span></button><button id="bProL"><span class="nI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b id="nPro"></b></span><span data-x="pro"></span></button><button id="bProX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-x="proQuit"></span></button></div>
 </div>
-<div id="plusM"><button data-n="catch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span><span data-i="catch"></span><small data-i="catchS"></small></span></button><button data-n="spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg><span><span data-x="nSpot"></span><small data-i="addS"></small></span></button></div>
+<input id="cPh" type="file" accept="image/*" capture="environment" hidden><input id="cGa" type="file" accept="image/*" multiple hidden>
+<div id="plusM"><button data-n="catch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/></svg><span><span data-x="nCatch"></span><small data-x="nCatchS"></small></span></button><button data-n="voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg><span><span data-x="nVoiceT"></span><small data-x="nVoiceS"></small></span></button><button data-n="spot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg><span><span data-x="nSpot"></span><small data-i="addS"></small></span></button></div>
 <button id="plus" data-ia="nPlus" aria-expanded="false" aria-controls="plusM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <button id="legend" data-ia="a_leg" aria-label="Légende, toucher pour masquer ou afficher les zones"><span><i id="lgM" style="background:#1D4ED8">✓</i><b data-i="lgMine" style="font-weight:500">Tes permis</b></span><span><i id="lgO" style="background:#EA580C">✕</i><b data-i="lgOther" style="font-weight:500">Autre organisation</b></span><span><i style="background:#7DD3FC;color:#0E3B43">–</i><b data-i="lgNone" style="font-weight:500">Non attribuée</b></span><span id="lgP" hidden><i style="background:#FACC15;color:#14201B">?</i><b data-x="pro" style="font-weight:500"></b></span><span id="lgD" hidden><i id="dBar"></i><b><span data-x="depLo"></span><span data-x="depHi"></span></b><small data-x="depNav"></small></span></button>
 <div id="mScrim"></div>
@@ -266,6 +271,13 @@ de:{"close":"Schließen","cancel":"Abbrechen","save":"Speichern","del":"Löschen
 en:{"close":"Close","cancel":"Cancel","save":"Save","del":"Delete","sure":"Tap again to confirm","name":"Name","note":"Note","posCheck":"Position not found. Check that location access is allowed.","followOff":"Following paused: tap the target to follow you again","orgOther":"Other organisation","access":"Being allowed to fish a water does not give you the right to walk on the land around it: ask the owner and follow the signs.","canFish":"You can fish here","permOff":" · permit not active","zoneSrc":"Official outline of the water, coloured from the VISplanner and Groot Rotterdam maps of December 2026. If in doubt, check the official app.","grMap":"Groot Rotterdam map","watOff":"Waters not available offline","watShow":"Waters shown","watHide":"Waters hidden","depNav":"Indicative, not for navigation","svHint":"Tap a road along the water for Street View","svApp":"Street View (Google Maps app)","svWeb":"Street View (web)","sv":"Street View","svNote":"Google Maps opens outside StekMap. To come back: tap “◀ StekMap” at the very top left of the screen, or reopen StekMap.","saveSpot":"Save this spot","never":"never","camp":"Base camp","yourP":"✓ Your permits · ","otherP":"✕ Other organisation","noZone":"Water not assigned or unknown","shared":"Shared","go":"Directions","chk":"Checked today","lastChk":"Last VISplanner check: ","reChk":" · check again","cHere":"Catches here","noCatch":"No catches yet.","addC":"+ Catch here","shareC":"Share this spot","moveC":"Move here (GPS)","saved":"Saved","moved":"Spot moved to your position","noPos":"Position not found","newC":"New spot","nameMic":"Name (your keyboard's microphone works too)","nameEx":"E.g. Ditch behind the farm","noteEx":"Width, access, parking…","seek":"Finding your position…","noPosTip":"Position not found. Tip: press and hold the map to place a spot.","myC":"My spots","paste":"Paste a spot link you received","backup":"Backup","backupS":"Your data stays on this phone. Export it to keep a copy or move it to your computer.","exp":"Export","imp":"Import","pasteP":"Paste the link you received here:","noLink":"No spot link found","impOk":"Import complete","badFile":"File not recognised","c1":"{0} catch","cn":"{0} catches","stop":"stop","h":"h","sesOn":"Session started. Keep the app open to track your route.","sesEnd":"End the session?","dur":"Duration","dist":"On foot","catches":"Catches","begin":"Start","cont":"Continue","end":"End","sesSaved":"Session saved","session":"Session","youAt":"You are at ","noRes":"Nothing found","noSearch":"Search unavailable, try again","lnkExp":"Link expired","lnkExpS":"This confirmation link is no longer valid. Sign in again in the app and, if needed, create your account again to get a new link.","adrOk":"Address confirmed","adrOkS":"Your StekMap account is active. Go back to the StekMap app on your home screen and tap ‘Sign in’ under Profile › Account.","badLink":"Invalid spot link","shC":"Shared spot","shBy":"Shared by {0}","dup":" · you already have a spot here: ‘{0}’","addMy":"Add to my spots","noThx":"No thanks","added":"Spot added","v_people":"chosen friends","v_friends":"all my friends","v_public":"everyone","eCred":"Wrong e-mail or password","eConf":"First confirm your e-mail address (link in the e-mail), then sign in again","eExists":"This account already exists: tap ‘Sign in’","eClosed":"Sign-up is not open to everyone yet: confirmation e-mails are still being set up","eRate":"Too many attempts, wait a minute","ePw":"Password too weak (at least 6 characters)","eSrv":"Server error","sesExp":"Signed out: sign in again under Profile › Account","notIn":"not signed in","err":"error ","srv":"Server: ","aFriend":"a friend","pub":" · public","shTxt":"Fishing spot ‘{0}’: open this link to add it in StekMap:","copied":"Link copied: paste it into WhatsApp","copyP":"Copy this link:","shT":"Share ‘{0}’","sendL":"Send a link (WhatsApp, text…)","sendLS":"The link works for everyone, even without an account.","min18":"Sharing through an account is for people aged 18 and over.","needIn":"To share with your friends or groups in the app, sign in under Profile › Account.","signIn":"Sign in","who":"Who sees this spot in the app?","w_private":"Only me","w_people":"Chosen friends","w_friends":"All my friends","w_public":"Everyone","friends":"Friends","groups":"My groups","needFr":"First add friends with their code: Profile › Account › My friends and groups.","backC":"‹ Back to the spot","n_private":"The spot stays on your phone only.","n_people":"Only the ticked friends and groups see it.","n_friends":"All friends on your list see it, including those you add later.","n_public":"All StekMap users see it, with your name.","tick":"Tick at least one friend or group","privAgain":"The spot is private again","fail":"Failed: ","shStale":"Sharing not updated: ","acc18":"Accounts and sharing are for people aged 18 and over.","accWhy":"With an account you share spots with your friends and groups. Your private spots stay on your phone.","mail":"E-mail","pw":"Password (at least 6 characters)","pwShow":"Show password","pwHide":"Hide password","signUp":"Create account","inAs":"Signed in: ","code":"Your friend code: ","codeS":"Give it to your friends so they can add you.","frGr":"My friends and groups","signOut":"Sign out","badMail":"This e-mail address is not valid","pwMin":"Password: at least 6 characters","inOk":"Signed in","upOk":"Account created","last":"Last step: confirm your e-mail address","last1":"An e-mail from StekMap has been sent to {0}. Check your spam folder too.","last2":"Tap the link in the e-mail, then come back here and tap ‘Sign in’.","outOk":"Signed out","addFr":"Add a friend with their code","add":"Add","noName":"No name","remove":"Remove","noFr":"No friends yet.","grName":"Group name","create":"Create","nobody":"Nobody yet","addToGr":"Add a friend to the group","addDots":"+ Add…","inGr":"Groups I belong to","m1":"{0} member","mn":"{0} members","leave":"Leave","grAdded":"Added to the group","code6":"The code has 6 characters","codeBad":"unknown code","codeOwn":"that is your own code","frAdded":"Friend added","sureQ":"Sure?","frGone":"Friend removed","grNew":"Group created","grDel":"Group deleted","grLeft":"You left the group","moons":"new moon,waxing crescent,first quarter,waxing gibbous,full moon,waning gibbous,last quarter,waning crescent","dirs":"N,NE,E,SE,S,SW,W,NW","clear":"clear","cloudy":"cloudy","overc":"overcast","hours":"before 7:00,7 – 10,10 – 13,13 – 16,16 – 19,after 19:00","down":"falling","stable":"steady","up":"rising","phAdd":"{0} added","phNoGps":" · {0} without GPS position: placed at your position","phImp":"{0} imported","badCatch":"Catch file not recognised","nr":" · no. ","th_polder":"Polder","th_nuit":"Night","th_roseau":"Reed","th_brochet":"Pike","colon":": ","a_loc":"My position","a_qx":"Clear search","a_view":"Display","a_leg":"Legend, tap to hide or show the waters","gmT":"My Google Maps places","gmS":"Your saved places in Google Maps can become StekMap spots. Google gives you a file and we guide you step by step.","gmGo":"Guide me step by step","gmHave":"I already have the file","gmH":"Import my Google Maps places","gm1":"Open the Google page","gm1s":"Sign in with the Google account you use in Maps.","gm1b":"Open Google","gm2":"Check the two boxes","gm2s":"‘Saved’ and ‘Maps (your places)’ should be ticked, and nothing else. If not, tap ‘Deselect all’ and tick these two.","gm3":"Request the file","gm3s":"Tap ‘Next step’, then ‘Create export’. Don't change anything else.","gm4":"Wait for Google's e-mail","gm4s":"It usually arrives within a few minutes. You can close StekMap in the meantime.","gm5":"Download the file","gm5s":"Tap the download button in the e-mail. On an iPhone, the file goes to the Files app, Downloads folder. No need to open or unzip it.","gm6":"Give the file to StekMap","gm6s":"Come back here through the menu › Spots from Google Maps and choose the file that starts with ‘takeout’.","gmPick":"Choose the file","gmMy":"Are your spots in Google My Maps? On a computer, open your map, menu ⋮, choose Export to KML/KMZ, then pick that file here.","gmPriv":"The file is read on your phone and is not sent anywhere.","gmBack":"‹ Back to profile","gmRead":"Reading the file…","gmBad":"I don't recognise this file. Choose the one from Google, it starts with ‘takeout’.","gmZip":"This phone can't open this file directly. Tap it first in the Files app, then choose a file from the resulting folder here.","gmNone":"No new places in the Netherlands to import.","gmWhich":"Which ones are fishing spots?","gmNear":"Next to a known water","gmOther":"Other places","gmAll":"Tick all","gmNo":"Untick all","gmAdd":"Add ({0})","gmDone1":"{0} spot added","gmDonen":"{0} spots added","gmDup":"Already in your spots: {0}.","gmOut":"Outside the Netherlands: {0}.","gmLost":"No position in Google's file, add these by hand: {0}","gmPin":"Google pin","poiT":"Nearby","poiRamp":"Boat ramps","poiShop":"Tackle shops","poiRamp1":"Boat ramp","poiShop1":"Tackle shop","poiMe":"Closest to your position","poiMap":"Closest to the centre of the map","poiLoad":"Looking for boat ramps…","poiErr":"List unavailable right now. Check your connection and try again in a minute.","poiShow":"Show on map","poiHide":"Hide from map","poiSave":"Save as a spot","poiFree":"free","poiFee":"paid","poiCust":"customers only","poiNote":"Check access and price on site.","poiNoteS":"Check opening hours before you go.","poiBack":"‹ Back to the list","phRep":"Replace photo","phDel":"Delete photo","phAddC":"Add a photo","phGone":"Photo deleted, the catch is kept","phNew":"Photo replaced","phOk":"Photo added","phBad":"Photo can't be read, try another one","a_menu":"Menu","mLog":"Catch log","mStat":"Statistics","statNo":"No catches yet. Your statistics will fill in with your catch log.","mMap":"On the map","mSat":"Satellite view","mDep":"Depths","mDepS":"Holes and shallows, when you zoom in","mWat":"Fishing waters","depLo":"Shallow","depHi":"Hole","svOpen":"Street View","svBack":"Back to StekMap","svGrey":"Black or grey picture? There is no Street View here: go back and tap a closer road.","cGone":"Catch deleted","undo":"Undo","depZoom":"Zoom in on a big river or lake to see the depths","depErr":"Depths not available right now"}};
 // textes de la barre du bas, du bouton +, de la prospection et du choix des boutons
 Object.entries({"fr":{"nDay":"Préparer","nPro":"Prospecter","nFish":"Pêcher","nLog":"Carnet","nStat":"Stats","nSpot":"Coin ici","nCatch":"Prise","nCatchV":"Prise à la voix","nPlus":"Ajouter une prise ou un coin","proHere":"À prospecter ici","proQuit":"Quitter","proHint":"Touche l'eau pour poser un coin à prospecter","mFind":"Chercher un lieu","mFish":"Démarrer une session","mImp":"Importer","mGm":"Coins de Google Maps","mPh":"Prises depuis des photos","mApp":"Réglages","mNav":"Choisir mes boutons","mNavS":"La barre du bas, à ta façon","navH":"Mes boutons","navS":"Choisis ce que tu veux en bas de la carte. Ce que tu enlèves reste dans le menu ou sous le bouton +.","navN":"Bouton {0}","navE":"Vide","navR":"Remettre comme au début","navMin":"Garde au moins un bouton","autoOn":"Session démarrée avec ta prise","autoNo":"Pas de session","autoIn":"démarre ta session","autoEnd":"Session d'avant terminée à {0}. Elle est dans ton carnet.","bkCat":"Importer des prises (fichier)"},"nl":{"nDay":"Plannen","nPro":"Verkennen","nFish":"Vissen","nLog":"Logboek","nStat":"Cijfers","nSpot":"Stek hier","nCatch":"Vangst","nCatchV":"Vangst inspreken","nPlus":"Vangst of stek toevoegen","proHere":"Hier verkennen","proQuit":"Stoppen","proHint":"Tik op het water om een stek om te verkennen te plaatsen","mFind":"Plaats zoeken","mFish":"Sessie starten","mImp":"Importeren","mGm":"Stekken uit Google Maps","mPh":"Vangsten uit foto's","mApp":"Instellingen","mNav":"Mijn knoppen kiezen","mNavS":"De balk onderaan, zoals jij wilt","navH":"Mijn knoppen","navS":"Kies wat je onder de kaart wilt. Wat je weghaalt, blijft in het menu of onder de knop +.","navN":"Knop {0}","navE":"Leeg","navR":"Terug naar de standaard","navMin":"Houd minstens één knop over","autoOn":"Sessie gestart met je vangst","autoNo":"Geen sessie","autoIn":"start je sessie","autoEnd":"Vorige sessie gestopt om {0}. Je vindt haar in je logboek.","bkCat":"Vangsten importeren (bestand)"},"de":{"nDay":"Planen","nPro":"Erkunden","nFish":"Angeln","nLog":"Fangbuch","nStat":"Statistik","nSpot":"Spot hier","nCatch":"Fang","nCatchV":"Fang einsprechen","nPlus":"Fang oder Spot hinzufügen","proHere":"Hier erkunden","proQuit":"Beenden","proHint":"Tippe auf das Wasser, um einen Spot zum Erkunden zu setzen","mFind":"Ort suchen","mFish":"Session starten","mImp":"Importieren","mGm":"Spots aus Google Maps","mPh":"Fänge aus Fotos","mApp":"Einstellungen","mNav":"Meine Tasten wählen","mNavS":"Die Leiste unten, wie du sie willst","navH":"Meine Tasten","navS":"Wähle, was du unter der Karte haben willst. Was du entfernst, bleibt im Menü oder unter der Taste +.","navN":"Taste {0}","navE":"Leer","navR":"Auf Standard zurücksetzen","navMin":"Behalte mindestens eine Taste","autoOn":"Session mit deinem Fang gestartet","autoNo":"Keine Session","autoIn":"startet deine Session","autoEnd":"Vorige Session um {0} beendet. Du findest sie im Fangbuch.","bkCat":"Fänge importieren (Datei)"},"en":{"nDay":"Plan","nPro":"Scout","nFish":"Fish","nLog":"Log","nStat":"Stats","nSpot":"Spot here","nCatch":"Catch","nCatchV":"Catch by voice","nPlus":"Add a catch or a spot","proHere":"Scout here","proQuit":"Quit","proHint":"Tap the water to add a spot to scout","mFind":"Find a place","mFish":"Start a session","mImp":"Import","mGm":"Spots from Google Maps","mPh":"Catches from photos","mApp":"Settings","mNav":"Choose my buttons","mNavS":"The bottom bar, your way","navH":"My buttons","navS":"Choose what you want below the map. Whatever you remove stays in the menu or under the + button.","navN":"Button {0}","navE":"Empty","navR":"Back to default","navMin":"Keep at least one button","autoOn":"Session started with your catch","autoNo":"No session","autoIn":"starts your session","autoEnd":"Previous session ended at {0}. It is in your log.","bkCat":"Import catches (file)"}}).forEach(([l,t])=>Object.assign(UI[l],t));
+// textes de la nouvelle prise
+Object.entries({
+fr:{cfKeep:'Garder aussi dans les photos du téléphone',cfMore:'Encore une photo',cfBest:'Touche la plus belle pour la mettre en premier.',cfNth:'Photo {0}',cfMax:'{0} photos au maximum par prise',cfOpt:'La photo est facultative : tu peux l\'ajouter plus tard.',phMore:'Ajouter des photos',nVoice:'Voix',nCatchS:'photo, puis à la voix',nVoiceT:'Prise sans photo',nVoiceS:'à la voix',cfH:'Nouvelle prise',cfTip:'Touche le micro et dis tout d\'une traite',cfSay:'à dire',cfLu:'marque, modèle ou type',cfCo:'Coloris',cfLc:'Taille (cm)',cfRel:'Le poisson',relY:'Relâché',relN:'Gardé',cfOther:'Autre poisson…',cfLang:'Langue du micro',cfRe:'Refaire la photo',cfGal:'Choisir dans mes photos',cfAt:'Photo prise à {0}',cfOld:'Cette photo date du {0}. Pour une ancienne prise : menu, Importer mes photos.',cfNoSp:'Quel poisson as-tu pris ?',cfPick:'Position introuvable : choisis le coin dans la liste',cfLost:'Prise pas enregistrée',cfBack:'Reprendre'},
+nl:{cfKeep:'Ook bewaren in de foto\'s van de telefoon',cfMore:'Nog een foto',cfBest:'Tik op de mooiste om die vooraan te zetten.',cfNth:'Foto {0}',cfMax:'Maximaal {0} foto\'s per vangst',cfOpt:'Een foto hoeft niet: je kunt die later toevoegen.',phMore:'Foto\'s toevoegen',nVoice:'Stem',nCatchS:'foto, daarna inspreken',nVoiceT:'Vangst zonder foto',nVoiceS:'inspreken',cfH:'Nieuwe vangst',cfTip:'Tik op de microfoon en zeg alles in één keer',cfSay:'nog zeggen',cfLu:'merk, model of soort',cfCo:'Kleur',cfLc:'Lengte (cm)',cfRel:'De vis',relY:'Teruggezet',relN:'Meegenomen',cfOther:'Andere vis…',cfLang:'Taal van de microfoon',cfRe:'Nieuwe foto',cfGal:'Kies uit mijn foto\'s',cfAt:'Foto gemaakt om {0}',cfOld:'Deze foto is van {0}. Voor een oude vangst: menu, Mijn foto\'s importeren.',cfNoSp:'Welke vis heb je gevangen?',cfPick:'Positie niet gevonden: kies de stek in de lijst',cfLost:'Vangst niet opgeslagen',cfBack:'Verdergaan'},
+de:{cfKeep:'Auch in den Fotos des Telefons behalten',cfMore:'Noch ein Foto',cfBest:'Tippe auf das schönste, um es nach vorn zu setzen.',cfNth:'Foto {0}',cfMax:'Höchstens {0} Fotos pro Fang',cfOpt:'Ein Foto ist freiwillig: Du kannst es später hinzufügen.',phMore:'Fotos hinzufügen',nVoice:'Stimme',nCatchS:'Foto, dann einsprechen',nVoiceT:'Fang ohne Foto',nVoiceS:'einsprechen',cfH:'Neuer Fang',cfTip:'Tippe auf das Mikrofon und sag alles auf einmal',cfSay:'noch sagen',cfLu:'Marke, Modell oder Art',cfCo:'Farbe',cfLc:'Länge (cm)',cfRel:'Der Fisch',relY:'Zurückgesetzt',relN:'Mitgenommen',cfOther:'Anderer Fisch…',cfLang:'Sprache des Mikrofons',cfRe:'Neues Foto',cfGal:'Aus meinen Fotos wählen',cfAt:'Foto von {0} Uhr',cfOld:'Dieses Foto ist vom {0}. Für einen alten Fang: Menü, Meine Fotos importieren.',cfNoSp:'Welchen Fisch hast du gefangen?',cfPick:'Position nicht gefunden: Wähle den Spot in der Liste',cfLost:'Fang nicht gespeichert',cfBack:'Weitermachen'},
+en:{cfKeep:'Also keep in the phone\'s photos',cfMore:'Another photo',cfBest:'Tap the best one to put it first.',cfNth:'Photo {0}',cfMax:'At most {0} photos per catch',cfOpt:'The photo is optional: you can add it later.',phMore:'Add photos',nVoice:'Voice',nCatchS:'photo, then by voice',nVoiceT:'Catch without photo',nVoiceS:'by voice',cfH:'New catch',cfTip:'Tap the microphone and say it all in one go',cfSay:'to say',cfLu:'brand, model or type',cfCo:'Colour',cfLc:'Size (cm)',cfRel:'The fish',relY:'Released',relN:'Kept',cfOther:'Other fish…',cfLang:'Microphone language',cfRe:'Retake photo',cfGal:'Choose from my photos',cfAt:'Photo taken at {0}',cfOld:'This photo is from {0}. For an old catch: menu, Import my photos.',cfNoSp:'Which fish did you catch?',cfPick:'Position not found: choose the spot from the list',cfLost:'Catch not saved',cfBack:'Continue'}
+}).forEach(([l,t])=>Object.assign(UI[l],t));
 const uiLang=()=>UI[(S.profile||{}).lang]?S.profile.lang:'fr';
 // textes de la session de pêche
 Object.entries({
@@ -558,9 +570,9 @@ map.on('contextmenu',e=>addCoinForm(e.latlng.lat,e.latlng.lng));
 
 // fenêtre du bas
 const sheet=$('sheet'),sc=$('sc'),scrim=$('scrim');
-function open(html){sc.onchange=null;sc.innerHTML=html;sc.scrollTop=0;sheet.style.transform='';sheet.classList.add('open');scrim.style.display='block';
+function open(html){if(CF)cfLeave();sc.onchange=null;sc.innerHTML=html;sc.scrollTop=0;sheet.style.transform='';sheet.classList.add('open');scrim.style.display='block';
  const b=sc.querySelector('.row>[data-a=vYes]')||sc.querySelector('.row>[data-a=save],.row>[data-a=ok],.row>[data-a=end],.row>[data-a=apply],.row>[data-k=save],.row>[data-q=save]');if(b)b.parentElement.classList.add('stick')}
-function close(){const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}
+function close(){if(CF)cfLeave();const f=document.activeElement;if(f&&sheet.contains(f))f.blur();sheet.style.transform='';sheet.classList.remove('open');scrim.style.display='none';stopRec();if(svMk){svMk.remove();svMk=null}
  if(SUM)sumDraw();if(J)jDraw();
  if(S.profile&&!S.profile.done)setTimeout(flowMaybe,350)}
 $('shX').onclick=close;
@@ -664,7 +676,76 @@ function backupSheet(){open(`<h2 style="font-size:30px">${X('backup')}</h2><p cl
 
 // dictée et lecture d'une phrase (français et néerlandais)
 const SPECIES=[['brochet','Brochet'],['snoek','Brochet'],['perche','Perche'],['baars','Perche'],['sandre','Sandre'],['snoekbaars','Sandre'],['snoek baars','Sandre'],['silure','Silure'],['meerval','Silure'],['carpe','Carpe'],['karper','Carpe'],['brème','Brème'],['brasem','Brème'],['bass','Black-bass'],['black-bass','Black-bass'],['black bass','Black-bass'],['zwartbaars','Black-bass'],['zwarte baars','Black-bass'],['truite','Truite'],['forel','Truite'],['aspe','Aspe'],['roofblei','Aspe'],['roof blei','Aspe']];
-const LURES=['shad','spinnerbait','spinner','cuillère','cuiller','jerkbait','jerk','grenouille','swimbait','crankbait','poisson nageur','leurre souple','mort manié','vif','bigbait','chatterbait','pike fly','mouche','tube','dropshot','drop shot','softbait','twister','lepel','kikker','plug','streamer','vlieg','dood aas','doodaas','levend aas'].sort((a,b)=>b.length-a.length);
+// leurres : types courants, puis marques et modèles connus, pour corriger ce que la dictée a mal compris
+const LURES=['shad','spinnerbait','spinner','cuillère','cuiller','jerkbait','jerk','grenouille','swimbait','crankbait','crank','poisson nageur','leurre souple','leurre dur','leurre de surface','mort manié','poisson mort','vif','bigbait','glider','chatterbait','pike fly','mouche','tube','dropshot','drop shot','softbait','twister','lepel','kikker','plug','streamer','vlieg','dood aas','doodaas','levend aas','popper','stickbait','jig','gummifisch','wobbler','blinker','köderfisch','spoon','frog','soft bait'].sort((a,b)=>b.length-a.length);
+const BRANDS={'Westin':'Ricky the Roach|Shad Teez|BullTeez|Stanley the Stickleback|Mike the Mike|Percy the Perch|Tommy the Trout|HypoTeez|TwinTeez|Monster Vibe','Savage Gear':'Line Thru Trout|Line Thru Pike|Line Thru Roach|Cannibal|4Play|Real Eel|Craft Shad|4D Herring Shad','Fox Rage':'Zander Pro|Spikey Shad|Replicant|Slick Shad','Rapala':'Super Shad Rap|Shad Rap|X-Rap|Husky Jerk','Strike Pro':'Buster Jerk|Piglet Shad','Berkley':'Zilla Glider|Ripple Shad|Pulse Shad','Keitech':'Easy Shiner|Swing Impact','Fiiish':'Black Minnow','Musky Innovations':'Bull Dawg','Salmo':'Salmo Slider|Salmo Pike|Salmo Perch','Abu Garcia':'','Lunker City':'','Lucky Craft':'','Blue Fox':'','Mepps':'','Daiwa':'','Illex':'Dexter Jerk|Dunkle','Gunki':"G'Bump|Gamera",'Svartzonker':'McJerk','Gan Craft':'Jointed Claw','Kanalgratis':'Hooligan Roach','CWC':'Miuras Mouse','LMAB':'Bleak Shad','Monkey Lures':'Baby Lui','Spro':'Airbody Shad|Airbody|Fat Iris','Megabass':'Vatalion|I Slide','Delalande':'','Sakura':'','Biwaa':'','Rublex':'','Headbanger':'','Storm':'','Molix':'','Quantum':'','Shimano':'','Duo Realis':''};
+const KNOWN=Object.entries(BRANDS).flatMap(([b,m])=>[[b,b],...m.split('|').filter(Boolean).map(x=>[x,x.startsWith(b)?x:b+' '+x])]);
+const COLORS=['fire tiger','motor oil','hot pike','jaune','vert','verte','rouge','blanc','blanche','noir','noire','bleu','bleue','orange','rose','argenté','argent','doré','dorée','naturel','chartreuse','geel','groen','rood','wit','zwart','blauw','oranje','roze','zilver','goud','yellow','green','red','white','black','blue','pink','silver','gold','gelb','grün','rot','weiß','schwarz','blau','silber'];
+const NLCOL={gele:'geel',groene:'groen',rode:'rood',witte:'wit',zwarte:'zwart',blauwe:'blauw',zilveren:'zilver',gouden:'goud'};
+// forme sonore d'un nom : sans accents ni espaces, lettres proches réunies
+const snd=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'').replace(/ph/g,'f').replace(/ck|qu|c|q/g,'k').replace(/y/g,'i').replace(/(.)\1+/g,'$1');
+function lev(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!=b[j-1]));p=q}return p[b.length]}
+// cherche dans des mots un nom connu, même un peu déformé : [début, fin, nom complet]
+function knownIn(W,exact){let best=null;const L=[...lureList().filter(l=>snd(l.name).length>4).map(l=>[l.name,l.name]),...KNOWN];
+ for(const [n,full] of L){const a=snd(n),c=n.split(/[\s-]+/).length;if(!a)continue;
+  for(let k=Math.max(1,c-1);k<=c+1;k++)for(let i=0;i+k<=W.length;i++){const w=snd(W.slice(i,i+k).join('')),d=w[0]==a[0]||w[0]=='k'&&a[0]=='s'?lev(w,a):9;
+   if(d>(exact||a.length<5?0:Math.floor(a.length*.22)))continue;const v=a.length*2-d*3-Math.abs(k-c)+(n==full&&n in BRANDS?0:20);if(!best||v>best.v)best={v,i,j:i+k,full,brand:n==full&&n in BRANDS}}}
+ return best}
+const up=x=>x.replace(/^./,c=>c.toUpperCase());
+const SPW=SPECIES.map(s=>s[0]).sort((a,b)=>b.length-a.length).join('|');
+// sépare le leurre du reste de la phrase : {name, cm, color, heard, rest}
+function lureOf(t){const r={name:'',cm:null,color:'',heard:'',rest:t};
+ t=t.replace(/’/g,"'").replace(/[\s,](?:euh+|heu+|hum+|ehm*|uh+|hein|ähm*)(?=[\s,])/g,' ').replace(/\s*,[\s,]*/g,' , ').replace(/\s+/g,' ');
+ t=t.replace(/ (avec|met|with|mit) (?:l'heure|leurs?|l'eure|le heure|le leur)(?= )/g,' $1 leurre').replace(/( avec (?:un|le|mon)| met (?:een|de|mijn)) (?:chad|chat|shade|schad|sjad|sjat)(?= )/g,'$1 shad');
+ // une virgule au milieu d'un nom connu (« Westin, Ricky the Roach ») ne coupe pas le leurre
+ for(const [n] of KNOWN)if(/[ -]/.test(n))t=t.replace(new RegExp(' '+n.toLowerCase().split(/[ -]/).join('[ ,-]+')+'(?= )'),m=>m.replace(/ ?, ?/g,' '));
+ t=t.replace(new RegExp(` (${Object.keys(BRANDS).join('|').toLowerCase()}) , (?!(?:${SPW}|\\d|colo|couleur|kleur|farbe))`),' $1 ');
+ t=t.replace(/ (?:fire|faille|fayer|vuur|feuer)[ -]?(?:tiger|tigre|tijger)s?(?= )/g,' fire tiger').replace(/ mot(?:or|eur)[ -]?oil(?= )/g,' motor oil');
+ // couleur annoncée
+ let m=t.match(/ (?:(?:en|de|in|in de|met|avec le|,) )?(?:coloris|colorie|colori|couleurs?|kleur(?:en)?|colou?r|farbe) (?:[,:] )?(?:(?:de|du|is|van|in|een) )?([^,\d]+?)(?= (?:,|\d|de chez|chez|en \d|de \d|van \d|in \d|pris|prise|avec|met|gevangen|mesur|taille|with|et|en een)|\s*$)/);
+ if(!m){m=t.match(/ (?:in )?(?:de |een )?([a-zë]+(?: tiger| oil)?)[ -]?kleur(?:ige?)?(?= )/)}
+ if(m&&m[1].trim()){r.color=up(m[1].trim().split(' ').slice(0,4).join(' '));t=t.replace(m[0],' ')}
+ // début du leurre : mot « leurre », puis « avec un… », un type connu, une marque ou un modèle connu
+ const no=/^(?:ami|amie|pote|copain|copine|collègue|vriend|vriendin|maat|friend|freund|fils|fille|zoon|dochter|bateau|barque|boot|bootje|boat|mes|mijn vader|père|frère|lui|elle|moi|hem|haar|vent|wind|pluie|regen)\b/;
+ const ty=LURES.map(l=>[l,t.search(new RegExp(' (?:'+l+")s?(?= )"))]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]||b[0].length-a[0].length)[0];
+ let st=-1,len=0;const at=(re)=>{const x=t.match(re);if(!x)return false;const p=x.index+x[0].length;if(no.test(t.slice(p)))return false;st=x.index;len=x[0].length;return true};
+ const W=t.trim().split(' '),kn=knownIn(W,true);let hit=at(/ (?:(?:pris|prise|gevangen) )?(?:(?:avec|met|with|mit|op|sur|au|,) )?(?:(?:un|le|mon|een|het|mijn|a|my|the) )?(?:leurres?|kunstaas|köder|lure)(?= (?!souple|dur |de surface)) (?:(?:un|une|le|la|een|de|het|d'un|is|était|c'est|, ) ?)?/)||at(/ (?:(?:pris|prise|gevangen) )?(?:avec|met|with|mit|op|sur|aan) (?:un|une|le|la|les|du|mon|ma|een|de|het|mijn|a|an|the|my|einem|einer|meinem) (?:(?:petite?|gros|grosse|grand|grande|kleine|grote|small|big) )?/);
+ if(!hit&&ty){st=ty[1];len=1;hit=true;const pre=t.slice(0,st).match(/ (avec|met|with|mit|au|à la|op|sur)$/);if(pre){st-=pre[0].length;len+=pre[0].length}}
+ if(!hit&&kn){st=(' '+W.slice(0,kn.i).join(' ')).length-(kn.i?0:1);len=1;hit=true}
+ if(!hit){r.rest=t;return r}
+ let seg=t.slice(st+len);
+ // fin du leurre : virgule, espèce de poisson, ou verbe
+ const e=seg.search(new RegExp(` (?:,|(?:${SPW})s?(?= )|pris|prise|gevangen|attrapé|mesur\\S*|qui|die|et|in de sloot|dans|caught)(?= |$)| $`)),tail=e<0?'':seg.slice(e);seg=(e<0?seg:seg.slice(0,e)).trim();
+ let left=tail;
+ // « shad perche » : une espèce juste après un type de leurre est un coloris, sauf si c'est le poisson lui-même
+ const cs=!r.color&&tail.match(new RegExp(`^ (${SPW})(?= (?!de \\d|van \\d|\\d))`));
+ if(cs&&new RegExp(` (?:${SPW})s?(?= )`).test(t.slice(0,st)+tail.slice(cs[0].length))){r.color=up(cs[1]);left=tail.slice(cs[0].length)}
+ seg=' '+seg.replace(/ \d+ ?(?:g|gr|grammes?|gram)(?= |$)/g,'')+' ';
+ m=seg.match(/ (?:(?:de|en|van|in|of|taille|maat|von) )?(\d{1,3}(?:[.,]\d)?) ?(?:cm|centim\S*)?(?= )/);
+ if(m){r.cm=+m[1].replace(',','.');const a=seg.slice(0,m.index),b=seg.slice(m.index+m[0].length);
+  if(/ \d/.test(b)){left=b+left;seg=a}else seg=a+b}
+ // taille du leurre dite après une virgule : « shad jaune, 15 cm » alors que le poisson a déjà la sienne
+ r.rest=t.slice(0,st)+' , '+left+' ';
+ if(!r.cm){const N=[...r.rest.matchAll(/ (\d{1,3}) ?(?:cm|centim\S*)(?= )/g)];if(N.length>1){const s=N.reduce((a,b)=>+b[1]<+a[1]?b:a);r.cm=+s[1];r.rest=r.rest.replace(s[0],' ')}}
+ seg=seg.replace(/ +/g,' ').trim();
+ let br='';m=(' '+seg+' ').match(/ (?:de |van |du )?(?:chez|la marque|marque|het merk|merk|van|from|by|von|de) (.+?) $/);
+ if(m){const w=m[1].split(' '),b=knownIn(w,false);if(b&&b.i==0){br=w.join(' ')}else if(/chez|marque|merk/.test(m[0]))br=m[1];
+  if(br)seg=(' '+seg+' ').replace(m[0],' ').trim()}
+ if(!r.color){const low=' '+seg+' ',c=COLORS.find(c=>low.endsWith(' '+c+' ')),n=Object.keys(NLCOL).find(c=>low.startsWith(' '+c+' '));
+  if(c&&low.trim()!=c){r.color=up(c);seg=low.slice(0,-c.length-2).trim()}else if(n){r.color=up(NLCOL[n]);seg=low.slice(n.length+2).trim()}}
+ if(r.color.toLowerCase()=='fire tiger'||r.color.toLowerCase()=='motor oil')r.color=r.color.replace(/ ./,x=>x.toUpperCase());
+ seg=seg.replace(/^(?:un|une|le|la|een|the|a) /,'').replace(/ (?:de|en|van|in|met|avec)$/,'').replace(/^d'/,'').trim();
+ r.heard=[br,seg].filter(Boolean).join(' ');
+ r.name=nameFix(r.heard);return r}
+// nom entendu → nom correct : d'abord ce que le pêcheur a déjà corrigé, puis les noms connus
+function nameFix(h){if(!h)return '';const a=lureList().find(l=>(l.heard||[]).includes(snd(h)));if(a)return a.name;
+ const W=h.split(' ');let k=knownIn(W,false);if(!k)return up(h);
+ let a1=W.slice(0,k.i),b1=W.slice(k.j);
+ // marque et modèle dits séparément : la marque ne revient pas deux fois
+ const B=Object.keys(BRANDS).find(b=>k.full.startsWith(b+' '))||(k.full in BRANDS?k.full:'');
+ const o=k.full==B?null:[a1,b1].map(w=>knownIn(w,false));
+ if(o){if(o[0]&&o[0].full==B)a1=[...a1.slice(0,o[0].i),...a1.slice(o[0].j)];if(o[1]&&o[1].full==B)b1=[...b1.slice(0,o[1].i),...b1.slice(o[1].j)]}
+ return up([...a1,k.full,...b1].join(' '))}
 // nombres néerlandais écrits en lettres, de 10 à 199 (« tweeëntachtig » = 82)
 const NLNUM=(()=>{const m={},u=['','een','twee','drie','vier','vijf','zes','zeven','acht','negen'],t={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
  ['tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'].forEach((w,i)=>m[w]=10+i);
@@ -672,19 +753,17 @@ const NLNUM=(()=>{const m={},u=['','een','twee','drie','vier','vijf','zes','zeve
  const b={...m};u.forEach((w,i)=>{if(i)b[w]=i});m.honderd=100;for(const w in b){m['honderd'+w]=100+b[w];m['honderden'+w]=100+b[w]}return m})();
 const nlDigits=t=>t.replace(/honderd\s+(en\s+)?(?=[a-zë])/gi,(x,_,i,s)=>{const w=(s.slice(i+x.length).match(/^[a-zë]+/i)||[''])[0].toLowerCase().replace(/ë/g,'e');return NLNUM['honderd'+w]?'honderd':x}).replace(/[a-zë]+/gi,w=>NLNUM[w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')]||w);
 const NOTNAME=/^(een|de|het|mijn|mooie|grote|kleine|dikke|nieuwe|weer|nog|vangst|gevangen|ik|nu|hier|net|eerste|tweede|derde|laatste|vandaag|ja|oké|ok|dit|dat|was|is|met|en|van|wat|flinke|leuke)$/i;
-function parse(txt){if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?](?!\d)/g,' ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
- const sp=[...SPECIES].sort((a,b)=>b[0].length-a[0].length).find(([k])=>t.includes(' '+k));r.sp=sp?sp[1]:'Brochet';
- const up=x=>x.replace(/^./,c=>c.toUpperCase());
- // le leurre d'abord, puis la taille du poisson dans le reste de la phrase
- const lw=t.match(/(?:leurre|kunstaas)\s+([^,]+)/),lu=LURES.find(l=>t.includes(' '+l));let rest=t;
- const lm=lu&&t.match(new RegExp(' '+lu+"s?(?:\\s+(?:de|van))?(?:\\s*(\\d+)\\s*(?:cm|centim[eè]tres?|centimeters?)?)?(?=[\\s,])"));
- if(lm)rest=t.replace(lm[0],' ');
+function parse(txt){if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?;](?!\d)/g,' , ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
+ // le leurre d'abord, puis l'espèce et la taille du poisson dans le reste de la phrase
+ const pre="(?: (?:et|en|and|und|puis|weer|ik|heb|hem|haar|is|was|il a été|été|on l'a|je l'ai|poisson|vis|ist|wurde))*",cut=w=>{const m=t.match(new RegExp(pre+' (?:'+w+')(?= )'));if(m)t=t.replace(m[0],' , ');return !!m};
+ if(cut("(?:pas|niet|nicht|not) (?:relâch\\S*|relach\\S*|teruggezet|zurückgesetzt|released)|gardée?|conservée?|meegenomen|gehouden|mitgenommen|behalten|kept"))r.rel=false;else if(cut("relâch\\S*|relach\\S*|remise? à l'eau|no[ -]?kill|teruggezet|terug gezet|losgelaten|vrijgelaten|zurückgesetzt|freigelassen|released|catch and release"))r.rel=true;
+ const l=lureOf(t),rest=l.rest+' ',sp=[...SPECIES].sort((a,b)=>b[0].length-a[0].length).find(([k])=>rest.includes(' '+k));r.sp=sp?sp[1]:'Brochet';r.spOk=!!sp;
  const num=x=>x.match(/(\d{2,3})\s*(cm|centim)/)||x.match(/ (\d{2,3})(?=[ ,])/);
- const mt=rest.match(/ (1|een|één|un)(?:[.,](\d{1,2}))?\s*(?:m|meter|mètre)(?:\s+(?:en\s+)?(\d{1,2}))?(?=[ ,])/);
+ const mt=rest.match(/ (1|een|één|un)(?:[.,](\d{1,2}))?\s*(?:m|meter|mètre)(?:\s+(?:en\s+)?(\d{1,2}|een|twee|drie|vier|vijf|zes|zeven|acht|negen))?(?=[ ,])/);if(mt&&mt[3]&&!+mt[3])mt[3]=NLNUM[mt[3]]||['een','twee','drie','vier','vijf','zes','zeven','acht','negen'].indexOf(mt[3])+1;
  let cm=num(rest);if(mt)r.cm=100+(mt[2]?+mt[2].padEnd(2,'0'):+(mt[3]||0));else if(cm)r.cm=+cm[1];
- else if(lm&&lm[1]&&+lm[1]>=30){r.cm=+lm[1];lm[1]=''}
- if(lm)r.lure=up(lu)+(lm[1]?' '+lm[1]+' cm':'');else if(lw)r.lure=up(lw[1].trim());
- const first=txt.split(',')[0].trim();if(txt.includes(',')&&/^[A-ZÀ-Ü][\wà-ü-]+$/.test(first)&&!SPECIES.some(([k])=>first.toLowerCase()==k)&&!(nl&&NOTNAME.test(first)))r.who=first;else r.who='Moi';
+ else if(l.cm>=30){r.cm=l.cm;l.cm=null}
+ r.lure=l.name;r.lcm=l.cm||null;r.lcol=l.color;r.heard=l.heard;
+ const first=txt.split(',')[0].trim();if(txt.includes(',')&&/^[A-ZÀ-Ü][\wà-ü-]+$/.test(first)&&!SPECIES.some(([k])=>first.toLowerCase()==k)&&!(nl&&NOTNAME.test(first))&&!knownIn([first],true)&&!LURES.includes(first.toLowerCase()))r.who=first;else r.who='Moi';
  if(nl&&r.who=='Moi'){const d=txt.match(/\b(?:door|voor)\s+([A-ZÀ-Ü][\wà-ü-]+)/),w=txt.trim().match(/^([A-ZÀ-Ü][\wà-ü-]+)\s+(?:(?:een|met een|ving een|vangt een)\s+)?(\S+)/);
   if(d)r.who=d[1];else if(w&&!NOTNAME.test(w[1])&&!SPECIES.some(([k])=>k.split(' ')[0]==w[1].toLowerCase())&&SPECIES.some(([k])=>k.split(' ')[0]==w[2].toLowerCase().replace(/[,.]/g,'')))r.who=w[1]}
  const nc=txt.match(/nouveau coin,?\s*(appelle[- ]le|nommé)?\s*([^,.]+)/i)||txt.match(/\bnieuwe?\s+(?:vis)?(?:stek|plek|spot)\b,?\s*(noem\s+(?:hem|het|'m|deze|die)|genaamd|die heet|heet|met de naam)?,?\s*([^,.]*)/i);
@@ -693,7 +772,7 @@ function parse(txt){if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.
 // langue écoutée : néerlandais des Pays-Bas, néerlandais de Belgique ou français
 const VLANGS=[['nl-NL','Nederlands (NL)'],['nl-BE','Vlaams (BE)'],['fr-FR','Français']];
 function vLang(){if(S.voiceLang&&VLANGS.some(v=>v[0]==S.voiceLang))return S.voiceLang;const p=S.profile||{};return p.lang=='nl'?(p.country=='BE'?'nl-BE':'nl-NL'):'fr-FR'}
-const VEX={nl:'« Alain, snoek 82 centimeter, shad van 15 » / « nieuwe stek, noem hem Jean-Jacques »',fr:'« Alain, brochet 82 centimètres, shad de 15 » / « nouveau coin, appelle-le Jean-Jacques »'};
+const VEX={nl:'« Snoek 82 centimeter, shad van 15, kleur baars, teruggezet »',fr:'« Brochet 82 centimètres, shad de 15, coloris perche, relâché »'};
 const VT={
 fr:{title:'Prise à la voix',ex:'Ex. :',listen:'Je t\'écoute en',speak:'Parler',said:'Ce que tu as dit (tu peux corriger)',spot:'Coin',here:'nouveau coin à ta position',inS:'compté dans la session',cancel:'Annuler',save:'Enregistrer',newSpot:'Nouveau coin',who:'Pêcheur',me:'Moi',sp:'Espèce',cm:'Taille',lure:'Leurre',say:'Dis ou tape quelque chose d\'abord',noPos:'Position introuvable',noPos2:'Position introuvable : ouvre un coin puis « + Prise ici »',done:'Prise enregistrée',autoSpot:'Coin du',kb:'Utilise le micro du clavier pour dicter',bad:'Je n\'ai pas compris. Réessaie ou tape le texte.',off:'Micro indisponible ici : utilise celui du clavier'},
 nl:{title:'Vangst inspreken',ex:'Bijv.:',listen:'Ik luister in het',speak:'Spreken',said:'Wat je zei (je kunt het aanpassen)',spot:'Stek',here:'nieuwe stek op je positie',inS:'telt mee in de sessie',cancel:'Annuleren',save:'Opslaan',newSpot:'Nieuwe stek',who:'Visser',me:'Ik',sp:'Soort',cm:'Lengte',lure:'Kunstaas',say:'Zeg of typ eerst iets',noPos:'Positie niet gevonden',noPos2:'Positie niet gevonden: open een stek en voeg daar je vangst toe',done:'Vangst opgeslagen',autoSpot:'Stek van',kb:'Gebruik de microfoon van je toetsenbord',bad:'Dat heb ik niet verstaan. Probeer het opnieuw of typ de tekst.',off:'Microfoon hier niet beschikbaar: gebruik die van je toetsenbord'},
@@ -715,28 +794,113 @@ function listen(onText){const SR=window.SpeechRecognition||window.webkitSpeechRe
  try{rec.start()}catch(_){rec=null;$('mic').classList.remove('rec');toast(vt('off'),3500)}}
 
 function nearest(){if(!me)return null;let best=null,bd=1e9,nb=null,nd=150;S.coins.forEach(c=>{if(c.home)return;const d=map.distance([me.lat,me.lon],[c.lat,c.lon]);if(stOf(c)=='no'){if(d<nd){nd=d;nb=c}}else if(d<bd){bd=d;best=c}});return bd<400?best:nb}
+// ===== nouvelle prise : la photo d'abord, puis le micro remplit les cases. CF : la prise en cours de saisie =====
+let CF=null,SHOT=null;
+const hasV=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
+// leurres déjà utilisés, le plus récent d'abord : {name, color, cm, heard (noms mal entendus puis corrigés)}
+function lureList(){if(!S.lures){const L_=[];[...(S.catches||[])].filter(k=>k.lure).sort((a,b)=>(b.t||'').localeCompare(a.t||'')).forEach(k=>{const m=k.lcm?null:k.lure.match(/^(.*?)\s+(\d{1,2}(?:[.,]\d)?) cm$/),l={name:m?m[1]:k.lure,color:k.lcol||'',cm:k.lcm||(m?+m[2].replace(',','.'):null)};if(!L_.some(x=>sameLure(x,l)))L_.push(l)});S.lures=L_}return S.lures}
+const sameLure=(a,b)=>snd(a.name)==snd(b.name)&&snd(a.color)==snd(b.color);
+function lureKeep(l,heard,said){if(!l.name)return;const L_=lureList(),i=L_.findIndex(x=>sameLure(x,l)),o=i<0?{...l}:L_.splice(i,1)[0];if(l.cm)o.cm=l.cm;L_.unshift(o);
+ // nom corrigé à la main : la prochaine fois, la même dictée donnera le bon nom (sauf un mot courant comme « shad »)
+ const h=snd(heard);if(h&&said&&snd(said)!=snd(l.name)&&!LURES.some(x=>snd(x)==h)){L_.forEach(x=>{if(x.heard)x.heard=x.heard.filter(y=>y!=h)});(o.heard=o.heard||[]).push(h)}}
+const lureTxt=k=>[k.lure||k.name,k.lcm||k.cm?String(k.lcm||k.cm).replace('.',dec(1.5)[1])+' cm':'',k.lcol||k.color].filter(Boolean).join(' · ');
+// ouvre l'appareil photo ; la prise s'affiche une fois la photo acceptée
+function shot(coin){SHOT=coin||null;$('cPh').click()}
+// photo réduite tout de suite, pour que plusieurs photos ne remplissent pas la mémoire du téléphone
+async function shrink(f){const img=new Image(),url=URL.createObjectURL(f);img.src=url;try{await img.decode();const w=img.naturalWidth,h=img.naturalHeight,q=Math.min(1,1200/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*q);c.height=Math.round(h*q);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return {big:c.toDataURL('image/jpeg',.78),thumb:thumbOf(img)}}finally{URL.revokeObjectURL(url)}}
+const PMAX=3; // photos par prise
+async function cfPhoto(L_,cam){let bad=0,old=null;const coin=SHOT;for(const f of L_){if(CF&&CF.pics.length>=PMAX){toast(X('cfMax',PMAX),3500);break}
+  let p;try{p=await shrink(f)}catch(_){bad++;continue}
+  Object.assign(p,{file:f,cam,t:null,gps:null});
+  if(!cam){const m=await loadExifr().then(x=>x.parse(f)).catch(()=>null)||{},d=m.DateTimeOriginal instanceof Date?m.DateTimeOriginal:null;
+   if(d&&Date.now()-d>12*3600e3){old=d;continue}
+   if(d&&d<Date.now())p.t=+d;if(m.latitude!=null)p.gps={lat:m.latitude,lon:m.longitude}}
+  if(!CF)catchForm(coin);CF.pics.push(p);if(cam)CF.main=CF.pics.length-1;
+  if(p.gps&&!coin&&CF.pics.length==1){const c=coinNear(p.gps.lat,p.gps.lon);if(c&&!c.home)$('cSpot').value=c.id}cfPic()}
+ if(old)toast(X('cfOld',old.toLocaleDateString(loc())),6000);else if(bad)toast(X('phBad'),3000)}
+$('cPh').onchange=$('cGa').onchange=e=>{const L_=[...e.target.files],cam=e.target.id=='cPh';e.target.value='';if(L_.length)cfPhoto(L_,cam)};
+// iPhone : feuille de partage, à ouvrir dans le geste même. Android : téléchargement direct, la feuille n'y propose pas la galerie. Rend false si on a annulé
+async function shareShot(L_,t){try{if(!/Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:L_})){await navigator.share({files:L_});return true}}catch(err){if(err&&err.name=='AbortError')return false}
+ L_.forEach((f,i)=>{const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download='stekmap-'+t.replace(/[:T]/g,'-')+(i?'-'+(i+1):'')+'.jpg';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)});return true}
+const CAM_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/></svg>';
+const cfT=c=>{const p=c.pics.some(p=>p.cam)?null:c.pics.find(p=>p.t);return p?p.t:null}; // une photo choisie donne son heure à la prise
+function cfPic(){const c=CF,P_=c.pics,m=P_[c.main]||P_[0],t=cfT(c);
+ $('cPic').innerHTML=m?`<div class="cBig"><img src="${m.big}" alt=""><button type="button" data-a="px" aria-label="${X('phDel')}">✕</button></div>${P_.length>1?`<div class="cTh">${P_.map((p,i)=>`<button type="button" data-p="${i}" class="${p==m?'on':''}" aria-pressed="${p==m}" aria-label="${X('cfNth',i+1)}"><img src="${p.thumb}" alt=""></button>`).join('')}</div><p class="muted">${X('cfBest')}</p>`:''}${t?`<p class="muted">${X('cfAt',hour(t))}</p>`:''}
+ ${P_.length<PMAX?`<div class="row"><button type="button" data-a="cam">${X('cfMore')}</button><button type="button" data-a="gal">${X('cfGal')}</button></div>`:''}${P_.some(p=>p.cam)?`<label class="cKp"><input type="checkbox" id="cKp" ${S.keepPh===false?'':'checked'}><span>${X('cfKeep')}</span></label>`:''}`
+ :`<div class="row"><button type="button" class="dark cCam" data-a="cam">${CAM_I}<span>${T('logCam')}</span></button><button type="button" data-a="gal">${X('cfGal')}</button></div><p class="muted">${X('cfOpt')}</p>`}
+const CFK=['cSp','cCm','cLu','cLc','cCo','cWho'];
+const cfVal=()=>({...Object.fromEntries(CFK.map(i=>[i,$(i).value])),rel:CF.rel,note:$('vTxt').value});
+function cfSet(v){CFK.forEach(i=>{if(v[i]!=null)$(i).value=v[i]});if('rel' in v)CF.rel=v.rel;if(v.note!=null)$('vTxt').value=v.note;cfShow()}
+// ce qui est rempli est coché, ce qui manque reste en pointillés ; les leurres déjà utilisés sont proposés
+function cfShow(){[['cSp'],['cCm'],['cLu','cLc','cCo']].forEach(g=>$(g[0]).closest('.cF').classList.toggle('ok',!!$(g[0]).value.trim()));
+ $('cRel').closest('.cF').classList.toggle('ok',CF.rel!=null);$('cRel').querySelectorAll('button').forEach(b=>{const on=CF.rel===(b.dataset.r=='1');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const n=snd($('cLu').value),q=snd($('cCo').value),L_=lureList(),same=n?L_.filter(l=>snd(l.name)==n||n.length>3&&snd(l.name).includes(n)):L_,near=q?same.filter(l=>snd(l.color).includes(q)):[],show=(near.length?near:same).filter(l=>!(snd(l.name)==n&&snd(l.color)==q)).slice(0,4);
+ $('cMy').innerHTML=show.map(l=>`<button type="button" data-l="${L_.indexOf(l)}">${esc(n&&snd(l.name)==n&&(l.color||l.cm)?lureTxt({...l,name:''}):lureTxt(l))}</button>`).join('')}
+// ce que la phrase apporte s'ajoute à ce qui est déjà rempli, sans rien effacer
+function cfSay(txt,base,note){const r=parse(txt);CF.newCoin=r.newCoin||'';$('cNew').innerHTML=r.newCoin?`<div class="tile"><small>${vt('newSpot')}</small><b>${esc(r.newCoin)}</b></div>`:'';$('cAll').hidden=!!r.newCoin;
+ const v={...base,note};if(r.spOk)v.cSp=r.sp;if(r.cm)v.cCm=r.cm;if(r.lure){v.cLu=r.lure;v.cLc=r.lcm||'';v.cCo=r.lcol||'';CF.heard=r.heard;CF.said=r.lure}else if(r.lcol)v.cCo=r.lcol;if(r.rel!=null)v.rel=r.rel;if(r.who!='Moi')v.cWho=r.who;cfSet(v)}
+// fermer sans enregistrer garde la prise quelques secondes, pour ne pas perdre la photo
+function cfLeave(){const d=CF;if(!d)return;const v=cfVal();CF=null;if(d.busy||!d.pics.length&&!v.note.trim()&&!v.cCm&&!v.cSp)return;d.v=v;d.spot=$('cSpot').value;undoToast(X('cfLost'),()=>{catchForm(d.coin);Object.assign(CF,d);$('cSpot').value=d.spot;cfPic();cfSet(d.v)},X('cfBack'))}
 function catchForm(coinId){staleSes(false);const near=coinId?S.coins.find(c=>c.id==coinId):nearest();
- open(`<h2 style="font-size:30px">${vt('title')}</h2><p class="muted" style="margin:4px 0">${vt('listen')}</p><div class="chips" id="vL">${VLANGS.map(([v,l])=>`<button type="button" data-v="${v}" class="${vLang()==v?'on':''}" aria-pressed="${vLang()==v}">${l}</button>`).join('')}</div><p class="muted" id="vEx"></p>
- <button class="mic" id="mic" aria-label="${vt('speak')}"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+ const D=c=>me?map.distance([me.lat,me.lon],[c.lat,c.lon]):0,spots=S.coins.filter(c=>!c.home&&stOf(c)!='no'||c==near).sort((a,b)=>me?D(a)-D(b):a.name.localeCompare(b.name));
+ open(`<h2 style="font-size:30px">${X('cfH')}</h2><div id="cPic"></div>
+ <div class="cMic"><button type="button" class="mic" id="mic" aria-label="${vt('speak')}"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><div><b id="cTip">${X('cfTip')}</b><p class="muted" id="vEx"></p></div></div>
+ <div id="cNew"></div><div id="cAll">
+ <div class="cG"><div class="cF"><label for="cSp">${vt('sp')}</label><select id="cSp"><option value="">${X('cfSay')}</option>${OPT.species.fr.map(s=>`<option value="${s}">${esc(spName(s))}</option>`).join('')}<option value="*">${X('cfOther')}</option></select></div>
+ <div class="cF"><label for="cCm">${vt('cm')} (cm)</label><input id="cCm" type="number" inputmode="numeric" placeholder="${X('cfSay')}"></div>
+ <div class="cF cW"><label for="cLu">${vt('lure')}</label><input id="cLu" type="text" autocomplete="off" placeholder="${X('cfLu')}"><div class="cG"><div><label for="cCo">${X('cfCo')}</label><input id="cCo" type="text" autocomplete="off"></div><div><label for="cLc">${X('cfLc')}</label><input id="cLc" type="number" inputmode="decimal" step="any"></div></div><div class="chips" id="cMy"></div></div>
+ <div class="cF cW"><span class="cL" id="cRelL">${X('cfRel')}</span><div class="cR" id="cRel" role="group" aria-labelledby="cRelL"><button type="button" data-r="1">${X('relY')}</button><button type="button" data-r="0">${X('relN')}</button></div></div></div>
+ <label for="cSpot">${vt('spot')}${S.cur?' · '+vt('inS'):' · '+X('autoIn')}</label><select id="cSpot"><option value="">${vt('here')}</option>${spots.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
+ <label for="cWho">${vt('who')}</label><input id="cWho" type="text" autocomplete="off" placeholder="${vt('me')}"></div>
  <label for="vTxt">${vt('said')}</label><textarea id="vTxt" rows="2"></textarea>
- <div id="pv"></div>
- <p class="muted">${vt('spot')}${X('colon')}<b id="where">${near?esc(near.name):vt('here')}</b>${' · '+(S.cur?vt('inS'):X('autoIn'))}</p>
- <div class="row"><button data-a="close">${vt('cancel')}</button><button class="primary" data-a="ok">${vt('save')}</button></div>`);
- const ex=()=>{$('vEx').textContent=vt('ex')+' '+VEX[vLang().slice(0,2)]};ex();
- $('vL').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;stopRec();$('mic').classList.remove('rec');S.voiceLang=b.dataset.v;save();$('vL').querySelectorAll('button').forEach(x=>{const on=x==b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});ex();show()};
- const show=()=>{const r=parse($('vTxt').value);$('pv').innerHTML=$('vTxt').value.trim()?(r.newCoin?`<div class="tile" style="margin-top:8px"><small>${vt('newSpot')}</small><b>${esc(r.newCoin)}</b></div>`:`<div class="grid2"><div class="tile"><small>${vt('who')}</small><b>${esc(r.who=='Moi'?vt('me'):r.who)}</b></div><div class="tile"><small>${vt('sp')}</small><b>${esc(spName(r.sp))}</b></div><div class="tile"><small>${vt('cm')}</small><b>${r.cm?r.cm+' cm':'–'}</b></div><div class="tile"><small>${vt('lure')}</small><b>${esc(r.lure||'–')}</b></div></div>`):''};
- $('vTxt').oninput=show;
- $('mic').onclick=()=>{if(rec){stopRec();return}listen(t=>{$('vTxt').value=t;show()})};
- sc.onclick=async e=>{const a=e.target.dataset.a;if(a=='close')close();if(a!='ok')return;
-  const txt=$('vTxt').value.trim();if(!txt){toast(vt('say'));return}
-  const r=parse(txt);let p=null;try{p=await getPos()}catch(_){}
-  if(r.newCoin){if(!p){toast(vt('noPos'));return}const c={id:'c'+Date.now(),name:r.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c);save();draw();openCoin(c.id);return}
-  let c=near;if(!c){if(!p){toast(vt('noPos2'),3500);return}c={id:'c'+Date.now(),name:vt('autoSpot')+' '+new Date().toLocaleDateString(loc()),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(c)}
-  const iso=localISO(new Date()),la=p?p.lat:c.lat,lo=p?p.lon:c.lon;
-  const k={id:'v'+Date.now(),t:iso,lat:la,lon:lo,coinId:c.id,who:r.who=='Moi'?'':r.who,sp:r.sp,cm:r.cm||null,lure:r.lure||'',note:txt,n:1,wx:null,moon:+moonAge(iso).toFixed(1),thumb:''};S.catches.push(k);
-  if(!near)c.auto=k.id;const auto=startSes(true);S.cur.catches.push({id:k.id,coin:c.name,sp:k.sp,cm:k.cm,who:r.who});save();draw();drawCatches();badge();toast(vt('done')+X('colon')+spName(r.sp)+(r.cm?' '+r.cm+' cm':''));close();if(auto&&!stOf(c))autoUndo(S.cur);if(stOf(c))undoToast(X('pFish'),()=>{setSt(c,undefined,'pOk')},X('vYes'));
-  const w=await weatherAt(la,lo,iso);if(w){k.wx=w;save()}}}
-$('bCatch').onclick=()=>catchForm(null);
+ <label for="vL">${X('cfLang')}</label><select id="vL">${VLANGS.map(([v,l])=>`<option value="${v}" ${vLang()==v?'selected':''}>${l}</option>`).join('')}</select>
+ <div class="row"><button type="button" data-a="close">${vt('cancel')}</button><button type="button" class="primary" data-a="ok">${vt('save')}</button></div>`);
+ CF={coin:coinId||null,pics:[],main:0};$('cSpot').value=near?near.id:'';cfPic();cfShow();
+ const ex=()=>{$('vEx').textContent=VEX[vLang().slice(0,2)]};ex();
+ $('vL').onchange=e=>{stopRec();$('mic').classList.remove('rec');S.voiceLang=e.target.value;save();ex()};
+ $('vTxt').onchange=()=>{const v=cfVal();if(v.note.trim())cfSay(v.note,v,v.note)};
+ $('cSp').onchange=e=>{if(e.target.value=='*'){const i=document.createElement('input');i.id='cSp';i.type='text';i.oninput=cfShow;e.target.replaceWith(i);i.focus()}cfShow()};
+ ['cCm','cLu','cCo'].forEach(i=>$(i).oninput=cfShow);
+ $('mic').onclick=()=>{if(rec){stopRec();return}const b=cfVal(),old=b.note.trim();if(document.activeElement)document.activeElement.blur();
+  $('mic').closest('.cMic').scrollIntoView({block:'start',behavior:'smooth'});
+  listen(t=>{if(CF)cfSay(t,b,old?old+', '+t:t)})};
+ $('cPic').onchange=e=>{if(e.target.id=='cKp'){S.keepPh=e.target.checked;save()}};
+ sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(b.dataset.r){const v=b.dataset.r=='1';CF.rel=CF.rel===v?null:v;cfShow()}
+  if(b.dataset.l){const l=lureList()[b.dataset.l];$('cLu').value=l.name;$('cCo').value=l.color||'';$('cLc').value=l.cm||'';cfShow()}
+  if(a=='cam'){SHOT=CF.coin;$('cPh').click()}if(a=='gal'){SHOT=CF.coin;$('cGa').click()}
+  if(b.dataset.p){CF.main=+b.dataset.p;cfPic()}if(a=='px'){CF.pics.splice(CF.main,1);CF.main=0;cfPic()}
+  if(a=='close')close();if(a=='ok')cfSave()}}
+async function cfSave(){const f=CF;if(f.busy)return;const v=cfVal(),ft=cfT(f),live=!ft||Date.now()-ft<3600e3,gp=!f.pics.some(p=>p.cam)&&f.pics.find(p=>p.gps);stopRec();
+ if(!f.newCoin&&!v.cSp.trim()){toast(X('cfNoSp'),3000);$('cSp').closest('.cF').scrollIntoView({block:'center'});return}
+ f.busy=1;
+ // le geste « Enregistrer » garde aussi les photos de l'appareil photo dans le téléphone, pendant que la prise s'enregistre
+ const kp=S.keepPh===false?[]:f.pics.filter(x=>x.cam&&!x.kept),kept=kp.length?shareShot(kp.map(x=>x.file),localISO(new Date())).then(y=>{if(y)kp.forEach(x=>x.kept=true)}):null;
+ let p=gp?gp.gps:null,c=S.coins.find(x=>x.id==$('cSpot').value);const ko=m=>{f.busy=0;toast(m,3500)};if(!p&&live)try{p=await getPos()}catch(_){}
+ if(CF!=f)return;
+ if(f.newCoin){if(!p)return ko(vt('noPos'));const n={id:'c'+Date.now(),name:f.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(n);save();draw();CF=null;openCoin(n.id);return}
+ if(!c&&!p)return ko(X('cfPick'));
+ if(c&&p&&map.distance([p.lat,p.lon],[c.lat,c.lon])>400)p=null;
+ const d=ft?new Date(ft):new Date(),iso=localISO(d),id='v'+Date.now();let made=false;
+ if(!c){c={id:'c'+Date.now(),name:vt('autoSpot')+' '+d.toLocaleDateString(loc()),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[],auto:id};S.coins.push(c);made=true}
+ const la=p?p.lat:c.lat,lo=p?p.lon:c.lon,who=v.cWho.trim(),l={name:v.cLu.trim(),color:v.cCo.trim(),cm:+v.cLc||null};
+ const k={id,t:iso,lat:la,lon:lo,coinId:c.id,who,sp:spCanon(v.cSp.trim()),cm:+v.cCm||null,lure:l.name,lcol:l.color,lcm:l.cm,rel:v.rel??null,note:v.note.trim(),n:1,wx:null,moon:+moonAge(iso).toFixed(1),thumb:''};
+ if(f.pics.length){const m=f.pics[f.main]||f.pics[0];k.src='photo';k.thumb=m.thumb;await photoPut(id,m.big);for(const x of f.pics)if(x!=m)await moreAdd(k,x);const sh=f.pics.filter(x=>x.cam).map(x=>x.file);if(sh.length)LASTSHOT={id,files:sh}}
+ lureKeep(l,f.heard,f.said);S.catches.push(k);const auto=live&&startSes(true);
+ if(S.cur&&d.getTime()>=S.cur.start-(auto?3600e3:0))S.cur.catches.push({id,coin:c.name,sp:k.sp,cm:k.cm,who:who||'Moi'});
+ save();draw();drawCatches();badge();CF=null;close();
+ const say=()=>{toast(vt('done')+X('colon')+spName(k.sp)+(k.cm?' '+k.cm+' cm':''));
+ if(auto&&!stOf(c))autoUndo(S.cur);if(stOf(c))undoToast(X('pFish'),()=>{setSt(c,undefined,'pOk')},X('vYes'))};
+ if(kept)kept.then(say);else say();
+ const w=await weatherAt(la,lo,iso);if(w){k.wx=w;save()}}
+// autres photos d'une prise : k.more = clés dans « stekmap-photos », à côté de la photo principale (clé = id de la prise)
+const photoPut=(key,u)=>pdb('readwrite',o=>o.put(u,key)).catch(()=>{});
+async function moreAdd(k,p){const key=`${k.id}~${Date.now().toString(36)}${(k.more||[]).length}`;await photoPut(key,p.big);(k.more=k.more||[]).push(key)}
+const moreHas=key=>{const k=S.catches.find(x=>x.id==key.split('~')[0]);return k&&(k.more||[]).includes(key)};
+const uThumb=async u=>{const i=new Image();i.src=u;await i.decode();return thumbOf(i)};
+// touche une autre photo : elle devient la principale
+async function moreMain(k,key){const [a,b]=[await pdb('readonly',o=>o.get(k.id)),await pdb('readonly',o=>o.get(key))];if(!b)return;const t=await uThumb(b),was=a||k.thumb;await photoPut(k.id,b);if(was)await photoPut(key,was);else k.more=k.more.filter(x=>x!=key);delete k.th;k.thumb=t}
+$('bCatch').onclick=()=>shot();$('bVoice').onclick=()=>catchForm(null);
 
 // session
 // seuls les déplacements à pied comptent : au-dessus de 9 km/h c'est la voiture (ou le vélo), et on attend une minute
@@ -822,7 +986,7 @@ const pdb=(mode,fn)=>PDB.then(d=>new Promise((ok,ko)=>{const t=d.transaction('p'
 function photoKeep(id,img){try{const w=img.naturalWidth,h=img.naturalHeight,q=Math.min(1,1200/Math.max(w,h)),c=document.createElement('canvas');if(!w)return Promise.resolve();c.width=Math.round(w*q);c.height=Math.round(h*q);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.78);return pdb('readwrite',o=>o.put(u,id))}catch(_){return Promise.resolve()}}
 const photoDrop=id=>pdb('readwrite',o=>o.delete(id));
 // au démarrage, oublie les grandes photos des prises supprimées
-setTimeout(()=>pdb('readonly',o=>o.getAllKeys()).then(ks=>(ks||[]).forEach(id=>{const k=S.catches.find(x=>x.id==id);if(!k||!k.thumb&&!k.th)photoDrop(id)})),8000);
+setTimeout(()=>pdb('readonly',o=>o.getAllKeys()).then(ks=>(ks||[]).forEach(id=>{if(String(id).includes('~')){if(!moreHas(id))photoDrop(id);return}const k=S.catches.find(x=>x.id==id);if(!k||!k.thumb&&!k.th)photoDrop(id)})),8000);
 
 // arrivée près d'un coin
 let lastNear=null;
@@ -1112,14 +1276,6 @@ function thumbOf(img){const c=document.createElement('canvas'),z=160,w=img.natur
 let EXIFR=null;const loadExifr=()=>EXIFR||(EXIFR=new Promise((ok,ko)=>{const x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js';x.onload=()=>ok(window.exifr);x.onerror=ko;document.head.appendChild(x)}));
 function coinNear(la,lo){let b=null,bd=150;S.coins.forEach(c=>{const d=map.distance([la,lo],[c.lat,c.lon]);if(d<bd){bd=d;b=c}});return b}
 let LASTSHOT=null;
-async function addFromPhotos(files,cam){const ex=await loadExifr().catch(()=>null);let n=0,noGps=0;
- for(const f of files){toast(`Photo ${n+1} / ${files.length}…`,1500);let meta={};try{meta=ex?await ex.parse(f)||{}:{}}catch(_){}
-  let la=meta.latitude,lo=meta.longitude;if(la==null){noGps++;try{const p=await getPos();la=p.lat;lo=p.lon}catch(_){const c_=map.getCenter();la=c_.lat;lo=c_.lng}}
-  const d=meta.DateTimeOriginal instanceof Date?meta.DateTimeOriginal:new Date(f.lastModified||Date.now()),iso=localISO(d);
-  const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode()}catch(_){}
-  const k={id:'p'+Date.now()+n,t:iso,lat:la,lon:lo,coinId:(coinNear(la,lo)||{}).id||null,sp:'Brochet',who:'',cm:null,lure:'',note:'',n:1,src:'photo',wx:await weatherAt(la,lo,iso),moon:+moonAge(iso).toFixed(1),thumb:thumbOf(img)};
-  await photoKeep(k.id,img);URL.revokeObjectURL(img.src);S.catches.push(k);n++;if(cam)staleSes(false);const auto=cam&&startSes(true);if(S.cur&&(cam||d.getTime()>=S.cur.start)){S.cur.catches.push({id:k.id,coin:(S.coins.find(c=>c.id==k.coinId)||{}).name||'',sp:k.sp,cm:k.cm,who:'Moi'});badge()}if(cam){LASTSHOT={id:k.id,file:f};save();drawCatches();toast(T('logCamDone'),2500);catchSheet(k.id);if(auto)autoUndo(S.cur);return}}
- save();drawCatches();toast(X('phAdd',P('c',n))+(noGps?X('phNoGps',noGps):''),4000);logSheet()}
 // marges pour qu'aucun point ne se cache sous les boutons de la carte
 const FIT={paddingTopLeft:[40,150],paddingBottomRight:[90,110]};
 // prises sur la carte
@@ -1142,7 +1298,7 @@ document.querySelectorAll('#viewSw button').forEach(x=>x.onclick=()=>{setView(x.
 function bars(title,entries,total){const mx=Math.max(1,...entries.map(e=>e[1]));return `<h3 style="font-size:20px;margin-top:12px">${title}</h3><div class="bars">${entries.map(([l,v])=>`<div><span>${esc(l)}</span><i style="width:${100*v/mx}%"></i><span>${Math.round(100*v/total)} %</span></div>`).join('')}</div>`}
 function logSheet(){const C=S.catches.filter(k=>k.t),N=C.length;
  let html=`<h2 style="font-size:30px">${T('logTitle')}</h2>
- <div class="row"><button class="primary" id="lgCam">${T('logCam')}</button><input id="lgCF" type="file" accept="image/*" capture="environment" hidden></div>
+ <div class="row"><button class="primary" id="lgCam">${T('logCam')}</button></div>
  <div class="row"><button id="lgPhoto">${X('iT')}</button></div>
  <div class="row"><button id="lgMap">${T('logShowMap')}</button></div>`;
  html+=sesList();
@@ -1151,7 +1307,7 @@ function logSheet(){const C=S.catches.filter(k=>k.t),N=C.length;
    const co=S.coins.find(c=>c.id==k.coinId);html+=`<button class="crow" data-cid="${esc(k.id)}">${k.thumb?`<img src="${k.thumb}" alt="">`:'<span class="ph"></span>'}<span style="flex:1"><b>${esc(spName(k.sp||'Brochet'))}${k.cm?' '+k.cm+' cm':''}</b> · ${k.t.slice(11,16)}${co?' · '+esc(co.name):''}<br><small class="muted">${esc(wxLine(k.wx)||k.wxText||'')}</small></span>›</button>`})}
  else html+=`<p class="muted">${T('logEmpty')}</p>`;
  open(html);
- $('lgCam').onclick=()=>$('lgCF').click();$('lgCF').onchange=e=>{const f=e.target.files[0];if(f)addFromPhotos([f],true)};$('lgPhoto').onclick=iOpen;
+ $('lgCam').onclick=()=>shot();$('lgPhoto').onclick=iOpen;
  $('lgMap').onclick=()=>{close();setView('photos');const P=S.catches.filter(k=>k.lat!=null);if(P.length){away();map.fitBounds(L.latLngBounds(P.map(k=>[k.lat,k.lon])).pad(.1),FIT)}};
  sc.onclick=e=>{const b=e.target.closest('[data-cid]'),q=e.target.closest('[data-ses]');if(b)catchSheet(b.dataset.cid);if(q){const x=S.sessions[q.dataset.ses];close();sumOpen(x)}}}
 // statistiques tirées du carnet
@@ -1180,30 +1336,34 @@ function removeCatch(k){const before={catches:S.catches,coins:S.coins},ses=[S.cu
  undoToast(X('cGone'),()=>{S.catches.push(k);S.coins.push(...gone);ses.forEach(([s,c])=>{const m=(c||[]).find(x=>x.id===k.id);if(m)s.catches.push(m)});show();catchSheet(k.id)})}
 function undoToast(msg,fn,label){const u=$('undo'),b=u.querySelector('button');u.querySelector('span').textContent=msg;b.textContent=label||X('undo');u.style.display='flex';clearTimeout(u._h);const hide=()=>u.style.display='none';u._h=setTimeout(hide,7000);b.onclick=()=>{hide();fn()}}
 function catchSheet(id){const k=S.catches.find(x=>x.id==id);if(!k)return;const co=S.coins.find(c=>c.id==k.coinId);const z=k.lat!=null?zoneAt(k.lat,k.lon):null;
- open(`${k.thumb?`<img src="${k.thumb}" alt="" style="width:160px;height:160px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 8px">`:''}
+ open(`${k.thumb?`<div class="cBig"><img id="kBig" src="${k.thumb}" alt=""></div>${(k.more||[]).length?`<div class="cTh">${k.more.map((m,i)=>`<button type="button" data-m="${esc(m)}" aria-label="${X('cfNth',i+2)}"><img alt=""></button>`).join('')}</div><p class="muted" style="margin:4px 0">${X('cfBest')}</p>`:''}`:''}
  <h2 style="font-size:26px">${esc(spName(k.sp||'Brochet'))}${k.cm?' '+k.cm+' cm':''}</h2>
  <p class="muted" style="margin:4px 0">${new Date(k.t).toLocaleString(loc(),{dateStyle:'full',timeStyle:'short'})}${co?' · '+esc(co.name):''}</p>
  ${z?`<span class="pill" style="background:${z.cat=='mine'?ZC.mine:ZC.other}">${esc(z.org)}</span>`:''}
 ${LASTSHOT&&LASTSHOT.id==k.id?`<div class="row"><button class="primary" data-k="gal">${T('logSaveGal')}</button></div><p class="muted" style="margin:2px 0 8px;font-size:13px">${T('logSaveGalS')}</p>`:''}
- <div class="row"><button type="button" data-k="phRep">${X(k.thumb?'phRep':'phAddC')}</button>${k.thumb?`<button type="button" data-k="phDel" style="color:#B91C1C">${X('phDel')}</button>`:''}</div><div class="row"><button type="button" class="danger" data-k="del">${T('delCatch')}</button></div><input id="kPh" type="file" accept="image/*" hidden>
+ <div class="row">${k.thumb&&(k.more||[]).length+1>=PMAX?'':`<button type="button" data-k="phRep">${X('phMore')}</button>`}${k.thumb?`<button type="button" data-k="phDel" style="color:#B91C1C">${X('phDel')}</button>`:''}</div><div class="row"><button type="button" class="danger" data-k="del">${T('delCatch')}</button></div><input id="kPh" type="file" accept="image/*" multiple hidden>
  <div class="grid2">${k.wx?`<div class="tile"><small>${T('logTemp')}</small><b>${Math.round(k.wx.temp)} °C</b></div><div class="tile"><small>${T('logPress')}</small><b>${Math.round(k.wx.p)} hPa ${k.wx.d3!=null?(k.wx.d3<=-1?'↘':k.wx.d3>=1?'↗':'→'):''}</b></div>
  <div class="tile"><small>${T('logWind')}</small><b>${Math.round(k.wx.wind)} km/h ${windDir(k.wx.wdir)}</b></div><div class="tile"><small>${T('logSky')}</small><b>${k.wx.cloud} %</b></div>`:''}
  ${k.moon!=null?`<div class="tile"><small>${T('logMoon')}</small><b>${moonName(k.moon)}</b></div>`:''}</div>
  <div class="grid2"><div><label for="kSp">${T('logSpecies')}</label><input id="kSp" type="text" value="${esc(spName(k.sp||''))}"></div><div><label for="kCm">${T('logSize')}</label><input id="kCm" type="number" inputmode="numeric" value="${k.cm||''}"></div>
- <div><label for="kWho">${T('logWho')}</label><input id="kWho" type="text" value="${esc(k.who=='Moi'?'':k.who||'')}" placeholder="${T('logMe')}"></div><div><label for="kLure">${T('logLure')}</label><input id="kLure" type="text" value="${esc(k.lure||'')}"></div></div>
+ <div><label for="kWho">${T('logWho')}</label><input id="kWho" type="text" value="${esc(k.who=='Moi'?'':k.who||'')}" placeholder="${T('logMe')}"></div><div><label for="kLure">${T('logLure')}</label><input id="kLure" type="text" value="${esc(k.lure||'')}"></div>
+ <div><label for="kCo">${X('cfCo')}</label><input id="kCo" type="text" value="${esc(k.lcol||'')}"></div><div><label for="kLc">${T('logLure')} · ${X('cfLc')}</label><input id="kLc" type="number" inputmode="decimal" step="any" value="${k.lcm||''}"></div></div>
+ <label for="kRel">${X('cfRel')}</label><select id="kRel"><option value="">–</option><option value="1" ${k.rel===true?'selected':''}>${X('relY')}</option><option value="0" ${k.rel===false?'selected':''}>${X('relN')}</option></select>
  <label for="kNote">${X('note')}</label><textarea id="kNote" rows="2">${esc(k.note||'')}</textarea>
  <div class="row"><button data-k="map">${T('logOnMap')}</button><button class="primary" data-k="save">${T('save')}</button></div>
  <div class="row"><button data-k="back">‹ ${SUM?X('session'):T('logTitle')}</button></div>`);
- const keep=()=>{k.sp=spCanon($('kSp').value.trim())||'Brochet';k.cm=+$('kCm').value||null;k.who=$('kWho').value.trim();k.lure=$('kLure').value.trim();k.note=$('kNote').value;save();};
- $('kPh').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);try{await img.decode();const had=!!k.thumb;keep();delete k.th;k.thumb=thumbOf(img);await photoKeep(k.id,img);if(LASTSHOT&&LASTSHOT.id==k.id)LASTSHOT=null;save();drawCatches();catchSheet(k.id);toast(X(had?'phNew':'phOk'),1800)}catch(_){toast(X('phBad'),3000)}URL.revokeObjectURL(img.src)};
- sc.onclick=e=>{const a=e.target.dataset.k;if(!a)return;
+ const keep=()=>{k.sp=spCanon($('kSp').value.trim())||'Brochet';k.cm=+$('kCm').value||null;k.who=$('kWho').value.trim();k.lure=$('kLure').value.trim();k.lcol=$('kCo').value.trim();k.lcm=+$('kLc').value||null;k.rel=$('kRel').value?$('kRel').value=='1':null;k.note=$('kNote').value;save();};
+ $('kPh').onchange=async e=>{const L_=[...e.target.files];if(!L_.length)return;let n=0,bad=0;keep();for(const f of L_){if(k.thumb&&(k.more||[]).length+1>=PMAX){toast(X('cfMax',PMAX),3500);break}try{const p=await shrink(f);if(k.thumb)await moreAdd(k,p);else{delete k.th;k.thumb=p.thumb;await photoPut(k.id,p.big)}n++}catch(_){bad++}}
+  save();drawCatches();if(sheet.classList.contains('open')&&$('kPh')==e.target)catchSheet(k.id);if(bad)toast(X('phBad'),3000);else if(n)toast(X('phOk'),1800)};
+ if(k.thumb&&$('kBig'))pdb('readonly',o=>o.get(k.id)).then(u=>{if(u&&$('kBig'))$('kBig').src=u}).catch(()=>{});
+ (k.more||[]).forEach(key=>pdb('readonly',o=>o.get(key)).then(u=>{const b=sc.querySelector(`[data-m="${key}"] img`);if(u&&b)b.src=u}).catch(()=>{}));
+ sc.onclick=async e=>{const mb=e.target.closest('[data-m]');if(mb){keep();try{await moreMain(k,mb.dataset.m)}catch(_){}save();drawCatches();if(sheet.classList.contains('open'))catchSheet(k.id);return}const a=e.target.dataset.k;if(!a)return;
   if(a=='phRep')$('kPh').click();
-  if(a=='phDel'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=T('sure');return}keep();delete k.th;k.thumb='';photoDrop(k.id);if(LASTSHOT&&LASTSHOT.id==k.id)LASTSHOT=null;save();drawCatches();catchSheet(k.id);toast(X('phGone'),2500)}
+  if(a=='phDel'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent=T('sure');return}keep();const nx=(k.more||[])[0];if(nx)try{await moreMain(k,nx)}catch(_){}else{delete k.th;k.thumb=''}if(nx){k.more=k.more.filter(x=>x!=nx);photoDrop(nx)}else photoDrop(k.id);if(LASTSHOT&&LASTSHOT.id==k.id)LASTSHOT=null;save();drawCatches();catchSheet(k.id);toast(X('phGone'),2500)}
   if(a=='save'){keep();toast(T('saved'),1200);catchBack()}
   if(a=='map'&&k.lat!=null){sumClose();close();if((S.view||'coins')=='coins')setView('both');away();map.setView([k.lat,k.lon],17)}
   if(a=='back')catchBack();
-  if(a=='gal'&&LASTSHOT){const f=LASTSHOT.file;(async()=>{try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(err){if(err&&err.name=='AbortError')return}
-   const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download='stekmap-'+k.t.replace(/[:T]/g,'-')+'.jpg';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)})()}
+  if(a=='gal'&&LASTSHOT)shareShot(LASTSHOT.files,k.t);
   if(a=='del'){if(e.target.dataset.sure){removeCatch(k);catchBack()}else{e.target.dataset.sure=1;e.target.textContent=T('sure')}}}}
 $('bLog').onclick=()=>{menu(false);logSheet()};$('bStat').onclick=()=>{menu(false);statSheet()};
 
@@ -1716,7 +1876,8 @@ const NAV={day:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  pro:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><path d="M10 8.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1.1M12 14v.01"/></svg>','nPro',()=>setPro(true)],
  fish:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-2l5-4v12l-5-4c-4 4-10 3-13-2z"/><path d="M7.5 11v.01"/></svg>','nFish',()=>startSes()],
  coins:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>','myC',()=>listCoins()],
- catch:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>','nCatch',()=>catchForm(null)],
+ catch:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/></svg>','nCatch',()=>shot()],
+ voice:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>','nVoice',()=>catchForm(null)],
  spot:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg>','nSpot',()=>spotHere()],
  log:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>','nLog',()=>logSheet()],
  stat:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>','nStat',()=>$(`bStat`).onclick()]};
