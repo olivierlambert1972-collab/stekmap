@@ -74,6 +74,12 @@ input[type=text],input[type=number],input[type=email],input[type=password],texta
 .cBig{position:relative}.cBig>img{width:100%;height:170px;object-fit:cover;border-radius:18px;display:block}.cBig button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;padding:0;background:#fff;box-shadow:0 2px 8px #0005}.cTh{display:flex;gap:8px;margin-top:8px;overflow-x:auto}.cTh button{flex:none;padding:0;width:60px;height:60px;border-radius:14px;border:3px solid transparent;overflow:hidden}.cTh button.on{border-color:var(--acc)}.cTh img{width:100%;height:100%;object-fit:cover;display:block}#cPic{margin-top:10px}#cPic .row{margin:8px 0}#cPic p{margin:6px 0 0}.cCam{display:flex;align-items:center;justify-content:center;gap:8px}.cCam svg{width:24px;height:24px}.cKp{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 0;font-size:16px}.cKp input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--ok)}
 .cG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cF{border:2px dashed #A9B8AC;border-radius:16px;padding:8px 10px 10px;min-width:0}.cF.ok{border:2px solid var(--ok)}.cF label,.cL{margin:0 0 4px;display:block}.cF.ok>label::after,.cF.ok>.cL::after{content:' ✓';color:var(--ok);font-weight:700}.cF .cG{margin-top:8px}.cW{grid-column:1/-1}.cR{display:flex;gap:8px}.cR button{flex:1;border:2px solid transparent}.cR button.on{background:#fff;border-color:var(--ok);color:var(--ok)}#cMy:empty{display:none}#cMy{margin:8px 0 0}
 #sheet select{width:100%}
+#vs{position:fixed;inset:0;z-index:950;background:#fff;display:none;flex-direction:column;gap:8px;padding:calc(var(--st) + 8px) 14px calc(var(--sb) + 12px);overflow-y:auto;overscroll-behavior:contain}
+.vT{display:flex;align-items:center;gap:10px;flex:none}.vT img{width:48px;height:48px;border-radius:12px;object-fit:cover}.vT h2{flex:1;margin:0;font-size:26px}.vT button{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;flex:none}
+.vG{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}.vG[hidden]{display:none}.vC{border:2px dashed #A9B8AC;border-radius:16px;background:#fff;padding:6px 12px 8px;min-width:0;min-height:60px;text-align:left;display:block;color:var(--ink)}.vC.w{grid-column:1/-1}.vC small{display:block;font-size:14px;font-weight:600;color:var(--mute)}.vC>b{display:block;font-size:20px;line-height:1.2;overflow-wrap:anywhere;color:var(--mute);font-weight:500}.vC.ok{border:2px solid var(--ok)}.vC.ok small::after{content:' ✓';color:var(--ok);font-weight:700}.vC.ok>b{color:var(--ink);font-weight:700}.vC.aim{border:2px solid var(--acc);box-shadow:0 0 0 3px #C2410C33}.vR span{display:flex;gap:8px;margin-top:4px}.vR button{flex:1;min-height:44px;border:2px solid transparent}.vR button.on{background:#fff;border-color:var(--ok);color:var(--ok)}
+.vS{display:flex;gap:8px;overflow-x:auto;flex:none}.vS:empty,.vN:empty{display:none}.vS button{flex:none;min-height:44px;font-size:15px;padding:0 14px}.vH{margin:0;flex:1 0 44px;font-size:17px;line-height:1.3;color:var(--ink)}.vH.ex{color:var(--mute)}
+.vM{display:flex;align-items:center;gap:14px;flex:none}.vM .mic{width:76px;height:76px;margin:0;flex:none;background:var(--deep);padding:0}.vM .mic.rec{background:var(--acc)}.vM b{display:block;font-size:18px;line-height:1.2}.vM span{font-size:14px;color:var(--mute)}.vB{display:flex;gap:8px;flex:none}.vB button{flex:1}
+@media(max-height:600px){#vs{gap:6px}.vC{min-height:54px;padding:4px 12px 6px}.vM .mic{width:60px;height:60px}.vT img{width:40px;height:40px}}
 .mic.rec{animation:pulse 1s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px #c2410c33}}
 .muted{color:var(--mute);font-size:14px}
@@ -273,10 +279,10 @@ en:{"close":"Close","cancel":"Cancel","save":"Save","del":"Delete","sure":"Tap a
 Object.entries({"fr":{"nDay":"Préparer","nPro":"Prospecter","nFish":"Pêcher","nLog":"Carnet","nStat":"Stats","nSpot":"Coin ici","nCatch":"Prise","nCatchV":"Prise à la voix","nPlus":"Ajouter une prise ou un coin","proHere":"À prospecter ici","proQuit":"Quitter","proHint":"Touche l'eau pour poser un coin à prospecter","mFind":"Chercher un lieu","mFish":"Démarrer une session","mImp":"Importer","mGm":"Coins de Google Maps","mPh":"Prises depuis des photos","mApp":"Réglages","mNav":"Choisir mes boutons","mNavS":"La barre du bas, à ta façon","navH":"Mes boutons","navS":"Choisis ce que tu veux en bas de la carte. Ce que tu enlèves reste dans le menu ou sous le bouton +.","navN":"Bouton {0}","navE":"Vide","navR":"Remettre comme au début","navMin":"Garde au moins un bouton","autoOn":"Session démarrée avec ta prise","autoNo":"Pas de session","autoIn":"démarre ta session","autoEnd":"Session d'avant terminée à {0}. Elle est dans ton carnet.","bkCat":"Importer des prises (fichier)"},"nl":{"nDay":"Plannen","nPro":"Verkennen","nFish":"Vissen","nLog":"Logboek","nStat":"Cijfers","nSpot":"Stek hier","nCatch":"Vangst","nCatchV":"Vangst inspreken","nPlus":"Vangst of stek toevoegen","proHere":"Hier verkennen","proQuit":"Stoppen","proHint":"Tik op het water om een stek om te verkennen te plaatsen","mFind":"Plaats zoeken","mFish":"Sessie starten","mImp":"Importeren","mGm":"Stekken uit Google Maps","mPh":"Vangsten uit foto's","mApp":"Instellingen","mNav":"Mijn knoppen kiezen","mNavS":"De balk onderaan, zoals jij wilt","navH":"Mijn knoppen","navS":"Kies wat je onder de kaart wilt. Wat je weghaalt, blijft in het menu of onder de knop +.","navN":"Knop {0}","navE":"Leeg","navR":"Terug naar de standaard","navMin":"Houd minstens één knop over","autoOn":"Sessie gestart met je vangst","autoNo":"Geen sessie","autoIn":"start je sessie","autoEnd":"Vorige sessie gestopt om {0}. Je vindt haar in je logboek.","bkCat":"Vangsten importeren (bestand)"},"de":{"nDay":"Planen","nPro":"Erkunden","nFish":"Angeln","nLog":"Fangbuch","nStat":"Statistik","nSpot":"Spot hier","nCatch":"Fang","nCatchV":"Fang einsprechen","nPlus":"Fang oder Spot hinzufügen","proHere":"Hier erkunden","proQuit":"Beenden","proHint":"Tippe auf das Wasser, um einen Spot zum Erkunden zu setzen","mFind":"Ort suchen","mFish":"Session starten","mImp":"Importieren","mGm":"Spots aus Google Maps","mPh":"Fänge aus Fotos","mApp":"Einstellungen","mNav":"Meine Tasten wählen","mNavS":"Die Leiste unten, wie du sie willst","navH":"Meine Tasten","navS":"Wähle, was du unter der Karte haben willst. Was du entfernst, bleibt im Menü oder unter der Taste +.","navN":"Taste {0}","navE":"Leer","navR":"Auf Standard zurücksetzen","navMin":"Behalte mindestens eine Taste","autoOn":"Session mit deinem Fang gestartet","autoNo":"Keine Session","autoIn":"startet deine Session","autoEnd":"Vorige Session um {0} beendet. Du findest sie im Fangbuch.","bkCat":"Fänge importieren (Datei)"},"en":{"nDay":"Plan","nPro":"Scout","nFish":"Fish","nLog":"Log","nStat":"Stats","nSpot":"Spot here","nCatch":"Catch","nCatchV":"Catch by voice","nPlus":"Add a catch or a spot","proHere":"Scout here","proQuit":"Quit","proHint":"Tap the water to add a spot to scout","mFind":"Find a place","mFish":"Start a session","mImp":"Import","mGm":"Spots from Google Maps","mPh":"Catches from photos","mApp":"Settings","mNav":"Choose my buttons","mNavS":"The bottom bar, your way","navH":"My buttons","navS":"Choose what you want below the map. Whatever you remove stays in the menu or under the + button.","navN":"Button {0}","navE":"Empty","navR":"Back to default","navMin":"Keep at least one button","autoOn":"Session started with your catch","autoNo":"No session","autoIn":"starts your session","autoEnd":"Previous session ended at {0}. It is in your log.","bkCat":"Import catches (file)"}}).forEach(([l,t])=>Object.assign(UI[l],t));
 // textes de la nouvelle prise
 Object.entries({
-fr:{cfKeep:'Garder aussi dans les photos du téléphone',cfMore:'Encore une photo',cfBest:'Touche la plus belle pour la mettre en premier.',cfNth:'Photo {0}',cfMax:'{0} photos au maximum par prise',cfOpt:'La photo est facultative : tu peux l\'ajouter plus tard.',phMore:'Ajouter des photos',nVoice:'Voix',nCatchS:'photo, puis à la voix',nVoiceT:'Prise sans photo',nVoiceS:'à la voix',cfH:'Nouvelle prise',cfTip:'Touche le micro et dis tout d\'une traite',cfSay:'à dire',cfLu:'marque, modèle ou type',cfCo:'Coloris',cfLc:'Taille (cm)',cfRel:'Le poisson',relY:'Relâché',relN:'Gardé',cfOther:'Autre poisson…',cfLang:'Langue du micro',cfRe:'Refaire la photo',cfGal:'Choisir dans mes photos',cfAt:'Photo prise à {0}',cfOld:'Cette photo date du {0}. Pour une ancienne prise : menu, Importer mes photos.',cfNoSp:'Quel poisson as-tu pris ?',cfPick:'Position introuvable : choisis le coin dans la liste',cfLost:'Prise pas enregistrée',cfBack:'Reprendre'},
-nl:{cfKeep:'Ook bewaren in de foto\'s van de telefoon',cfMore:'Nog een foto',cfBest:'Tik op de mooiste om die vooraan te zetten.',cfNth:'Foto {0}',cfMax:'Maximaal {0} foto\'s per vangst',cfOpt:'Een foto hoeft niet: je kunt die later toevoegen.',phMore:'Foto\'s toevoegen',nVoice:'Stem',nCatchS:'foto, daarna inspreken',nVoiceT:'Vangst zonder foto',nVoiceS:'inspreken',cfH:'Nieuwe vangst',cfTip:'Tik op de microfoon en zeg alles in één keer',cfSay:'nog zeggen',cfLu:'merk, model of soort',cfCo:'Kleur',cfLc:'Lengte (cm)',cfRel:'De vis',relY:'Teruggezet',relN:'Meegenomen',cfOther:'Andere vis…',cfLang:'Taal van de microfoon',cfRe:'Nieuwe foto',cfGal:'Kies uit mijn foto\'s',cfAt:'Foto gemaakt om {0}',cfOld:'Deze foto is van {0}. Voor een oude vangst: menu, Mijn foto\'s importeren.',cfNoSp:'Welke vis heb je gevangen?',cfPick:'Positie niet gevonden: kies de stek in de lijst',cfLost:'Vangst niet opgeslagen',cfBack:'Verdergaan'},
-de:{cfKeep:'Auch in den Fotos des Telefons behalten',cfMore:'Noch ein Foto',cfBest:'Tippe auf das schönste, um es nach vorn zu setzen.',cfNth:'Foto {0}',cfMax:'Höchstens {0} Fotos pro Fang',cfOpt:'Ein Foto ist freiwillig: Du kannst es später hinzufügen.',phMore:'Fotos hinzufügen',nVoice:'Stimme',nCatchS:'Foto, dann einsprechen',nVoiceT:'Fang ohne Foto',nVoiceS:'einsprechen',cfH:'Neuer Fang',cfTip:'Tippe auf das Mikrofon und sag alles auf einmal',cfSay:'noch sagen',cfLu:'Marke, Modell oder Art',cfCo:'Farbe',cfLc:'Länge (cm)',cfRel:'Der Fisch',relY:'Zurückgesetzt',relN:'Mitgenommen',cfOther:'Anderer Fisch…',cfLang:'Sprache des Mikrofons',cfRe:'Neues Foto',cfGal:'Aus meinen Fotos wählen',cfAt:'Foto von {0} Uhr',cfOld:'Dieses Foto ist vom {0}. Für einen alten Fang: Menü, Meine Fotos importieren.',cfNoSp:'Welchen Fisch hast du gefangen?',cfPick:'Position nicht gefunden: Wähle den Spot in der Liste',cfLost:'Fang nicht gespeichert',cfBack:'Weitermachen'},
-en:{cfKeep:'Also keep in the phone\'s photos',cfMore:'Another photo',cfBest:'Tap the best one to put it first.',cfNth:'Photo {0}',cfMax:'At most {0} photos per catch',cfOpt:'The photo is optional: you can add it later.',phMore:'Add photos',nVoice:'Voice',nCatchS:'photo, then by voice',nVoiceT:'Catch without photo',nVoiceS:'by voice',cfH:'New catch',cfTip:'Tap the microphone and say it all in one go',cfSay:'to say',cfLu:'brand, model or type',cfCo:'Colour',cfLc:'Size (cm)',cfRel:'The fish',relY:'Released',relN:'Kept',cfOther:'Other fish…',cfLang:'Microphone language',cfRe:'Retake photo',cfGal:'Choose from my photos',cfAt:'Photo taken at {0}',cfOld:'This photo is from {0}. For an old catch: menu, Import my photos.',cfNoSp:'Which fish did you catch?',cfPick:'Position not found: choose the spot from the list',cfLost:'Catch not saved',cfBack:'Continue'}
+fr:{vsOn:'Je t\'écoute, prends ton temps',vsWait:'Un instant…',vsOff:'Touche le micro pour continuer',vsTap:'Touche une case pour la dire ou la redire.',vsNow:'dis-le…',vsHand:'Corriger à la main',vsLc:'Taille du leurre',cfKeep:'Garder aussi dans les photos du téléphone',cfMore:'Encore une photo',cfBest:'Touche la plus belle pour la mettre en premier.',cfNth:'Photo {0}',cfMax:'{0} photos au maximum par prise',cfOpt:'La photo est facultative : tu peux l\'ajouter plus tard.',phMore:'Ajouter des photos',nVoice:'Voix',nCatchS:'photo, puis à la voix',nVoiceT:'Prise sans photo',nVoiceS:'à la voix',cfH:'Nouvelle prise',cfTip:'Touche le micro et raconte ta prise',cfSay:'à dire',cfLu:'marque, modèle ou type',cfCo:'Coloris',cfLc:'Taille (cm)',cfRel:'Le poisson',relY:'Relâché',relN:'Gardé',cfOther:'Autre poisson…',cfLang:'Langue du micro',cfRe:'Refaire la photo',cfGal:'Choisir dans mes photos',cfAt:'Photo prise à {0}',cfOld:'Cette photo date du {0}. Pour une ancienne prise : menu, Importer mes photos.',cfNoSp:'Quel poisson as-tu pris ?',cfPick:'Position introuvable : choisis le coin dans la liste',cfLost:'Prise pas enregistrée',cfBack:'Reprendre'},
+nl:{vsOn:'Ik luister, neem je tijd',vsWait:'Een ogenblik…',vsOff:'Tik op de microfoon om verder te gaan',vsTap:'Tik op een vak om het (opnieuw) te zeggen.',vsNow:'zeg het…',vsHand:'Met de hand aanpassen',vsLc:'Lengte kunstaas',cfKeep:'Ook bewaren in de foto\'s van de telefoon',cfMore:'Nog een foto',cfBest:'Tik op de mooiste om die vooraan te zetten.',cfNth:'Foto {0}',cfMax:'Maximaal {0} foto\'s per vangst',cfOpt:'Een foto hoeft niet: je kunt die later toevoegen.',phMore:'Foto\'s toevoegen',nVoice:'Stem',nCatchS:'foto, daarna inspreken',nVoiceT:'Vangst zonder foto',nVoiceS:'inspreken',cfH:'Nieuwe vangst',cfTip:'Tik op de microfoon en vertel over je vangst',cfSay:'nog zeggen',cfLu:'merk, model of soort',cfCo:'Kleur',cfLc:'Lengte (cm)',cfRel:'De vis',relY:'Teruggezet',relN:'Meegenomen',cfOther:'Andere vis…',cfLang:'Taal van de microfoon',cfRe:'Nieuwe foto',cfGal:'Kies uit mijn foto\'s',cfAt:'Foto gemaakt om {0}',cfOld:'Deze foto is van {0}. Voor een oude vangst: menu, Mijn foto\'s importeren.',cfNoSp:'Welke vis heb je gevangen?',cfPick:'Positie niet gevonden: kies de stek in de lijst',cfLost:'Vangst niet opgeslagen',cfBack:'Verdergaan'},
+de:{vsOn:'Ich höre zu, lass dir Zeit',vsWait:'Einen Moment…',vsOff:'Tippe auf das Mikrofon, um weiterzumachen',vsTap:'Tippe auf ein Feld, um es (neu) zu sagen.',vsNow:'sag es…',vsHand:'Von Hand ändern',vsLc:'Köderlänge',cfKeep:'Auch in den Fotos des Telefons behalten',cfMore:'Noch ein Foto',cfBest:'Tippe auf das schönste, um es nach vorn zu setzen.',cfNth:'Foto {0}',cfMax:'Höchstens {0} Fotos pro Fang',cfOpt:'Ein Foto ist freiwillig: Du kannst es später hinzufügen.',phMore:'Fotos hinzufügen',nVoice:'Stimme',nCatchS:'Foto, dann einsprechen',nVoiceT:'Fang ohne Foto',nVoiceS:'einsprechen',cfH:'Neuer Fang',cfTip:'Tippe auf das Mikrofon und erzähl von deinem Fang',cfSay:'noch sagen',cfLu:'Marke, Modell oder Art',cfCo:'Farbe',cfLc:'Länge (cm)',cfRel:'Der Fisch',relY:'Zurückgesetzt',relN:'Mitgenommen',cfOther:'Anderer Fisch…',cfLang:'Sprache des Mikrofons',cfRe:'Neues Foto',cfGal:'Aus meinen Fotos wählen',cfAt:'Foto von {0} Uhr',cfOld:'Dieses Foto ist vom {0}. Für einen alten Fang: Menü, Meine Fotos importieren.',cfNoSp:'Welchen Fisch hast du gefangen?',cfPick:'Position nicht gefunden: Wähle den Spot in der Liste',cfLost:'Fang nicht gespeichert',cfBack:'Weitermachen'},
+en:{vsOn:'I\'m listening, take your time',vsWait:'One moment…',vsOff:'Tap the microphone to continue',vsTap:'Tap a box to say it, or say it again.',vsNow:'say it…',vsHand:'Edit by hand',vsLc:'Lure size',cfKeep:'Also keep in the phone\'s photos',cfMore:'Another photo',cfBest:'Tap the best one to put it first.',cfNth:'Photo {0}',cfMax:'At most {0} photos per catch',cfOpt:'The photo is optional: you can add it later.',phMore:'Add photos',nVoice:'Voice',nCatchS:'photo, then by voice',nVoiceT:'Catch without photo',nVoiceS:'by voice',cfH:'New catch',cfTip:'Tap the microphone and tell us about your catch',cfSay:'to say',cfLu:'brand, model or type',cfCo:'Colour',cfLc:'Size (cm)',cfRel:'The fish',relY:'Released',relN:'Kept',cfOther:'Other fish…',cfLang:'Microphone language',cfRe:'Retake photo',cfGal:'Choose from my photos',cfAt:'Photo taken at {0}',cfOld:'This photo is from {0}. For an old catch: menu, Import my photos.',cfNoSp:'Which fish did you catch?',cfPick:'Position not found: choose the spot from the list',cfLost:'Catch not saved',cfBack:'Continue'}
 }).forEach(([l,t])=>Object.assign(UI[l],t));
 const uiLang=()=>UI[(S.profile||{}).lang]?S.profile.lang:'fr';
 // textes de la session de pêche
@@ -753,7 +759,7 @@ const NLNUM=(()=>{const m={},u=['','een','twee','drie','vier','vijf','zes','zeve
  const b={...m};u.forEach((w,i)=>{if(i)b[w]=i});m.honderd=100;for(const w in b){m['honderd'+w]=100+b[w];m['honderden'+w]=100+b[w]}return m})();
 const nlDigits=t=>t.replace(/honderd\s+(en\s+)?(?=[a-zë])/gi,(x,_,i,s)=>{const w=(s.slice(i+x.length).match(/^[a-zë]+/i)||[''])[0].toLowerCase().replace(/ë/g,'e');return NLNUM['honderd'+w]?'honderd':x}).replace(/[a-zë]+/gi,w=>NLNUM[w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')]||w);
 const NOTNAME=/^(een|de|het|mijn|mooie|grote|kleine|dikke|nieuwe|weer|nog|vangst|gevangen|ik|nu|hier|net|eerste|tweede|derde|laatste|vandaag|ja|oké|ok|dit|dat|was|is|met|en|van|wat|flinke|leuke)$/i;
-function parse(txt){if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?;](?!\d)/g,' , ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
+function parse(txt){if(vLang().startsWith('fr'))txt=txt.replace(/(^|[\s,])broch(?:er|ers|é|és|ée|ez|ait|e|es|ette|ettes)(?=[\s,.]|$)/gi,'$1brochet').replace(/(^|[\s,])cendres?(?=[\s,.]|$)/gi,'$1sandre').replace(/(^|[\s,])(?:ah|bah|ben|bon|alors|donc|voilà|enfin|euh+|heu+)(?=[\s,.]|$)/gi,'$1');if(vLang().startsWith('nl'))txt=nlDigits(txt);let t=' '+txt.toLowerCase().replace(/[.!?;](?!\d)/g,' , ')+' ';const nl=vLang().startsWith('nl'),r={raw:txt};
  // le leurre d'abord, puis l'espèce et la taille du poisson dans le reste de la phrase
  const pre="(?: (?:et|en|and|und|puis|weer|ik|heb|hem|haar|is|was|il a été|été|on l'a|je l'ai|poisson|vis|ist|wurde))*",cut=w=>{const m=t.match(new RegExp(pre+' (?:'+w+')(?= )'));if(m)t=t.replace(m[0],' , ');return !!m};
  if(cut("(?:pas|niet|nicht|not) (?:relâch\\S*|relach\\S*|teruggezet|zurückgesetzt|released)|gardée?|conservée?|meegenomen|gehouden|mitgenommen|behalten|kept"))r.rel=false;else if(cut("relâch\\S*|relach\\S*|remise? à l'eau|no[ -]?kill|teruggezet|terug gezet|losgelaten|vrijgelaten|zurückgesetzt|freigelassen|released|catch and release"))r.rel=true;
@@ -784,14 +790,76 @@ const spName=n=>{const i=OPT.species.fr.indexOf(n);return i<0?n:(OPT.species[(S.
 // et l'inverse, quand on corrige l'espèce à la main dans une autre langue
 const spCanon=v=>{const f=v.toLowerCase();for(const l of [(S.profile||{}).lang,'fr','nl','de','en']){const i=(OPT.species[l]||[]).findIndex(n=>n.toLowerCase()==f);if(i>=0)return OPT.species.fr[i]}return v};
 let rec=null;
-function stopRec(){try{rec&&rec.stop()}catch(_){}rec=null}
-function listen(onText){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast(vt('kb'),3000);$('vTxt').focus();return}
- const me_=rec=new SR();rec.lang=vLang();rec.interimResults=true;rec.continuous=false;$('mic').classList.add('rec');
- rec.onresult=e=>{if(rec==me_)onText([...e.results].map(x=>x[0].transcript).join(' '))};
- rec.onerror=e=>{if(e.error=='aborted')return;toast(vt(/not-allowed|language-not-supported|audio-capture/.test(e.error)?'off':'bad'),3500)};
- rec.onend=()=>{if(rec!=me_&&rec)return;$('mic')&&$('mic').classList.remove('rec');rec=null};
- try{rec.start()}catch(_){rec=null;$('mic').classList.remove('rec');toast(vt('off'),3500)}}
+function stopRec(){if(rec){rec.mute();rec.off()}}
+// micro : il reste ouvert pendant les silences. Safari coupe l'écoute après une petite pause : on la relance et on garde ce qui est déjà dit.
+// h.text(phrase), h.state('wait'|'on'|'off')
+const VQUIET=45e3; // sans un mot pendant ce temps, le micro se coupe
+function glue(a,b){return !a?b:!b?a:a+(/(?:^| )(?:le|la|les|un|une|de|du|des|en|à|avec|chez|coloris|couleur|the|of|a|with|in|colou?r|de|het|een|met|van|kleur|der|die|das|ein|mit|von|farbe|\d+)$/i.test(a)||/^(?:cm|centim|en |de |du |chez |of |van |in |von )/i.test(b)?' ':', ')+b}
+function listen(h){const SR=hasV();stopRec();if(!SR){toast(vt('kb'),3000);return null}
+ let kept='',live='',on=true,r=null,t0=0,ev=0,said=Date.now(),fast=0,got=false,st='';
+ const N=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim(),state=s=>{if(s!=st){st=s;h.state(s)}},out=()=>h.text(glue(kept,live));
+ // certains téléphones répètent dans chaque résultat tout ce qui précède : on ne le garde qu'une fois
+ const txt=L_=>[...L_].map(x=>x[0].transcript.trim()).filter(Boolean).reduce((a,b)=>a&&N(b).startsWith(N(a))?b:a?a+' '+b:b,'');
+ const drop=()=>{if(!r)return;const x=r;r=null;x.onresult=x.onerror=x.onend=x.onstart=null;try{x.abort()}catch(_){}};
+ const again=ms=>setTimeout(()=>{if(on&&!r)go()},ms);
+ function go(){const x=r=new SR();got=false;t0=ev=Date.now();x.lang=vLang();x.interimResults=true;x.continuous=true;
+  x.onstart=()=>{ev=Date.now();if(on)state('on')};
+  x.onresult=e=>{if(r!=x)return;const s=txt(e.results);ev=Date.now();if(!s)return;got=true;fast=0;if(on)said=ev;
+   // après une pause, iOS peut repartir d'une phrase vide : ce qui précède est mis de côté
+   const a=N(live).split(' '),b=N(s).split(' ');if(a.length>1&&b.length<=a.length/2&&a[0]!=b[0])kept=glue(kept,live);
+   live=s;out()};
+  x.onerror=e=>{if(r!=x)return;ev=Date.now();if(/not-allowed|language-not-supported|audio-capture/.test(e.error)){const first=!said0&&!kept&&!live;off();if(first||e.error!='not-allowed')toast(vt('off'),3500)}};
+  x.onend=()=>{if(r!=x)return;r=null;if(live){kept=glue(kept,live);live=''}if(!on)return;if(!got&&Date.now()-t0<1500)fast++;if(fast>3)off();else again(fast?300:60)};
+  try{x.start()}catch(_){r=null;if(++fast>3)off();else again(300)}}
+ let said0=false;
+ const tick=setInterval(()=>{const n=Date.now();if(!on)return;if(n-said>VQUIET)return off();
+  if(r&&n-ev>9e3){if(live){kept=glue(kept,live);live=''}drop();again(60)}},1000);
+ const vis=()=>{if(document.hidden)off()};document.addEventListener('visibilitychange',vis);
+ function off(){if(!on)return;on=false;clearInterval(tick);document.removeEventListener('visibilitychange',vis);if(rec==me_)rec=null;const x=r;if(x){try{x.stop()}catch(_){}setTimeout(()=>{if(r==x)drop();else try{x.abort()}catch(_){}},700)}state('off')}
+ // nouvelle phrase, sans fermer le micro
+ const cut=()=>{said0=true;kept=live='';said=Date.now();fast=0;drop();go()};
+ const me_=rec={off,cut,mute(){h.text=()=>{}}};state('wait');go();return me_}
+// ===== écran du micro : toute la prise d'un coup d'œil =====
+let VS=null; // {aim : case à dire, base : ce qui était rempli avant, old : texte déjà dit, live}
+const VSL={fr:['leurre ','coloris '],nl:['kunstaas ','kleur '],de:['Köder ','Farbe '],en:['lure ','colour ']};
+const MIC_I=(n,c)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="${c||'currentColor'}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+function vsOpen(){if(!hasV()){toast(vt('kb'),3000);$('vTxt').focus();return}if(document.activeElement)document.activeElement.blur();
+ let el=$('vs');if(!el){el=document.createElement('div');el.id='vs';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el)}
+ const c=(id,l,w)=>`<button type="button" class="vC${w?' w':''}" data-v="${id}"><small>${l}</small><b></b></button>`,m=CF.pics[CF.main]||CF.pics[0];
+ el.setAttribute('aria-label',X('cfH'));
+ el.innerHTML=`<div class="vT">${m?`<img src="${m.thumb}" alt="">`:''}<h2>${X('cfH')}</h2><button type="button" data-v="x" aria-label="${X('vsHand')}">✕</button></div>
+ <div class="vG">${c('cSp',vt('sp'))}${c('cCm',vt('cm'))}${c('cLu',vt('lure'),1)}${c('cCo',X('cfCo'))}${c('cLc',X('vsLc'))}<div class="vC w vR"><small>${X('cfRel')}</small><span><button type="button" data-r="1">${X('relY')}</button><button type="button" data-r="0">${X('relN')}</button></span></div></div>
+ <div class="vN"></div><div class="vS"></div>
+ <p class="vH" aria-live="polite"></p>
+ <div class="vM"><button type="button" class="mic" data-v="mic" aria-label="${vt('speak')}">${MIC_I(38,'#fff')}</button><div><b role="status"></b><span>${X('vsTap')}</span></div></div>
+ <div class="vB"><button type="button" data-v="x">${X('vsHand')}</button><button type="button" class="primary" data-v="ok">${vt('save')}</button></div>`;
+ el.style.display='flex';VS={aim:null,base:null,old:'',live:''};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.v;
+  if(b.dataset.r){const v=b.dataset.r=='1';CF.rel=CF.rel===v?null:v;vsBase(null);cfShow()}
+  else if(b.dataset.l){lurePick(b.dataset.l);vsBase(null);cfShow()}
+  else if(a=='x')vsClose();else if(a=='ok')cfSave();else if(a=='mic'){if(rec)rec.off();else vsBase(null,true)}
+  else if(a)vsBase(VS.aim==a?null:a,true)};
+ vsBase(null,true)}
+// ce qui est rempli est acquis ; la suite s'ajoute, ou remplit la case touchée
+function vsBase(aim,go){VS.aim=aim;VS.base=cfVal();VS.old=VS.base.note.trim();VS.live='';if(rec)rec.cut();else if(go)vsMic();vsDraw()}
+function vsMic(){const me_=VS,k=me_.k=(me_.k||0)+1;listen({text:t=>{if(!CF||VS!=me_||me_.k!=k)return;VS.live=t;vsSay(t)},state:s=>{if(VS==me_&&me_.k==k){VS.st=s;vsDraw()}}})}
+function vsClose(){stopRec();VS=null;const el=$('vs');if(el){el.style.display='none';el.innerHTML=''}}
+function vsSay(t){const a=VS.aim,V=VSL[vLang().slice(0,2)]||VSL.fr,clean=t.replace(/^(?:(?:ah|bah|ben|euh|heu|oui|c'est|c'était|pris|avec|le|un|une|leurre|het|een|met|was|kunstaas|der|die|das|mit|köder|the|with|lure)[ ,]+)+/i,'').trim()||t;
+ const note=x=>VS.old?VS.old+', '+x:x;
+ if(!a||a=='cSp')return cfSay(t,VS.base,note(t));
+ const v={...VS.base};
+ if(a=='cLu'){const r=parse('brochet avec le leurre '+clean);if(r.lure){v.cLu=r.lure;v.cLc=r.lcm||v.cLc;v.cCo=r.lcol||v.cCo;CF.heard=r.heard;CF.said=r.lure}if(r.rel!=null)v.rel=r.rel;v.note=note(V[0]+clean)}
+ if(a=='cCo'){const x=clean.replace(/^(?:coloris|colori|couleur|kleur|farbe|colou?r)[ ,]+/i,''),r=parse('brochet avec le leurre shad coloris '+x);v.cCo=r.lcol||x;if(r.rel!=null)v.rel=r.rel;v.note=note(V[1]+x)}
+ if(a=='cCm'){const r=parse(t);if(r.cm)v.cCm=r.cm;if(r.spOk)v.cSp=r.sp;if(r.rel!=null)v.rel=r.rel;v.note=note(t)}
+ if(a=='cLc'){const s=nlDigits(t.toLowerCase()),m=s.match(/\d{1,2}(?:[.,]\d)?/),w=s.split(/\s+/).map(y=>['un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze'].indexOf(y)+1).find(Boolean);if(m||w)v.cLc=m?m[0].replace(',','.'):w;v.note=note(V[0]+t)}
+ cfSet(v)}
+function vsDraw(){const el=$('vs');if(!VS||!CF||!el)return;const q=s=>el.querySelector(s),val=id=>{const i=$(id),v=i.value.trim();return !v?'':id=='cSp'?spName(v):id=='cCm'||id=='cLc'?String(v).replace('.',dec(1.5)[1])+' cm':v};
+ el.querySelectorAll('.vC[data-v]').forEach(b=>{const v=val(b.dataset.v),aim=VS.aim==b.dataset.v;b.classList.toggle('ok',!!v);b.classList.toggle('aim',aim);b.setAttribute('aria-pressed',aim);b.querySelector('b').textContent=v||(aim?X('vsNow'):X('cfSay'))});
+ q('.vR').classList.toggle('ok',CF.rel!=null);el.querySelectorAll('[data-r]').forEach(b=>{const o=CF.rel===(b.dataset.r=='1');b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+ q('.vG').hidden=!!CF.newCoin;q('.vN').innerHTML=CF.newCoin?$('cNew').innerHTML:'';
+ q('.vS').innerHTML=CF.newCoin?'':$('cMy').innerHTML;
+ q('.vH').textContent=VS.live?'« '+VS.live+' »':VEX[vLang().slice(0,2)];q('.vH').classList.toggle('ex',!VS.live);
+ const on=VS.st=='on';q('.mic').classList.toggle('rec',on);q('.mic').setAttribute('aria-pressed',on);q('[role=status]').textContent=X(on?'vsOn':VS.st=='wait'?'vsWait':'vsOff')}
 
 function nearest(){if(!me)return null;let best=null,bd=1e9,nb=null,nd=150;S.coins.forEach(c=>{if(c.home)return;const d=map.distance([me.lat,me.lon],[c.lat,c.lon]);if(stOf(c)=='no'){if(d<nd){nd=d;nb=c}}else if(d<bd){bd=d;best=c}});return bd<400?best:nb}
 // ===== nouvelle prise : la photo d'abord, puis le micro remplit les cases. CF : la prise en cours de saisie =====
@@ -835,12 +903,13 @@ function cfSet(v){CFK.forEach(i=>{if(v[i]!=null)$(i).value=v[i]});if('rel' in v)
 function cfShow(){[['cSp'],['cCm'],['cLu','cLc','cCo']].forEach(g=>$(g[0]).closest('.cF').classList.toggle('ok',!!$(g[0]).value.trim()));
  $('cRel').closest('.cF').classList.toggle('ok',CF.rel!=null);$('cRel').querySelectorAll('button').forEach(b=>{const on=CF.rel===(b.dataset.r=='1');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  const n=snd($('cLu').value),q=snd($('cCo').value),L_=lureList(),same=n?L_.filter(l=>snd(l.name)==n||n.length>3&&snd(l.name).includes(n)):L_,near=q?same.filter(l=>snd(l.color).includes(q)):[],show=(near.length?near:same).filter(l=>!(snd(l.name)==n&&snd(l.color)==q)).slice(0,4);
- $('cMy').innerHTML=show.map(l=>`<button type="button" data-l="${L_.indexOf(l)}">${esc(n&&snd(l.name)==n&&(l.color||l.cm)?lureTxt({...l,name:''}):lureTxt(l))}</button>`).join('')}
+ $('cMy').innerHTML=show.map(l=>`<button type="button" data-l="${L_.indexOf(l)}">${esc(n&&snd(l.name)==n&&(l.color||l.cm)?lureTxt({...l,name:''}):lureTxt(l))}</button>`).join('');vsDraw()}
+function lurePick(i){const l=lureList()[i];$('cLu').value=l.name;$('cCo').value=l.color||'';$('cLc').value=l.cm||''}
 // ce que la phrase apporte s'ajoute à ce qui est déjà rempli, sans rien effacer
 function cfSay(txt,base,note){const r=parse(txt);CF.newCoin=r.newCoin||'';$('cNew').innerHTML=r.newCoin?`<div class="tile"><small>${vt('newSpot')}</small><b>${esc(r.newCoin)}</b></div>`:'';$('cAll').hidden=!!r.newCoin;
  const v={...base,note};if(r.spOk)v.cSp=r.sp;if(r.cm)v.cCm=r.cm;if(r.lure){v.cLu=r.lure;v.cLc=r.lcm||'';v.cCo=r.lcol||'';CF.heard=r.heard;CF.said=r.lure}else if(r.lcol)v.cCo=r.lcol;if(r.rel!=null)v.rel=r.rel;if(r.who!='Moi')v.cWho=r.who;cfSet(v)}
 // fermer sans enregistrer garde la prise quelques secondes, pour ne pas perdre la photo
-function cfLeave(){const d=CF;if(!d)return;const v=cfVal();CF=null;if(d.busy||!d.pics.length&&!v.note.trim()&&!v.cCm&&!v.cSp)return;d.v=v;d.spot=$('cSpot').value;undoToast(X('cfLost'),()=>{catchForm(d.coin);Object.assign(CF,d);$('cSpot').value=d.spot;cfPic();cfSet(d.v)},X('cfBack'))}
+function cfLeave(){vsClose();const d=CF;if(!d)return;const v=cfVal();CF=null;if(d.busy||!d.pics.length&&!v.note.trim()&&!v.cCm&&!v.cSp)return;d.v=v;d.spot=$('cSpot').value;undoToast(X('cfLost'),()=>{catchForm(d.coin);Object.assign(CF,d);$('cSpot').value=d.spot;cfPic();cfSet(d.v)},X('cfBack'))}
 function catchForm(coinId){staleSes(false);const near=coinId?S.coins.find(c=>c.id==coinId):nearest();
  const D=c=>me?map.distance([me.lat,me.lon],[c.lat,c.lon]):0,spots=S.coins.filter(c=>!c.home&&stOf(c)!='no'||c==near).sort((a,b)=>me?D(a)-D(b):a.name.localeCompare(b.name));
  open(`<h2 style="font-size:30px">${X('cfH')}</h2><div id="cPic"></div>
@@ -857,29 +926,27 @@ function catchForm(coinId){staleSes(false);const near=coinId?S.coins.find(c=>c.i
  <div class="row"><button type="button" data-a="close">${vt('cancel')}</button><button type="button" class="primary" data-a="ok">${vt('save')}</button></div>`);
  CF={coin:coinId||null,pics:[],main:0};$('cSpot').value=near?near.id:'';cfPic();cfShow();
  const ex=()=>{$('vEx').textContent=VEX[vLang().slice(0,2)]};ex();
- $('vL').onchange=e=>{stopRec();$('mic').classList.remove('rec');S.voiceLang=e.target.value;save();ex()};
+ $('vL').onchange=e=>{S.voiceLang=e.target.value;save();ex()};
  $('vTxt').onchange=()=>{const v=cfVal();if(v.note.trim())cfSay(v.note,v,v.note)};
  $('cSp').onchange=e=>{if(e.target.value=='*'){const i=document.createElement('input');i.id='cSp';i.type='text';i.oninput=cfShow;e.target.replaceWith(i);i.focus()}cfShow()};
  ['cCm','cLu','cCo'].forEach(i=>$(i).oninput=cfShow);
- $('mic').onclick=()=>{if(rec){stopRec();return}const b=cfVal(),old=b.note.trim();if(document.activeElement)document.activeElement.blur();
-  $('mic').closest('.cMic').scrollIntoView({block:'start',behavior:'smooth'});
-  listen(t=>{if(CF)cfSay(t,b,old?old+', '+t:t)})};
+ $('mic').onclick=vsOpen;
  $('cPic').onchange=e=>{if(e.target.id=='cKp'){S.keepPh=e.target.checked;save()}};
  sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(b.dataset.r){const v=b.dataset.r=='1';CF.rel=CF.rel===v?null:v;cfShow()}
-  if(b.dataset.l){const l=lureList()[b.dataset.l];$('cLu').value=l.name;$('cCo').value=l.color||'';$('cLc').value=l.cm||'';cfShow()}
+  if(b.dataset.l){lurePick(b.dataset.l);cfShow()}
   if(a=='cam'){SHOT=CF.coin;$('cPh').click()}if(a=='gal'){SHOT=CF.coin;$('cGa').click()}
   if(b.dataset.p){CF.main=+b.dataset.p;cfPic()}if(a=='px'){CF.pics.splice(CF.main,1);CF.main=0;cfPic()}
   if(a=='close')close();if(a=='ok')cfSave()}}
 async function cfSave(){const f=CF;if(f.busy)return;const v=cfVal(),ft=cfT(f),live=!ft||Date.now()-ft<3600e3,gp=!f.pics.some(p=>p.cam)&&f.pics.find(p=>p.gps);stopRec();
- if(!f.newCoin&&!v.cSp.trim()){toast(X('cfNoSp'),3000);$('cSp').closest('.cF').scrollIntoView({block:'center'});return}
+ if(!f.newCoin&&!v.cSp.trim()){toast(X('cfNoSp'),3000);if(VS){vsBase('cSp',true);return}$('cSp').closest('.cF').scrollIntoView({block:'center'});return}
  f.busy=1;
  // le geste « Enregistrer » garde aussi les photos de l'appareil photo dans le téléphone, pendant que la prise s'enregistre
  const kp=S.keepPh===false?[]:f.pics.filter(x=>x.cam&&!x.kept),kept=kp.length?shareShot(kp.map(x=>x.file),localISO(new Date())).then(y=>{if(y)kp.forEach(x=>x.kept=true)}):null;
  let p=gp?gp.gps:null,c=S.coins.find(x=>x.id==$('cSpot').value);const ko=m=>{f.busy=0;toast(m,3500)};if(!p&&live)try{p=await getPos()}catch(_){}
  if(CF!=f)return;
- if(f.newCoin){if(!p)return ko(vt('noPos'));const n={id:'c'+Date.now(),name:f.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(n);save();draw();CF=null;openCoin(n.id);return}
- if(!c&&!p)return ko(X('cfPick'));
+ if(f.newCoin){if(!p)return ko(vt('noPos'));const n={id:'c'+Date.now(),name:f.newCoin,lat:p.lat,lon:p.lon,note:'',checked:null,catches:[]};S.coins.push(n);save();draw();vsClose();CF=null;openCoin(n.id);return}
+ if(!c&&!p){vsClose();return ko(X('cfPick'))}
  if(c&&p&&map.distance([p.lat,p.lon],[c.lat,c.lon])>400)p=null;
  const d=ft?new Date(ft):new Date(),iso=localISO(d),id='v'+Date.now();let made=false;
  if(!c){c={id:'c'+Date.now(),name:vt('autoSpot')+' '+d.toLocaleDateString(loc()),lat:p.lat,lon:p.lon,note:'',checked:null,catches:[],auto:id};S.coins.push(c);made=true}
@@ -888,7 +955,7 @@ async function cfSave(){const f=CF;if(f.busy)return;const v=cfVal(),ft=cfT(f),li
  if(f.pics.length){const m=f.pics[f.main]||f.pics[0];k.src='photo';k.thumb=m.thumb;await photoPut(id,m.big);for(const x of f.pics)if(x!=m)await moreAdd(k,x);const sh=f.pics.filter(x=>x.cam).map(x=>x.file);if(sh.length)LASTSHOT={id,files:sh}}
  lureKeep(l,f.heard,f.said);S.catches.push(k);const auto=live&&startSes(true);
  if(S.cur&&d.getTime()>=S.cur.start-(auto?3600e3:0))S.cur.catches.push({id,coin:c.name,sp:k.sp,cm:k.cm,who:who||'Moi'});
- save();draw();drawCatches();badge();CF=null;close();
+ save();draw();drawCatches();badge();vsClose();CF=null;close();
  const say=()=>{toast(vt('done')+X('colon')+spName(k.sp)+(k.cm?' '+k.cm+' cm':''));
  if(auto&&!stOf(c))autoUndo(S.cur);if(stOf(c))undoToast(X('pFish'),()=>{setSt(c,undefined,'pOk')},X('vYes'))};
  if(kept)kept.then(say);else say();
@@ -900,7 +967,8 @@ const moreHas=key=>{const k=S.catches.find(x=>x.id==key.split('~')[0]);return k&
 const uThumb=async u=>{const i=new Image();i.src=u;await i.decode();return thumbOf(i)};
 // touche une autre photo : elle devient la principale
 async function moreMain(k,key){const [a,b]=[await pdb('readonly',o=>o.get(k.id)),await pdb('readonly',o=>o.get(key))];if(!b)return;const t=await uThumb(b),was=a||k.thumb;await photoPut(k.id,b);if(was)await photoPut(key,was);else k.more=k.more.filter(x=>x!=key);delete k.th;k.thumb=t}
-$('bCatch').onclick=()=>shot();$('bVoice').onclick=()=>catchForm(null);
+$('bCatch').onclick=()=>shot();$('bVoice').onclick=()=>voiceCatch();
+function voiceCatch(coin){catchForm(coin||null);if(hasV())vsOpen()}
 
 // session
 // seuls les déplacements à pied comptent : au-dessus de 9 km/h c'est la voiture (ou le vélo), et on attend une minute
@@ -1877,7 +1945,7 @@ const NAV={day:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  fish:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-2l5-4v12l-5-4c-4 4-10 3-13-2z"/><path d="M7.5 11v.01"/></svg>','nFish',()=>startSes()],
  coins:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>','myC',()=>listCoins()],
  catch:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h3.500L9 5h6l1.500 2.500H20A1.500 1.500 0 0 1 21.500 9v9a1.500 1.500 0 0 1-1.500 1.500H4A1.500 1.500 0 0 1 2.500 18V9A1.500 1.500 0 0 1 4 7.500z"/><circle cx="12" cy="13" r="3.800"/></svg>','nCatch',()=>shot()],
- voice:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>','nVoice',()=>catchForm(null)],
+ voice:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>','nVoice',()=>voiceCatch()],
  spot:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 7v6M9 10h6"/></svg>','nSpot',()=>spotHere()],
  log:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M12 8h4M12 12h4"/></svg>','nLog',()=>logSheet()],
  stat:['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>','nStat',()=>$(`bStat`).onclick()]};
